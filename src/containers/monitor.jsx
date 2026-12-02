@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
 import monitorAdapter from '../lib/monitor-adapter.js';
-import MonitorComponent, {monitorModes} from '../components/monitor/monitor.jsx';
+import MonitorComponent from '../components/monitor/monitor.jsx';
 import {addMonitorRect, getInitialPosition, resizeMonitorRect, removeMonitorRect} from '../reducers/monitor-layout';
 import {getVariable, setVariableValue} from '../lib/variable-utils';
 import importCSV from '../lib/import-csv';
@@ -15,19 +15,15 @@ import SliderPrompt from './slider-prompt.jsx';
 import {connect} from 'react-redux';
 import VM from 'scratch-vm';
 
-const availableModes = opcode => (
-    monitorModes.filter(t => {
-        switch (opcode) {
-        case 'data_variable':
-            return t !== 'list' && t !== 'table';
-        case 'data_listcontents':
-            return t === 'list';
-        case 'data_tablecontents':
-            return t === 'table';
-        }
-        return t !== 'slider' && t !== 'list' && t !== 'table';
-    })
-);
+const availableModes = (opcode, valueType) => {
+    if (opcode === 'data_listcontents') return ['list'];
+    if (opcode === 'data_tablecontents') return ['table'];
+    if (opcode !== 'data_variable') return ['default', 'large'];
+    if (valueType === 'Array') return ['default'];
+    if (valueType === 'Boolean') return ['default', 'large', 'checkbox'];
+    if (valueType && valueType !== 'Any') return ['default', 'large'];
+    return ['default', 'large', 'slider'];
+};
 
 const messages = defineMessages({
     columnPrompt: {
@@ -47,6 +43,7 @@ class Monitor extends React.Component {
             'handleSetModeToDefault',
             'handleSetModeToLarge',
             'handleSetModeToSlider',
+            'handleSetModeToCheckbox',
             'handleSliderPromptClose',
             'handleSliderPromptOk',
             'handleSliderPromptOpen',
@@ -131,7 +128,7 @@ class Monitor extends React.Component {
         });
     }
     handleNextMode () {
-        const modes = availableModes(this.props.opcode);
+        const modes = availableModes(this.props.opcode, this.getVariableValueType());
         const modeIndex = modes.indexOf(this.props.mode);
         const newMode = modes[(modeIndex + 1) % modes.length];
         this.props.vm.runtime.requestUpdateMonitor({
@@ -156,6 +153,20 @@ class Monitor extends React.Component {
             id: this.props.id,
             mode: 'slider'
         });
+    }
+    handleSetModeToCheckbox () {
+        this.props.vm.runtime.requestUpdateMonitor({
+            id: this.props.id,
+            mode: 'checkbox'
+        });
+    }
+    getVariableValueType () {
+        if (this.props.opcode !== 'data_variable') return 'Any';
+        const target = this.props.targetId ?
+            this.props.vm.runtime.getTargetById(this.props.targetId) :
+            this.props.vm.runtime.getTargetForStage();
+        const variable = target && target.variables[this.props.id];
+        return variable ? variable.valueType : 'Any';
     }
     handleSliderPromptClose () {
         this.setState({sliderPrompt: false});
@@ -225,7 +236,8 @@ class Monitor extends React.Component {
     }
     render () {
         const monitorProps = monitorAdapter(this.props);
-        const showSliderOption = availableModes(this.props.opcode).indexOf('slider') !== -1;
+        const modes = availableModes(this.props.opcode, this.getVariableValueType());
+        const hasModeSwitch = modes.length > 1;
         const isList = this.props.mode === 'list';
         const isTable = this.props.mode === 'table';
         const isEditableList = isList && this.props.opcode === 'data_listcontents';
@@ -257,10 +269,15 @@ class Monitor extends React.Component {
                     onExport={(isEditableList || isTable) ? this.handleExport : null}
                     onImport={(isEditableList || isTable) ? this.handleImport : null}
                     onHide={this.handleHide}
-                    onNextMode={this.handleNextMode}
-                    onSetModeToDefault={(isList || isTable) ? null : this.handleSetModeToDefault}
-                    onSetModeToLarge={(isList || isTable) ? null : this.handleSetModeToLarge}
-                    onSetModeToSlider={showSliderOption ? this.handleSetModeToSlider : null}
+                    onNextMode={hasModeSwitch ? this.handleNextMode : null}
+                    onSetModeToDefault={hasModeSwitch && modes.indexOf('default') !== -1 ?
+                        this.handleSetModeToDefault : null}
+                    onSetModeToLarge={hasModeSwitch && modes.indexOf('large') !== -1 ?
+                        this.handleSetModeToLarge : null}
+                    onSetModeToSlider={hasModeSwitch && modes.indexOf('slider') !== -1 ?
+                        this.handleSetModeToSlider : null}
+                    onSetModeToCheckbox={hasModeSwitch && modes.indexOf('checkbox') !== -1 ?
+                        this.handleSetModeToCheckbox : null}
                     onSliderPromptOpen={this.handleSliderPromptOpen}
                 />
             </React.Fragment>
@@ -277,7 +294,7 @@ Monitor.propTypes = {
     isDiscrete: PropTypes.bool,
     max: PropTypes.number,
     min: PropTypes.number,
-    mode: PropTypes.oneOf(['default', 'slider', 'large', 'list', 'table']),
+    mode: PropTypes.oneOf(['default', 'slider', 'checkbox', 'large', 'list', 'table']),
     monitorContent: PropTypes.string,
     monitorLayout: PropTypes.shape({
         monitors: PropTypes.object, // eslint-disable-line react/forbid-prop-types
@@ -295,6 +312,7 @@ Monitor.propTypes = {
     value: PropTypes.oneOfType([
         PropTypes.string,
         PropTypes.number,
+        PropTypes.bool,
         PropTypes.arrayOf(PropTypes.oneOfType([
             PropTypes.string,
             PropTypes.number

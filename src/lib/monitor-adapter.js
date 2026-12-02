@@ -44,7 +44,7 @@ export default function ({id, mode, spriteName, opcode, params, value, monitorCo
 
     // Convert scalars to a string now. That should help avoid unnecessary re-renders in a few edge cases.
     // For lists, we stringify when we display the list row instead of doing a full list copy on every change.
-    if (mode !== 'list' && mode !== 'table') {
+    if (mode !== 'list' && mode !== 'table' && mode !== 'checkbox') {
         value = safeStringify(value);
     }
 

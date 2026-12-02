@@ -9,6 +9,7 @@ import Box from '../box/box.jsx';
 import DefaultMonitor from './default-monitor.jsx';
 import LargeMonitor from './large-monitor.jsx';
 import SliderMonitor from '../../containers/slider-monitor.jsx';
+import CheckboxMonitor from '../../containers/checkbox-monitor.jsx';
 import ListMonitor from '../../containers/list-monitor.jsx';
 import TableMonitor from '../../containers/table-monitor.jsx';
 import {Theme} from '../../lib/themes/index.js';
@@ -31,6 +32,7 @@ const modes = {
     default: DefaultMonitor,
     large: LargeMonitor,
     slider: SliderMonitor,
+    checkbox: CheckboxMonitor,
     list: ListMonitor,
     table: TableMonitor
 };
@@ -110,6 +112,14 @@ const MonitorComponent = props => (
                             id="nb.monitor.contextMenu.slider"
                         />
                     </MenuItem>}
+                {props.draggable && props.onSetModeToCheckbox &&
+                    <MenuItem onClick={props.onSetModeToCheckbox}>
+                        <FormattedMessage
+                            defaultMessage="Checkbox"
+                            description="Menu item to switch to the checkbox monitor"
+                            id="nb.monitor.contextMenu.checkbox"
+                        />
+                    </MenuItem>}
                 {props.draggable && props.onSliderPromptOpen && props.mode === 'slider' &&
                     <BorderedMenuItem onClick={props.onSliderPromptOpen}>
                         <FormattedMessage
@@ -156,17 +166,18 @@ MonitorComponent.propTypes = {
     componentRef: PropTypes.func.isRequired,
     draggable: PropTypes.bool.isRequired,
     id: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
+    label: PropTypes.string.isRequired, // eslint-disable-line react/no-unused-prop-types
     mode: PropTypes.oneOf(monitorModes),
     opcode: PropTypes.string.isRequired,
     onDragEnd: PropTypes.func.isRequired,
     onExport: PropTypes.func,
     onImport: PropTypes.func,
     onHide: PropTypes.func,
-    onNextMode: PropTypes.func.isRequired,
+    onNextMode: PropTypes.func,
     onSetModeToDefault: PropTypes.func,
     onSetModeToLarge: PropTypes.func,
     onSetModeToSlider: PropTypes.func,
+    onSetModeToCheckbox: PropTypes.func,
     onSliderPromptOpen: PropTypes.func,
     theme: PropTypes.instanceOf(Theme).isRequired,
     stageSize: PropTypes.shape({

@@ -26,3 +26,32 @@
     cursor: not-allowed;
     opacity: 0.5;
 }
+
+.checkbox.force-light-theme,
+.checkbox.force-dark-theme {
+    border-color: #c8c8c8;
+}
+
+.checkbox.force-light-theme {
+    background-color: #ffffff;
+}
+
+.checkbox.force-dark-theme {
+    background-color: #222222;
+}
+
+.checkbox.force-light-theme:hover,
+.checkbox.force-light-theme:focus,
+.checkbox.force-light-theme:active,
+.checkbox.force-light-theme:checked,
+.checkbox.force-dark-theme:hover,
+.checkbox.force-dark-theme:focus,
+.checkbox.force-dark-theme:active,
+.checkbox.force-dark-theme:checked {
+    border-color: $looks-secondary;
+}
+
+.checkbox.force-light-theme:checked,
+.checkbox.force-dark-theme:checked {
+    background-color: $looks-secondary;
+}

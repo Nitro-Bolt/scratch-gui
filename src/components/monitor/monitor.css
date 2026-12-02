@@ -69,6 +69,16 @@
     transform: translateZ(0); /* Fixes flickering in Safari */
 }
 
+.checkbox-monitor-row {
+    align-items: center;
+}
+
+.checkbox-monitor-control {
+    display: block;
+    margin: 0 2px;
+    flex-shrink: 0;
+}
+
 .list-monitor {
     display: flex;
     flex-direction: column;
