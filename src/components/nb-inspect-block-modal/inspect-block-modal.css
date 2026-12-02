@@ -7,10 +7,6 @@
     margin-top: 50px;
 }
 
-.modal-content.modern {
-    height: 813px;
-}
-
 .body {
     background: $ui-modal-background;
     padding: 1.5rem 2.25rem;
