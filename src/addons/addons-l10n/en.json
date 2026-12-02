@@ -39,6 +39,7 @@
     "mediarecorder/click-flag": "Waiting...",
     "mediarecorder/click-flag-description": "Click the green flag to start recording. Click this button to stop.",
     "mediarecorder/option-title": "Record Options",
+    "mediarecorder/format": "Format",
     "mediarecorder/record": "Record",
     "mediarecorder/record-after-flag": "Do not start recording until the Green Flag is clicked",
     "mediarecorder/record-audio": "Include project sounds",

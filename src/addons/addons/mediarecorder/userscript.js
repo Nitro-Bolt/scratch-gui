@@ -12,16 +12,26 @@ export default async ({ addon, console, msg }) => {
   let recorder;
   let timeout;
 
-  const mimeType = [
-    // Chrome and Firefox only support encoding as webm
-    // VP9 is preferred as its playback is better supported across platforms
-    "video/webm; codecs=vp9",
-    // Firefox only supports encoding VP8
-    "video/webm",
-    // Safari only supports encoding H264 as mp4
+  const mimeTypes = [
+    "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a",
     "video/mp4",
-  ].find((i) => MediaRecorder.isTypeSupported(i));
-  const fileExtension = mimeType.split(";")[0].split("/")[1];
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8,opus",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ].filter((i) => MediaRecorder.isTypeSupported(i));
+
+  const getFileExtension = (type) => type.split(";")[0].split("/")[1];
+  const getFormatLabel = (type) => {
+    const [mime, ...params] = type.split(";").map((part) => part.trim());
+    const container = mime.split("/")[1].toUpperCase();
+    return params.length ? `${container} (${params.join(", ")})` : container;
+  };
+
+  let recordMimeType = mimeTypes[0];
+  let recordFileExtension = getFileExtension(recordMimeType);
 
   while (true) {
     const elem = await addon.tab.waitForElement('div[class*="menu-bar_file-group"] > :last-child:not(.sa-record)', {
@@ -36,14 +46,13 @@ export default async ({ addon, console, msg }) => {
       container.classList.add("mediaRecorderPopup");
       content.classList.add("mediaRecorderPopupContent");
 
-      content.appendChild(
-        Object.assign(document.createElement("p"), {
-          textContent: msg("record-description", {
-            extension: `.${fileExtension}`,
-          }),
-          className: "recordOptionDescription",
-        })
-      );
+      const descriptionElem = Object.assign(document.createElement("p"), {
+        textContent: msg("record-description", {
+          extension: `.${getFileExtension(mimeTypes[0])}`,
+        }),
+        className: "recordOptionDescription",
+      });
+      content.appendChild(descriptionElem);
 
       // Seconds
       const recordOptionSeconds = document.createElement("p");
@@ -52,8 +61,7 @@ export default async ({ addon, console, msg }) => {
         min: 1,
         max: 600,
         defaultValue: 30,
-        id: "recordOptionSecondsInput",
-        className: addon.tab.scratchClass("prompt_variable-name-text-input"),
+        id: "recordOptionSecondsInput"
       });
       const recordOptionSecondsLabel = Object.assign(document.createElement("label"), {
         htmlFor: "recordOptionSecondsInput",
@@ -70,8 +78,7 @@ export default async ({ addon, console, msg }) => {
         min: 0,
         max: 600,
         defaultValue: 0,
-        id: "recordOptionDelayInput",
-        className: addon.tab.scratchClass("prompt_variable-name-text-input"),
+        id: "recordOptionDelayInput"
       });
       const recordOptionDelayLabel = Object.assign(document.createElement("label"), {
         htmlFor: "recordOptionDelayInput",
@@ -80,6 +87,30 @@ export default async ({ addon, console, msg }) => {
       recordOptionDelay.appendChild(recordOptionDelayLabel);
       recordOptionDelay.appendChild(recordOptionDelayInput);
       content.appendChild(recordOptionDelay);
+
+      // Format
+      const formatOption = document.createElement("p");
+      const formatOptionSelect = Object.assign(document.createElement("select"), {
+        id: "formatOptionSelect"
+      });
+      mimeTypes.forEach((type) => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = getFormatLabel(type);
+        formatOptionSelect.appendChild(option);
+      });
+      const formatOptionLabel = Object.assign(document.createElement("label"), {
+        htmlFor: "formatOptionSelect",
+        textContent: msg("format"),
+      });
+      formatOption.appendChild(formatOptionLabel);
+      formatOption.appendChild(formatOptionSelect);
+      content.appendChild(formatOption);
+      formatOptionSelect.addEventListener("change", () => {
+        descriptionElem.textContent = msg("record-description", {
+          extension: `.${getFileExtension(formatOptionSelect.value)}`,
+        });
+      });
 
       // Audio
       const recordOptionAudio = Object.assign(document.createElement("p"), {
@@ -194,6 +225,7 @@ export default async ({ addon, console, msg }) => {
             micEnabled: recordOptionMicInput.checked,
             waitUntilFlag: recordOptionFlagInput.checked,
             useStopSign: !recordOptionStopInput.disabled && recordOptionStopInput.checked,
+            mimeType: formatOptionSelect.value,
           }),
         { once: true }
       );
@@ -230,8 +262,8 @@ export default async ({ addon, console, msg }) => {
         disposeRecorder();
       } else {
         recorder.onstop = () => {
-          const blob = new Blob(recordBuffer, { type: mimeType });
-          downloadBlob(`${addon.tab.redux.state?.preview?.projectInfo?.title || "video"}.${fileExtension}`, blob);
+          const blob = new Blob(recordBuffer, { type: recordMimeType });
+          downloadBlob(`${addon.tab.redux.state?.preview?.projectInfo?.title || "video"}.${recordFileExtension}`, blob);
           disposeRecorder();
         };
         recorder.stop();
@@ -242,6 +274,8 @@ export default async ({ addon, console, msg }) => {
       const secs = Math.min(600, Math.max(1, opts.secs));
 
       // Initialize MediaRecorder
+      recordMimeType = opts.mimeType;
+      recordFileExtension = getFileExtension(recordMimeType);
       recordBuffer = [];
       isRecording = true;
       const vm = addon.tab.traps.vm;
@@ -296,7 +330,7 @@ export default async ({ addon, console, msg }) => {
       if (opts.audioEnabled || opts.micEnabled) {
         stream.addTrack(dest.stream.getAudioTracks()[0]);
       }
-      recorder = new MediaRecorder(stream, { mimeType });
+      recorder = new MediaRecorder(stream, { mimeType: recordMimeType });
       recorder.ondataavailable = (e) => {
         recordBuffer.push(e.data);
       };
