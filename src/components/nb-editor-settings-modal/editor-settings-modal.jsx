@@ -186,7 +186,6 @@ const toolboxCategories = [
     {id: 'control', label: 'Control'},
     {id: 'sensing', label: 'Sensing'},
     {id: 'operators', label: 'Operators'},
-    {id: 'operators_text', label: 'Text'},
     {id: 'data', label: 'Variables'},
     {id: 'json', label: 'JSON'},
     {id: 'procedures', label: 'My Blocks'}
