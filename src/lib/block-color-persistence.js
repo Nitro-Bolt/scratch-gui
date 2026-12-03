@@ -15,6 +15,7 @@ export const BLOCK_COLOR_CATEGORIES = [
     {colorId: 'control', label: 'Control', default: '#FFAB19'},
     {colorId: 'sensing', label: 'Sensing', default: '#5CB1D6'},
     {colorId: 'operators', label: 'Operators', default: '#59C059'},
+    {colorId: 'operators_text', label: 'Text', default: '#59C059'},
     {colorId: 'data', label: 'Variables', default: '#FF8C1A'},
     {colorId: 'data_lists', label: 'Lists', default: '#FF661A'},
     {colorId: 'data_tables', label: 'Tables', default: '#66BD5C'},
