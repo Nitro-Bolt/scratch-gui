@@ -1372,30 +1372,32 @@ const SettingsModalComponent = props => {
         id="settingsModal"
     >
         <Box className={styles.body}>
-            <div className={styles.topicList}>
-                <div className={styles.navigation}>
-                    {sections.map((section, index) => (
-                        <div
-                            key={index}
-                            className={classNames(styles.topicItem, {
-                                [styles.active]: selectedSectionIndex === index
-                            })}
-                            onClick={() => setSelectedSectionIndex(index)}
-                        >
-                            {section.icon &&
-                                <img
-                                    src={section.icon}
-                                    width="20"
-                                    height="20"
+            {!props.isEmbedded && (
+                <div className={styles.topicList}>
+                    <div className={styles.navigation}>
+                        {sections.map((section, index) => (
+                            <div
+                                key={index}
+                                className={classNames(styles.topicItem, {
+                                    [styles.active]: selectedSectionIndex === index
+                                })}
+                                onClick={() => setSelectedSectionIndex(index)}
+                            >
+                                {section.icon &&
+                                    <img
+                                        src={section.icon}
+                                        width="20"
+                                        height="20"
+                                    />
+                                }
+                                <FormattedMessage
+                                    {...section.title}
                                 />
-                            }
-                            <FormattedMessage
-                                {...section.title}
-                            />
-                        </div>
-                    ))}
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </div>
+            )}
             <SectionStateContext.Provider value={{
                 topicId: sections[selectedSectionIndex].title.id,
                 expandedSections,
@@ -1415,7 +1417,7 @@ const SettingsModalComponent = props => {
                         key={sections[selectedSectionIndex].title.id}
                         className={styles.content}
                     >
-                        <h1><FormattedMessage {...sections[selectedSectionIndex].title} /></h1>
+                        {!props.isEmbedded && <h1><FormattedMessage {...sections[selectedSectionIndex].title} /></h1>}
                         {sections[selectedSectionIndex].content}
                     </div>
                 }
