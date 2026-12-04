@@ -1,6 +1,6 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
 import PropTypes from 'prop-types';
-import React from 'react';
+import React, {useState} from 'react';
 import classNames from 'classnames';
 import bindAll from 'lodash.bindall';
 import Box from '../box/box.jsx';
@@ -27,7 +27,32 @@ const messages = defineMessages({
         defaultMessage: 'Click for help',
         description: 'Hover text of help icon in settings',
         id: 'tw.settingsModal.help'
-    }
+    },
+    runtimeSettings: {
+        defaultMessage: 'Runtime',
+        description: 'Section title for project runtime settings',
+        id: 'nb.projectSettingsModal.runtimeSettings'
+    },
+    playerSettings: {
+        defaultMessage: 'Player',
+        description: 'Section title for project player settings',
+        id: 'nb.projectSettingsModal.playerSettings'
+    },
+    inputSettings: {
+        defaultMessage: 'Input',
+        description: 'Section title for project input settings',
+        id: 'nb.projectSettingsModal.inputSettings'
+    },
+    cloudSettings: {
+        defaultMessage: 'Cloud',
+        description: 'Section title for project cloud settings',
+        id: 'nb.projectSettingsModal.cloudSettings'
+    },
+    advancedSettings: {
+        defaultMessage: 'Advanced',
+        description: 'Section title for advanced project settings',
+        id: 'nb.projectSettingsModal.advancedSettings'
+    },
 });
 
 const LearnMore = props => (
@@ -456,86 +481,163 @@ Header.propTypes = {
     children: PropTypes.node
 };
 
-const SettingsModalComponent = props => (
-    <Modal
+const SectionStateContext = React.createContext(null);
+
+const SettingsModalComponent = props => {
+    const [selectedSectionIndex, setSelectedSectionIndex] = useState(props.activeTab ?? 0);
+    const [expandedSections, setExpandedSections] = useState({});
+
+    const sections = [
+        {
+            title: messages.runtimeSettings,
+            content: <Box>
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Featured"
+                        description="Settings modal section"
+                        id="tw.settingsModal.featured"
+                    />
+                </Header>
+                <CustomFPS
+                    framerate={props.framerate}
+                    onChange={props.onFramerateChange}
+                    onCustomizeFramerate={props.onCustomizeFramerate}
+                />
+                <Interpolation
+                    value={props.interpolation}
+                    onChange={props.onInterpolationChange}
+                />
+                <HighQualityPen
+                    value={props.highQualityPen}
+                    onChange={props.onHighQualityPenChange}
+                />
+                <WarpTimer
+                    value={props.warpTimer}
+                    onChange={props.onWarpTimerChange}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Remove Limits"
+                        description="Settings modal section"
+                        id="tw.settingsModal.removeLimits"
+                    />
+                </Header>
+                <InfiniteClones
+                    value={props.infiniteClones}
+                    onChange={props.onInfiniteClonesChange}
+                />
+                <RemoveFencing
+                    disabled={props.cameraExtensionLoaded}
+                    value={props.removeFencing || props.cameraExtensionLoaded}
+                    onChange={props.onRemoveFencingChange}
+                />
+                <RemoveMiscLimits
+                    value={props.removeLimits}
+                    onChange={props.onRemoveLimitsChange}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Danger Zone"
+                        description="Settings modal section"
+                        id="tw.settingsModal.dangerZone"
+                    />
+                </Header>
+                {!props.isEmbedded && (
+                    <CustomStageSize
+                        {...props}
+                    />
+                )}
+                <DisableErrorCatching
+                    value={props.disableErrorCatching}
+                    onChange={props.onDisableErrorCatchingChange}
+                />
+                <DisableCompiler
+                    value={props.disableCompiler}
+                    onChange={props.onDisableCompilerChange}
+                />
+                {!props.isEmbedded && (
+                    <StoreProjectOptions
+                        {...props}
+                    />
+                )}
+            </Box>
+        },
+        {
+            title: messages.playerSettings,
+            content: <Box></Box>
+        },
+        {
+            title: messages.inputSettings,
+            content: <Box></Box>
+        },
+        {
+            title: messages.cloudSettings,
+            content: <Box></Box>
+        },
+        {
+            title: messages.advancedSettings,
+            content: <Box></Box>
+        }
+    ];
+    return <Modal
         className={styles.modalContent}
         onRequestClose={props.onClose}
         contentLabel={props.intl.formatMessage(messages.title)}
         id="settingsModal"
     >
         <Box className={styles.body}>
-            <Header>
-                <FormattedMessage
-                    defaultMessage="Featured"
-                    description="Settings modal section"
-                    id="tw.settingsModal.featured"
-                />
-            </Header>
-            <CustomFPS
-                framerate={props.framerate}
-                onChange={props.onFramerateChange}
-                onCustomizeFramerate={props.onCustomizeFramerate}
-            />
-            <Interpolation
-                value={props.interpolation}
-                onChange={props.onInterpolationChange}
-            />
-            <HighQualityPen
-                value={props.highQualityPen}
-                onChange={props.onHighQualityPenChange}
-            />
-            <WarpTimer
-                value={props.warpTimer}
-                onChange={props.onWarpTimerChange}
-            />
-            <Header>
-                <FormattedMessage
-                    defaultMessage="Remove Limits"
-                    description="Settings modal section"
-                    id="tw.settingsModal.removeLimits"
-                />
-            </Header>
-            <InfiniteClones
-                value={props.infiniteClones}
-                onChange={props.onInfiniteClonesChange}
-            />
-            <RemoveFencing
-                disabled={props.cameraExtensionLoaded}
-                value={props.removeFencing || props.cameraExtensionLoaded}
-                onChange={props.onRemoveFencingChange}
-            />
-            <RemoveMiscLimits
-                value={props.removeLimits}
-                onChange={props.onRemoveLimitsChange}
-            />
-            <Header>
-                <FormattedMessage
-                    defaultMessage="Danger Zone"
-                    description="Settings modal section"
-                    id="tw.settingsModal.dangerZone"
-                />
-            </Header>
-            {!props.isEmbedded && (
-                <CustomStageSize
-                    {...props}
-                />
-            )}
-            <DisableErrorCatching
-                value={props.disableErrorCatching}
-                onChange={props.onDisableErrorCatchingChange}
-            />
-            <DisableCompiler
-                value={props.disableCompiler}
-                onChange={props.onDisableCompilerChange}
-            />
-            {!props.isEmbedded && (
-                <StoreProjectOptions
-                    {...props}
-                />
-            )}
+            <div className={styles.topicList}>
+                <div className={styles.navigation}>
+                    {sections.map((section, index) => (
+                        <div
+                            key={index}
+                            className={classNames(styles.topicItem, {
+                                [styles.active]: selectedSectionIndex === index
+                            })}
+                            // eslint-disable-next-line react/jsx-no-bind
+                            onClick={() => setSelectedSectionIndex(index)}
+                        >
+                            {section.icon &&
+                                <img
+                                    src={section.icon}
+                                    width="20"
+                                    height="20"
+                                />
+                            }
+                            <FormattedMessage
+                                {...section.title}
+                            />
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <SectionStateContext.Provider value={{
+                topicId: sections[selectedSectionIndex].title.id,
+                expandedSections,
+                setExpandedSections
+            }}>
+                {sections[selectedSectionIndex].escaped ?
+                    <div
+                        key={sections[selectedSectionIndex].title.id}
+                        className={classNames(
+                            styles.content,
+                            styles.escaped
+                        )}
+                    >
+                        {sections[selectedSectionIndex].content}
+                    </div> :
+                    <div
+                        key={sections[selectedSectionIndex].title.id}
+                        className={styles.content}
+                    >
+                        <h1><FormattedMessage {...sections[selectedSectionIndex].title} /></h1>
+                        {sections[selectedSectionIndex].content}
+                    </div>
+                }
+            </SectionStateContext.Provider>
         </Box>
     </Modal>
-);
+};
 
 SettingsModalComponent.propTypes = {
     intl: intlShape,
