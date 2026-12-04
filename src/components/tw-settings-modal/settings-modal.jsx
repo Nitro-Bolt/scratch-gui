@@ -723,7 +723,7 @@ const SettingsModalComponent = props => {
                                 id="nb.projectSettings.appWindowTitle"
                             />
                             <BufferedInput
-                                value={props.packagerOptions.windowTitle}
+                                value={props.packagerOptions.appWindowTitle}
                                 onSubmit={value => {
                                     props.onPackagerOptionChange('appWindowTitle', value);
                                 }}
