@@ -31,7 +31,7 @@ import {
     openEditorSettingsModal,
     openSettingsModal,
     openGitModal,
-    openExtensionManagerModal
+    openExtensionManagerModal, togglePeekAtWorkspace
 } from '../reducers/modals';
 
 import FontLoaderHOC from '../lib/font-loader-hoc.jsx';
@@ -230,7 +230,8 @@ const mapDispatchToProps = dispatch => ({
     onRequestCloseBackdropLibrary: () => dispatch(closeBackdropLibrary()),
     onRequestCloseCostumeLibrary: () => dispatch(closeCostumeLibrary()),
     onRequestCloseTelemetryModal: () => dispatch(closeTelemetryModal()),
-    onSetPreference: (key, value) => dispatch(setPreference(key, value))
+    onSetPreference: (key, value) => dispatch(setPreference(key, value)),
+    onPeekAtWorkspace: () => dispatch(togglePeekAtWorkspace())
 });
 
 const ConnectedGUI = injectIntl(connect(

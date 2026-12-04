@@ -46,6 +46,11 @@ const ModalComponent = props => {
         };
     }, []);
 
+    useEffect(() => {
+        if (!contentElement.current) return;
+        contentElement.current.inert = props.peekingAtWorkspace;
+    }, [props.peekingAtWorkspace]);
+
     const blur = Number(props.preferences['modal-overlay-blur'] ?? 0);
 
     return (<ReactModal
@@ -55,7 +60,8 @@ const ModalComponent = props => {
             [styles.modern]: !props.preferences['legacy-modals'],
             [props.modernClassName]: !props.preferences['legacy-modals'],
             [styles.openAnimation]: props.preferences['modal-open-animation'],
-            [styles.dark]: props.theme.gui === GUI_DARK
+            [styles.dark]: props.theme.gui === GUI_DARK,
+            [styles.peeking]: props.peekingAtWorkspace
         })}
         style={{
             overlay: blur > 0 ? {
@@ -67,7 +73,7 @@ const ModalComponent = props => {
         // eslint-disable-next-line react/jsx-no-bind
         contentRef={setContentElement}
         overlayClassName={styles.modalOverlay}
-        onRequestClose={props.onRequestClose}
+        onRequestClose={!props.peekingAtWorkspace && props.onRequestClose}
     >
         <Box
             dir={props.isRtl ? 'rtl' : 'ltr'}
@@ -157,7 +163,9 @@ ModalComponent.propTypes = {
     onRequestClose: PropTypes.func,
     modernClassName: PropTypes.string,
     preferences: PropTypes.object,
-    theme: PropTypes.object
+    theme: PropTypes.object,
+    peekingAtWorkspace: PropTypes.bool,
+    onTogglePeekingAtWorkspace: PropTypes.func
 };
 
 export default ModalComponent;

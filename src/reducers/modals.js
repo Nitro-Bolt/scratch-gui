@@ -1,5 +1,6 @@
 const OPEN_MODAL = 'scratch-gui/modals/OPEN_MODAL';
 const CLOSE_MODAL = 'scratch-gui/modals/CLOSE_MODAL';
+const PEEK_AT_WORKSPACE = 'scratch-gui/modals/PEEK_AT_WORKSPACE';
 
 const MODAL_BACKDROP_LIBRARY = 'backdropLibrary';
 const MODAL_COSTUME_LIBRARY = 'costumeLibrary';
@@ -49,7 +50,8 @@ const initialState = {
     [MODAL_INSPECT_THREAD]: false,
     editorSettingsModalTab: 0,
     inspectBlockModalBlock: null,
-    inspectThreadModalThread: null
+    inspectThreadModalThread: null,
+    peekingAtWorkspace: false
 };
 
 const reducer = function (state, action) {
@@ -66,12 +68,18 @@ const reducer = function (state, action) {
             }),
             ...(action.modal === MODAL_INSPECT_THREAD && {
                 inspectThreadModalThread: action.thread
-            })
+            }),
+            peekingAtWorkspace: false
         });
     case CLOSE_MODAL:
         return Object.assign({}, state, {
-            [action.modal]: false
+            [action.modal]: false,
+            peekingAtWorkspace: false
         });
+    case PEEK_AT_WORKSPACE:
+        return Object.assign({}, state, {
+            peekingAtWorkspace: !state.peekingAtWorkspace
+        })
     default:
         return state;
     }
@@ -232,6 +240,11 @@ const closeInspectBlockModal = function () {
 const closeInspectThreadModal = function () {
     return closeModal(MODAL_INSPECT_THREAD);
 };
+const togglePeekAtWorkspace = function () {
+    return {
+        type: PEEK_AT_WORKSPACE
+    };
+}
 export {
     reducer as default,
     initialState as modalsInitialState,
@@ -278,5 +291,6 @@ export {
     closeGitModal,
     closeEditorSettingsModal,
     closeInspectBlockModal,
-    closeInspectThreadModal
+    closeInspectThreadModal,
+    togglePeekAtWorkspace
 };

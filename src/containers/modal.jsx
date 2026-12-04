@@ -4,6 +4,7 @@ import React from 'react';
 import {connect} from 'react-redux';
 
 import ModalComponent from '../components/modal/modal.jsx';
+import {togglePeekAtWorkspace} from '../reducers/modals';
 
 class Modal extends React.Component {
     constructor (props) {
@@ -57,9 +58,15 @@ Modal.propTypes = {
 const mapStateToProps = state => ({
     isRtl: state.locales.isRtl,
     preferences: state.scratchGui.preferences,
-    theme: state.scratchGui.theme.theme
+    theme: state.scratchGui.theme.theme,
+    peekingAtWorkspace: state.scratchGui.modals.peekingAtWorkspace
 });
 
+const mapDispatchToProps = dispatch => ({
+    onTogglePeekingAtWorkspace: () => dispatch(togglePeekAtWorkspace())
+})
+
 export default connect(
-    mapStateToProps
+    mapStateToProps,
+    mapDispatchToProps
 )(Modal);

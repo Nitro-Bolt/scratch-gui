@@ -29,6 +29,14 @@
     z-index: $z-index-modal;
     background-color: $ui-modal-overlay;
     color: $ui-modal-foreground;
+    transition: opacity 0.1s, filter 0.1s;
+}
+
+.modal-overlay:has(.peeking) {
+    opacity: 0.5;
+    backdrop-filter: none !important;
+    user-select: none;
+    pointer-events: none;
 }
 
 .modal-overlay:has(> .modern) {
@@ -58,6 +66,7 @@
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     overflow-x: hidden;
     overflow-y: auto;
+    transition: opacity 0.1s, filter 0.1s;
 }
 
 .modal-content.modern {
@@ -216,4 +225,9 @@ $sides: 20rem;
 
 [dir="rtl"] .help-button {
     padding-left: 0;
+}
+
+.peeking {
+    opacity: 0.8;
+    filter: blur(0.4rem);
 }

@@ -278,6 +278,11 @@ const GUIComponent = props => {
     );
 
     registerKeybind(
+        props.preferences['keybind-peek-at-workspace'] ?? defaultKeybinds['peek-at-workspace'],
+        props.onPeekAtWorkspace
+    );
+
+    registerKeybind(
         props.preferences['keybind-create-comment'] ?? defaultKeybinds['create-comment'],
         () => {
         const ws = window.Blockly.getMainWorkspace();
