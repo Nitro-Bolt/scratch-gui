@@ -31,6 +31,7 @@ class UsernameModal extends React.Component {
             'handleStageHeightChange',
             'handleDisableErrorCatchingChange',
             'handleDisableCompilerChange',
+            'handlePackagerOptionChange',
             'handleStoreProjectOptions'
         ]);
     }
@@ -88,6 +89,9 @@ class UsernameModal extends React.Component {
     handleStageHeightChange (value) {
         this.props.vm.setStageSize(this.props.customStageSize.width, value);
     }
+    handlePackagerOptionChange (option, value) {
+        this.props.vm.setPackagerOptions(Object.assign(this.props.packagerOptions, {[option]: value}));
+    }
     handleStoreProjectOptions () {
         this.props.vm.storeProjectOptions();
     }
@@ -120,6 +124,7 @@ class UsernameModal extends React.Component {
                     this.props.customStageSize.width !== defaultStageSize.width ||
                     this.props.customStageSize.height !== defaultStageSize.height
                 }
+                onPackagerOptionChange={this.handlePackagerOptionChange}
                 onStoreProjectOptions={this.handleStoreProjectOptions}
                 {...props}
             />
@@ -130,6 +135,7 @@ class UsernameModal extends React.Component {
 UsernameModal.propTypes = {
     intl: intlShape,
     onClose: PropTypes.func,
+    onSetPackagerOptions: PropTypes.func,
     vm: PropTypes.shape({
         renderer: PropTypes.shape({
             setUseHighQualityRender: PropTypes.func
@@ -155,7 +161,8 @@ UsernameModal.propTypes = {
         width: PropTypes.number,
         height: PropTypes.number
     }),
-    disableCompiler: PropTypes.bool
+    disableCompiler: PropTypes.bool,
+    packagerOptions: PropTypes.object
 };
 
 const mapStateToProps = state => ({
@@ -171,7 +178,8 @@ const mapStateToProps = state => ({
     warpTimer: state.scratchGui.tw.compilerOptions.warpTimer,
     customStageSize: state.scratchGui.customStageSize,
     disableErrorCatching: !state.scratchGui.tw.compilerOptions.catchErrors,
-    disableCompiler: !state.scratchGui.tw.compilerOptions.enabled
+    disableCompiler: !state.scratchGui.tw.compilerOptions.enabled,
+    packagerOptions: state.scratchGui.tw.packagerOptions
 });
 
 const mapDispatchToProps = dispatch => ({

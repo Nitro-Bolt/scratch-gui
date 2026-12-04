@@ -21,7 +21,7 @@ const messages = defineMessages({
     title: {
         defaultMessage: 'Project Settings',
         description: 'Title of settings modal',
-        id: 'nb.projectSettingsModal.title'
+        id: 'nb.projectSettings.title'
     },
     help: {
         defaultMessage: 'Click for help',
@@ -31,27 +31,27 @@ const messages = defineMessages({
     runtimeSettings: {
         defaultMessage: 'Runtime',
         description: 'Section title for project runtime settings',
-        id: 'nb.projectSettingsModal.runtimeSettings'
+        id: 'nb.projectSettings.runtimeSettings'
     },
     playerSettings: {
         defaultMessage: 'Player',
         description: 'Section title for project player settings',
-        id: 'nb.projectSettingsModal.playerSettings'
+        id: 'nb.projectSettings.playerSettings'
     },
     inputSettings: {
         defaultMessage: 'Input',
         description: 'Section title for project input settings',
-        id: 'nb.projectSettingsModal.inputSettings'
+        id: 'nb.projectSettings.inputSettings'
     },
     cloudSettings: {
         defaultMessage: 'Cloud',
         description: 'Section title for project cloud settings',
-        id: 'nb.projectSettingsModal.cloudSettings'
+        id: 'nb.projectSettings.cloudSettings'
     },
     advancedSettings: {
         defaultMessage: 'Advanced',
         description: 'Section title for advanced project settings',
-        id: 'nb.projectSettingsModal.advancedSettings'
+        id: 'nb.projectSettings.advancedSettings'
     },
 });
 
@@ -535,6 +535,42 @@ const SettingsModalComponent = props => {
                     value={props.removeLimits}
                     onChange={props.onRemoveLimitsChange}
                 />
+                {!props.isEmbedded && <>
+                    <Header>
+                        <FormattedMessage
+                            defaultMessage="Packager"
+                            description="Project settings modal section"
+                            id="nb.projectSettings.runtime.packager"
+                        />
+                    </Header>
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Username:"
+                                    id="nb.projectSettings.username"
+                                />
+                                <BufferedInput
+                                    value={props.packagerOptions.username}
+                                    // eslint-disable-next-line react/jsx-no-bind
+                                    onSubmit={value => {
+                                        props.onPackagerOptionChange("username", value);
+                                    }}
+                                    type="text"
+                                    pattern="[a-zA-Z0-9_\-#]*"
+                                    maxLength="20"
+                                    spellCheck="false"
+                                />
+                            </div>
+                        )}
+                        help={<>
+                            <FormattedMessage
+                                id="nb.projectSettings.usernameHelp"
+                                defaultMessage={"Each \"#\" gets replaced with a random number."}
+                            />
+                        </>}
+                    />
+                </>}
                 <Header>
                     <FormattedMessage
                         defaultMessage="Danger Zone"
@@ -662,7 +698,8 @@ SettingsModalComponent.propTypes = {
     disableErrorCatching: PropTypes.bool,
     onDisableErrorCatchingChange: PropTypes.func,
     disableCompiler: PropTypes.bool,
-    onDisableCompilerChange: PropTypes.func
+    onDisableCompilerChange: PropTypes.func,
+    onPackagerOptionChange: PropTypes.func
 };
 
 export default injectIntl(SettingsModalComponent);
