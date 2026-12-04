@@ -1268,7 +1268,7 @@ const SettingsModalComponent = props => {
                         defaultMessage="Bake extensions"
                     />}
                     help={<FormattedMessage
-                        defaultMessage="If checked, NitroBolt will try to embed cached copy of custom extensions instead of downloading them each time the project is run."
+                        defaultMessage="If checked, NitroBolt will try to embed a cached copy of custom extensions instead of downloading them each time the project is run."
                         id="nb.projectSettings.bakeExtensionsHelp"
                     />}
                     onChange={e => props.onPackagerOptionChange('bakeExtensions', e.target.checked)}
