@@ -13,24 +13,13 @@ class FileInput extends React.Component {
             'handleRemove'
         ]);
         this.state = {
-            files: props.files,
-            dataURL: null
+            files: props.files
         };
-        this.reader = new FileReader();
-        this.reader.addEventListener("load", () => {
-            this.setState({
-                dataURL: this.reader.result
-            });
-        })
     }
 
     handleChange (e) {
         if (e.target.files.length) {
             this.props.onChange(e.target.files);
-            this.reader.readAsDataURL(e.target.files[0]);
-            this.setState({
-                files: e.target.files
-            });
         } else {
             this.props.onChange(null);
         }
@@ -39,7 +28,7 @@ class FileInput extends React.Component {
     handleClick () {
         const input = document.createElement('input');
         input.type = 'file';
-        input.accept = this.props.accept;
+        input.accept = '.png,.jpg,.jpeg,.bmp,.svg,.ico';
         input.multiple = false;
         input.addEventListener('change', this.handleChange);
         document.body.appendChild(input);
@@ -48,9 +37,9 @@ class FileInput extends React.Component {
     }
 
     handleRemove () {
+        this.props.onRemove();
         this.setState({
-            files: null,
-            dataURL: null
+            files: null
         });
     }
 
@@ -61,8 +50,8 @@ class FileInput extends React.Component {
                     className={styles.container}
                     onClick={this.handleClick}
                 >
-                    {this.state.files ? (
-                        <img src={this.state.dataURL} />
+                    {this.props.dataUrl ? (
+                        <img src={this.props.dataUrl} />
                     ) : (
                         <FormattedMessage
                             defaultMessage="No file selected."
@@ -71,7 +60,7 @@ class FileInput extends React.Component {
                         />
                     )}
                 </button>
-                {this.state.files?.length && (
+                {this.props.dataUrl && (
                     <button
                         className={styles.button}
                         onClick={this.handleRemove}
@@ -90,8 +79,9 @@ class FileInput extends React.Component {
 
 FileInput.propTypes = {
     files: PropTypes.instanceOf(FileList),
-    accept: PropTypes.string,
-    onChange: PropTypes.func
+    dataUrl: PropTypes.string,
+    onChange: PropTypes.func,
+    onRemove: PropTypes.func
 };
 
 export default FileInput;

@@ -546,6 +546,18 @@ const SettingsModalComponent = props => {
     const [selectedSectionIndex, setSelectedSectionIndex] = useState(props.activeTab ?? 0);
     const [expandedSections, setExpandedSections] = useState({});
 
+    const [previewIcon, setPreviewIcon] = useState(null);
+    const readerIcon = new FileReader();
+    readerIcon.addEventListener("load", () => setPreviewIcon(readerIcon.result));
+    if (props.vm.runtime._packagerAssets.icon) readerIcon.readAsDataURL(new Blob([props.vm.runtime._packagerAssets.icon.data]));
+    const [previewLoading, setPreviewLoading] = useState(null);
+    const readerLoading = new FileReader();
+    readerLoading.addEventListener("load", () => setPreviewLoading(readerLoading.result));
+    if (props.vm.runtime._packagerAssets.loading) readerLoading.readAsDataURL(new Blob([props.vm.runtime._packagerAssets.loading.data]));
+    const [previewCursor, setPreviewCursor] = useState(null);
+    const readerCursor = new FileReader();
+    readerCursor.addEventListener("load", () => setPreviewCursor(readerCursor.result));
+    if (props.vm.runtime._packagerAssets.cursor) readerCursor.readAsDataURL(new Blob([props.vm.runtime._packagerAssets.cursor.data]));
 
     const sections = [
         {
@@ -742,10 +754,15 @@ const SettingsModalComponent = props => {
                         <FileInput
                             onChange={async files => {
                                 if (files && files.length) {
+                                    readerIcon.readAsDataURL(files[0]);
                                     props.vm.runtime.setPackagerAsset("icon", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
                                 }
                             }}
-                            accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                            dataUrl={previewIcon}
+                            onRemove={() => {
+                                setPreviewIcon(null);
+                                props.vm.runtime.removePackagerAsset("icon");
+                            }}
                         />
                     )}
                 />
@@ -807,10 +824,15 @@ const SettingsModalComponent = props => {
                         <FileInput
                             onChange={async files => {
                                 if (files && files.length) {
+                                    readerLoading.readAsDataURL(files[0]);
                                     props.vm.runtime.setPackagerAsset("loading", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
                                 }
                             }}
-                            accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                            dataUrl={previewLoading}
+                            onRemove={() => {
+                                setPreviewLoading(null);
+                                props.vm.runtime.removePackagerAsset("loading");
+                            }}
                         />
                     )}
                 />
@@ -1065,10 +1087,15 @@ const SettingsModalComponent = props => {
                             <FileInput
                                 onChange={async files => {
                                     if (files && files.length) {
+                                        readerCursor.readAsDataURL(files[0]);
                                         props.vm.runtime.setPackagerAsset("cursor", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
                                     }
                                 }}
-                                accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                                dataUrl={previewCursor}
+                                onRemove={() => {
+                                    setPreviewCursor(null);
+                                    props.vm.runtime.removePackagerAsset("cursor");
+                                }}
                             />
                         )}
                     />
