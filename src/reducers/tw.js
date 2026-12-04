@@ -63,6 +63,8 @@ export const initialState = {
         packagedRuntime: true,
         target: 'html',
         appIcon: null,
+        appPackageName: '',
+        appWindowTitle: '',
         appWindowMode: 'window',
         appVersion: '1.0.0',
         appEscapeBehavior: 'unfullscreen-only',

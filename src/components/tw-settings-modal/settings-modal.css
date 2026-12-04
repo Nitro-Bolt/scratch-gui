@@ -486,3 +486,16 @@
 .section-body {
     margin-top: 0.25rem;
 }
+
+.code {
+    font-family: monospace;
+    height: 125px;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    padding: $space;
+    border-radius: $space;
+    border: 1px solid $ui-black-transparent;
+    background-color: $input-background;
+    color: inherit;
+}

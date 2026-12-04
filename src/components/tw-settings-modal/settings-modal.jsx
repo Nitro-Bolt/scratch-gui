@@ -12,6 +12,8 @@ import DocumentationLink from '../tw-documentation-link/documentation-link.jsx';
 import styles from './settings-modal.css';
 import helpIcon from './help-icon.svg';
 import {APP_NAME} from '../../lib/brand.js';
+import FancyColorPicker from '../nb-fancy-color-picker/color-picker.jsx';
+import FancyDropdown from '../nb-fancy-dropdown/dropdown.jsx';
 
 /* eslint-disable react/no-multi-comp */
 
@@ -53,6 +55,62 @@ const messages = defineMessages({
         description: 'Section title for advanced project settings',
         id: 'nb.projectSettings.advancedSettings'
     },
+    stageSizeModePreserveRatio: {
+        defaultMessage: 'Preserve aspect ratio',
+        id: 'nb.projectSettings.stageSizeMode.preserveRatio'
+    },
+    stageSizeModeIntegerScale: {
+        defaultMessage: 'Scale by whole-number multiples and center the stage',
+        id: 'nb.projectSettings.stageSizeMode.integerScale'
+    },
+    stageSizeModeIntegerScaleExtend: {
+        defaultMessage: 'Scale by whole-number multiples, then extend the stage to fill the screen (experimental)',
+        id: 'nb.projectSettings.stageSizeMode.integerScaleExtend'
+    },
+    stageSizeModeStretch: {
+        defaultMessage: 'Stretch stage to fill screen without changing actual size (experimental)',
+        id: 'nb.projectSettings.stageSizeMode.stretch'
+    },
+    stageSizeModeDynamicResize: {
+        defaultMessage: 'Dynamically resize size to match window size (experimental)',
+        id: 'nb.projectSettings.stageSizeMode.dynamicResize'
+    },
+    cursorNormal: {
+        defaultMessage: 'Normal cursor',
+        id: 'nb.projectSettings.cursor.normal'
+    },
+    cursorNone: {
+        defaultMessage: 'No cursor',
+        id: 'nb.projectSettings.cursor.none'
+    },
+    cursorCustom: {
+        defaultMessage: 'Custom cursor',
+        id: 'nb.projectSettings.cursor.custom'
+    },
+    cloudModeWs: {
+        defaultMessage: 'Connect to cloud variable server',
+        id: 'nb.projectSettings.cloudMode.ws'
+    },
+    cloudModeLocal: {
+        defaultMessage: 'Store in local storage',
+        id: 'nb.projectSettings.cloudMode.local'
+    },
+    cloudModeIgnore: {
+        defaultMessage: 'Ignore',
+        id: 'nb.projectSettings.cloudMode.ignore'
+    },
+    cloudModeAdvanced: {
+        defaultMessage: 'Advanced',
+        id: 'nb.projectSettings.cloudMode.advanced'
+    },
+    extensionPermissionsAllowAll: {
+        defaultMessage: 'Allow all without asking',
+        id: 'nb.projectSettings.extensionPermissions.allowAll'
+    },
+    extensionPermissionsAsk: {
+        defaultMessage: 'Ask the user when requested',
+        id: 'nb.projectSettings.extensionPermissions.ask'
+    }
 });
 
 const LearnMore = props => (
@@ -525,7 +583,6 @@ const SettingsModalComponent = props => {
                                 />
                                 <BufferedInput
                                     value={props.packagerOptions.username}
-                                    // eslint-disable-next-line react/jsx-no-bind
                                     onSubmit={value => {
                                         props.onPackagerOptionChange('username', value);
                                     }}
@@ -534,12 +591,10 @@ const SettingsModalComponent = props => {
                                 />
                             </div>
                         )}
-                        help={<>
-                            <FormattedMessage
-                                id="nb.projectSettings.usernameHelp"
-                                defaultMessage={"Each \"#\" gets replaced with a random number. This is only used in packaged projects."}
-                            />
-                        </>}
+                        help={<FormattedMessage
+                            id="nb.projectSettings.usernameHelp"
+                            defaultMessage={"Each \"#\" gets replaced with a random number. This is only used in packaged projects."}
+                        />}
                     />
                 )}
                 <Header>
@@ -567,7 +622,7 @@ const SettingsModalComponent = props => {
                         <FormattedMessage
                             defaultMessage="Window & Stage"
                             description="Project settings window section"
-                            id="nb.projectSettings.runtime.window"
+                            id="nb.projectSettings.windowAndStage"
                         />
                     </Header>
                     <BooleanSetting
@@ -584,6 +639,35 @@ const SettingsModalComponent = props => {
                     />
                     <CustomStageSize
                         {...props}
+                    />
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Resize mode"
+                                    id="nb.projectSettings.resizeMode"
+                                />
+                                <FancyDropdown
+                                    onChange={event => {
+                                        props.onPackagerOptionChange('resizeMode', event.target.value);
+                                    }}
+                                    value={props.packagerOptions.resizeMode}
+                                    style={{
+                                        width: "20rem"
+                                    }}
+                                >
+                                    <option value="preserve-ratio">{props.intl.formatMessage(messages.stageSizeModePreserveRatio)}</option>
+                                    <option value="integer-scale">{props.intl.formatMessage(messages.stageSizeModeIntegerScale)}</option>
+                                    <option value="integer-scale-extend">{props.intl.formatMessage(messages.stageSizeModeIntegerScaleExtend)}</option>
+                                    <option value="stretch">{props.intl.formatMessage(messages.stageSizeModeStretch)}</option>
+                                    <option value="dynamic-resize">{props.intl.formatMessage(messages.stageSizeModeDynamicResize)}</option>
+                                </FancyDropdown>
+                            </div>
+                        )}
+                        help={<FormattedMessage
+                            defaultMessage="Controls the behavior of the stage when the window/page is resized."
+                            id="nb.projectSettings.resizeModeHelp"
+                        />}
                     />
                 </>}
                 <Header>
@@ -610,19 +694,572 @@ const SettingsModalComponent = props => {
         },
         {
             title: messages.playerSettings,
-            content: <Box></Box>
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Page title:"
+                                id="nb.projectSettings.appWindowTitle"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.loadingScreenText}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('appWindowTitle', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appWindowTitleHelp"
+                        defaultMessage="The title of the page or window of packaged project. If left blank, the project title will be used."
+                    />}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Loading Screen"
+                        description="Project settings modal section"
+                        id="nb.projectModal.loadingScreen"
+                    />
+                </Header>
+                <BooleanSetting
+                    value={props.packagerOptions.loadingScreenProgressBar}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenProgressBar"
+                        defaultMessage="Show progress bar"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenProgressBarHelp"
+                        defaultMessage="Shows a progress bar in the center of the screen while the project loads."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('loadingScreenProgressBar', e.target.checked)}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Loading screen text:"
+                                id="nb.projectSettings.loadingScreenText"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.loadingScreenText}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('loadingScreenText', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenTextHelp"
+                        defaultMessage="Text that displays while the project loads."
+                    />}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Controls"
+                        description="Project settings modal section"
+                        id="nb.projectModal.controls"
+                    />
+                </Header>
+                <BooleanSetting
+                    value={props.packagerOptions.autoplay}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.autoplay"
+                        defaultMessage="Start project automatically"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.autoplayHelp"
+                        defaultMessage="If checked, the project will start immediately upon opening the window/page. If unchecked, a big green flag will appear."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('autoplay', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.controlsGreenFlag}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.controlsGreenFlag"
+                        defaultMessage="Show green flag button in controls"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.controlsGreenFlagHelp"
+                        defaultMessage="Whether to show the green flag in the project controls."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('controlsGreenFlag', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.controlsPause}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.controlsPause"
+                        defaultMessage="Show pause button in controls"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.controlsPauseHelp"
+                        defaultMessage="Whether to show the pause button in the project controls."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('controlsPause', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.controlsStopAll}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.controlsStopAll"
+                        defaultMessage="Show stop button in controls"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.controlsStopAllHelp"
+                        defaultMessage="Whether to show the stop button in the project controls."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('controlsStopAll', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.controlsFullscreen}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.controlsFullscreen"
+                        defaultMessage="Show full screen button in controls"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.controlsFullscreenHelp"
+                        defaultMessage="Whether to show the full screen button in the project controls."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('controlsFullscreen', e.target.checked)}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Colors"
+                        description="Project settings modal section"
+                        id="nb.projectModal.colors"
+                    />
+                </Header>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Background color"
+                                id="nb.projectSettings.appearanceBackground"
+                            />
+                            <FancyColorPicker
+                                value={props.packagerOptions.appearanceBackground}
+                                onChange={value => {
+                                    props.onPackagerOptionChange('appearanceBackground', value);
+                                }}
+                                showIcon={false}
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appearanceBackgroundHelp"
+                        defaultMessage="The color of the background of the packaged project window."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Foreground color"
+                                id="nb.projectSettings.appearanceForeground"
+                            />
+                            <FancyColorPicker
+                                value={props.packagerOptions.appearanceForeground}
+                                onChange={value => {
+                                    props.onPackagerOptionChange('appearanceForeground', value);
+                                }}
+                                showIcon={false}
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appearanceForegroundHelp"
+                        defaultMessage="The color of the progress bar, some icons, and some text."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Accent color"
+                                id="nb.projectSettings.appearanceAccent"
+                            />
+                            <FancyColorPicker
+                                value={props.packagerOptions.appearanceAccent}
+                                onChange={value => {
+                                    props.onPackagerOptionChange('appearanceAccent', value);
+                                }}
+                                showIcon={false}
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appearanceAccentHelp"
+                        defaultMessage="The color of active/hovered controls, the ask prompt, and context menus"
+                    />}
+                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Monitors"
+                        description="Project settings modal section"
+                        id="nb.projectModal.monitors"
+                    />
+                </Header>
+                <BooleanSetting
+                    value={props.packagerOptions.monitorsEditableLists}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.monitorsEditableLists"
+                        defaultMessage="Editable lists"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.monitorsEditableListsHelp"
+                        defaultMessage="Allows viewers of the project to add, edit, and remove items from lists via monitors."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('monitorsEditableLists', e.target.checked)}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Variable color"
+                                id="nb.projectSettings.monitorsVariableColor"
+                            />
+                            <FancyColorPicker
+                                value={props.packagerOptions.monitorsVariableColor}
+                                onChange={value => {
+                                    props.onPackagerOptionChange('monitorsVariableColor', value);
+                                }}
+                                showIcon={false}
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.monitorsVariableColorHelp"
+                        defaultMessage="The color of variable monitors."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="List color"
+                                id="nb.projectSettings.monitorsListColor"
+                            />
+                            <FancyColorPicker
+                                value={props.packagerOptions.monitorsListColor}
+                                onChange={value => {
+                                    props.onPackagerOptionChange('monitorsListColor', value);
+                                }}
+                                showIcon={false}
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.monitorsListColorHelp"
+                        defaultMessage="The color of list monitors."
+                    />}
+                />
+            </Box>
         },
         {
             title: messages.inputSettings,
-            content: <Box></Box>
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Cursor type"
+                                id="nb.projectSettings.cursor"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('cursorType', event.target.value);
+                                }}
+                                value={props.packagerOptions.cursorType}
+                            >
+                                <option value="auto">{props.intl.formatMessage(messages.cursorNormal)}</option>
+                                <option value="none">{props.intl.formatMessage(messages.cursorNone)}</option>
+                                <option value="custom">{props.intl.formatMessage(messages.cursorCustom)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="The type of cursor users will have on your project."
+                        id="nb.projectSettings.cursorHelp"
+                    />}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.chunksPointerlock}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.pointerlock"
+                        defaultMessage="Lock mouse cursor"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.pointerlockHelp"
+                        defaultMessage="If checked, the mouse cursor will always be locked. Use the Pointerlock extension to use it ephemerally."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('chunksPointerlock', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.chunksGamepad}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.gamepad"
+                        defaultMessage="Support USB or Bluetooth gamepads/controllers"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.gamepadHelp"
+                        defaultMessage="Allows users to connect gamepads/controllers and use them with your project."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('chunksGamepad', e.target.checked)}
+                />
+            </Box>
         },
         {
             title: messages.cloudSettings,
-            content: <Box></Box>
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Mode"
+                                id="nb.projectSettings.cloudMode"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('cloudMode', event.target.value);
+                                }}
+                                value={props.packagerOptions.cloudMode}
+                            >
+                                <option value="ws">{props.intl.formatMessage(messages.cloudModeWs)}</option>
+                                <option value="local">{props.intl.formatMessage(messages.cloudModeLocal)}</option>
+                                <option value="">{props.intl.formatMessage(messages.cloudModeIgnore)}</option>
+                                <option value="custom">{props.intl.formatMessage(messages.cloudModeAdvanced)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<>
+                        <p>
+                            <FormattedMessage
+                                id="nb.projectSettings.cloudModeHelp1"
+                                defaultMessage={"\"Connect to cloud variable server\" syncs variables with other users."}
+                            />
+                        </p>
+                        <p>
+                            <FormattedMessage
+                                id="nb.projectSettings.cloudModeHelp2"
+                                defaultMessage={"\"Store in local storage\" stores variables on each user's computer and restores them when the project is opened. If a user has multiple windows/tabs of the project open, changes will sync between those windows."}
+                            />
+                        </p>
+                        <p>
+                            <FormattedMessage
+                                id="nb.projectSettings.cloudModeHelp3"
+                                defaultMessage={"\"Ignore\" treats cloud variables like normal variables."}
+                            />
+                        </p>
+                        <p>
+                            <FormattedMessage
+                                id="nb.projectSettings.cloudModeHelp4"
+                                defaultMessage={"\"Advanced\" uses a different mode for each variable, so some variables can sync with other users but others can be stored locally, for example."}
+                            />
+                        </p>
+                    </>}
+                />
+                {props.packagerOptions.cloudMode === "ws" && (
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Cloud host:"
+                                    id="nb.projectSettings.cloudHost"
+                                />
+                                <BufferedInput
+                                    value={props.packagerOptions.cloudHost}
+                                    onSubmit={value => {
+                                        props.onPackagerOptionChange('cloudHost', value);
+                                    }}
+                                    type="text"
+                                    spellCheck="false"
+                                />
+                            </div>
+                        )}
+                        help={<FormattedMessage
+                            id="nb.projectSettings.cloudHostHelp"
+                            defaultMessage="The WebSocket URL to connect to for cloud variables."
+                        />}
+                    />
+                )}
+                <BooleanSetting
+                    value={props.packagerOptions.specialCloudBehaviors}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.specialCloudBehaviors"
+                        defaultMessage="Special cloud behaviors"
+                    />}
+                    help={<a href="https://docs.nitrobolt.org/cloud/special" target="_blank">{"https://docs.nitrobolt.org/cloud/special"}</a>}
+                    onChange={e => props.onPackagerOptionChange('specialCloudBehaviors', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.unsafeCloudBehaviors}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.unsafeCloudBehaviors"
+                        defaultMessage="Unsafe cloud behaviors"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.unsafeCloudBehaviorsHelp"
+                        defaultMessage="Unsafe cloud behaviors allows the packaged project to execute arbitrary code outside of the sandbox that projects are typically executed in. Depending on the environment you're packaging for, this grants projects full control over your computer."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('unsafeCloudBehaviors', e.target.checked)}
+                />
+            </Box>
         },
         {
             title: messages.advancedSettings,
-            content: <Box></Box>
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Extension permissions"
+                                id="nb.projectSettings.extensionPermissions"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('extensionPermissions', event.target.value);
+                                }}
+                                value={props.packagerOptions.extensionPermissions}
+                            >
+                                <option value="all">{props.intl.formatMessage(messages.extensionPermissionsAllowAll)}</option>
+                                <option value="ask">{props.intl.formatMessage(messages.extensionPermissionsAsk)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Whether to allow all extensions or ask the user for permission first."
+                        id="nb.projectSettings.extensionPermissionsHelp"
+                    />}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.bakeExtensions}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.bakeExtensions"
+                        defaultMessage="Bake extensions"
+                    />}
+                    help={<FormattedMessage
+                        defaultMessage="If checked, NitroBolt will try to embed cached copy of custom extensions instead of downloading them each time the project is run."
+                        id="nb.projectSettings.bakeExtensionsHelp"
+                    />}
+                    onChange={e => props.onPackagerOptionChange('bakeExtensions', e.target.checked)}
+                />
+                <Setting
+                    primary={(
+                        <div className={styles.label}>
+                            <FormattedMessage
+                                defaultMessage="Custom CSS"
+                                id="nb.projectSettings.customCss"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Use custom CSS in the project window/page."
+                        id="nb.projectSettings.customCssHelp"
+                    />}
+                    secondary={<textarea
+                        className={styles.code}
+                        onChange={event => {
+                            props.onPackagerOptionChange('customCSS', event.target.value);
+                        }}
+                        value={props.packagerOptions.customCSS}
+                        spellCheck={false}
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={styles.label}>
+                            <FormattedMessage
+                                defaultMessage="Custom JS"
+                                id="nb.projectSettings.customJs"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Use custom JS in the project window/page."
+                        id="nb.projectSettings.customJsHelp"
+                    />}
+                    secondary={<textarea
+                        className={styles.code}
+                        onChange={event => {
+                            props.onPackagerOptionChange('customJS', event.target.value);
+                        }}
+                        value={props.packagerOptions.customJS}
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Project ID:"
+                                id="nb.projectSettings.projectId"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.projectId}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('projectId', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.projectIdHelp"
+                        defaultMessage="Used when connecting to a cloud variable server and storing local cloud variables."
+                    />}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.packagedRuntime}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.packagedRuntime"
+                        defaultMessage="Packaged runtime"
+                    />}
+                    help={<FormattedMessage
+                        defaultMessage="Removes raw asset data after loading to save RAM."
+                        id="nb.projectSettings.packagedRuntimeHelp"
+                    />}
+                    onChange={e => props.onPackagerOptionChange('packagedRuntime', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.maxTextureDimension !== 2048}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.maxTextureDimension"
+                        defaultMessage="Increase maximum vector costume resolution"
+                    />}
+                    help={<FormattedMessage
+                        defaultMessage="Increases maximum costume resolution to make large costumes look better. This may increase memory use and cause crashes."
+                        id="nb.projectSettings.maxTextureDimensionHelp"
+                    />}
+                    onChange={e => props.onPackagerOptionChange('maxTextureDimension', 2048 * (e.target.checked ? 2 : 1))}
+                />
+            </Box>
         }
     ];
     return <Modal
@@ -640,7 +1277,6 @@ const SettingsModalComponent = props => {
                             className={classNames(styles.topicItem, {
                                 [styles.active]: selectedSectionIndex === index
                             })}
-                            // eslint-disable-next-line react/jsx-no-bind
                             onClick={() => setSelectedSectionIndex(index)}
                         >
                             {section.icon &&
