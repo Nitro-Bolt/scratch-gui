@@ -14,6 +14,7 @@ import helpIcon from './help-icon.svg';
 import {APP_NAME} from '../../lib/brand.js';
 import FancyColorPicker from '../nb-fancy-color-picker/color-picker.jsx';
 import FancyDropdown from '../nb-fancy-dropdown/dropdown.jsx';
+import FileInput from './file-input.jsx';
 
 /* eslint-disable react/no-multi-comp */
 
@@ -545,6 +546,7 @@ const SettingsModalComponent = props => {
     const [selectedSectionIndex, setSelectedSectionIndex] = useState(props.activeTab ?? 0);
     const [expandedSections, setExpandedSections] = useState({});
 
+
     const sections = [
         {
             title: messages.runtimeSettings,
@@ -723,6 +725,30 @@ const SettingsModalComponent = props => {
                         defaultMessage="The title of the page or window of packaged project. If left blank, the project title will be used."
                     />}
                 />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Page icon"
+                                id="nb.projectSettings.appWindowIcon"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appWindowIconHelp"
+                        defaultMessage="The icon used for the project app/page."
+                    />}
+                    secondary={(
+                        <FileInput
+                            onChange={async files => {
+                                if (files && files.length) {
+                                    props.vm.runtime.setPackagerAsset("icon", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
+                                }
+                            }}
+                            accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                        />
+                    )}
+                />
                 <Header>
                     <FormattedMessage
                         defaultMessage="Loading Screen"
@@ -763,6 +789,30 @@ const SettingsModalComponent = props => {
                         id="nb.projectSettings.loadingScreenTextHelp"
                         defaultMessage="Text that displays while the project loads."
                     />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Loading screen image"
+                                id="nb.projectSettings.loadingScreenImage"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenImageHelp"
+                        defaultMessage="An image displayed during project loading."
+                    />}
+                    secondary={(
+                        <FileInput
+                            onChange={async files => {
+                                if (files && files.length) {
+                                    props.vm.runtime.setPackagerAsset("loading", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
+                                }
+                            }}
+                            accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                        />
+                    )}
                 />
                 <Header>
                     <FormattedMessage
@@ -993,10 +1043,36 @@ const SettingsModalComponent = props => {
                         </div>
                     )}
                     help={<FormattedMessage
-                        defaultMessage="The type of cursor users will have on your project."
+                        defaultMessage="The type of cursor users will have on the project."
                         id="nb.projectSettings.cursorHelp"
                     />}
                 />
+                {props.packagerOptions.cursorType === "custom" && (
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Cursor image"
+                                    id="nb.projectSettings.cursorImage"
+                                />
+                            </div>
+                        )}
+                        help={<FormattedMessage
+                            defaultMessage="The custom cursor users will have on the project."
+                            id="nb.projectSettings.cursorImageHelp"
+                        />}
+                        secondary={(
+                            <FileInput
+                                onChange={async files => {
+                                    if (files && files.length) {
+                                        props.vm.runtime.setPackagerAsset("cursor", files[0].name.slice(files[0].name.lastIndexOf(".") + 1), await files[0].arrayBuffer());
+                                    }
+                                }}
+                                accept=".png,.jpg,.jpeg,.bmp,.svg,.ico"
+                            />
+                        )}
+                    />
+                )}
                 <BooleanSetting
                     value={props.packagerOptions.chunksPointerlock}
                     label={<FormattedMessage

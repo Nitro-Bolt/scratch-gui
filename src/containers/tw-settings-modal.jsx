@@ -99,7 +99,6 @@ class UsernameModal extends React.Component {
         const {
             /* eslint-disable no-unused-vars */
             onClose,
-            vm,
             /* eslint-enable no-unused-vars */
             ...props
         } = this.props;
@@ -162,7 +161,8 @@ UsernameModal.propTypes = {
         height: PropTypes.number
     }),
     disableCompiler: PropTypes.bool,
-    packagerOptions: PropTypes.object
+    packagerOptions: PropTypes.object,
+    onSetPackagerAsset: PropTypes.func
 };
 
 const mapStateToProps = state => ({
