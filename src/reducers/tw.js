@@ -63,7 +63,7 @@ export const initialState = {
         packagedRuntime: true,
         target: 'html',
         appIcon: null,
-        appPackageName: '',
+        appPackageName: 'project',
         appWindowTitle: '',
         appWindowMode: 'window',
         appVersion: '1.0.0',

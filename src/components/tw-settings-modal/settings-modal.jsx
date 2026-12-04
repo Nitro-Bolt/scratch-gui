@@ -36,6 +36,11 @@ const messages = defineMessages({
         description: 'Section title for project runtime settings',
         id: 'nb.projectSettings.runtimeSettings'
     },
+    appSettings: {
+        defaultMessage: 'Application',
+        description: 'Section title for packaged app settings',
+        id: 'nb.projectSettings.appSettings'
+    },
     playerSettings: {
         defaultMessage: 'Player',
         description: 'Section title for project player settings',
@@ -111,6 +116,34 @@ const messages = defineMessages({
     extensionPermissionsAsk: {
         defaultMessage: 'Ask the user when requested',
         id: 'nb.projectSettings.extensionPermissions.ask'
+    },
+    windowModeWindow: {
+        defaultMessage: 'Windowed',
+        id: 'nb.projectSettings.windowMode.window'
+    },
+    windowModeMaximized: {
+        defaultMessage: 'Maximized',
+        id: 'nb.projectSettings.windowMode.maximize'
+    },
+    windowModeFullscreen: {
+        defaultMessage: 'Full screen',
+        id: 'nb.projectSettings.windowMode.fullscreen'
+    },
+    escapeBehaviorUnFullscreenOnly: {
+        defaultMessage: 'Leave full screen only',
+        id: 'nb.projectSettings.escapeBehavior.unFullscreenOnly'
+    },
+    escapeBehaviorExitOnly: {
+        defaultMessage: 'Close window',
+        id: 'nb.projectSettings.escapeBehavior.exitOnly'
+    },
+    escapeBehaviorUnFullscreenOrExit: {
+        defaultMessage: 'Leave full screen or close window',
+        id: 'nb.projectSettings.escapeBehavior.unFullscreenOrExit'
+    },
+    escapeBehaviorNothing: {
+        defaultMessage: 'Do nothing',
+        id: 'nb.projectSettings.escapeBehavior.nothing'
     }
 });
 
@@ -704,6 +737,134 @@ const SettingsModalComponent = props => {
                         {...props}
                     />
                 )}
+            </Box>
+        },
+        {
+            title: messages.appSettings,
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Package name:"
+                                id="nb.projectSettings.appPackageName"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.appPackageName}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('appPackageName', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appPackageNameHelp"
+                        defaultMessage="This should be a unique name used only by your application. The same project should always have the same package name."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Package version:"
+                                id="nb.projectSettings.appVersion"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.appVersion}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('appVersion', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appVersionHelp"
+                        defaultMessage="The version of the project. Updating the version is completely optional and doesn't affect your project's behavior. It may appear in places like about screens depending on the environment. Should be formatted as X.Y.Z."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Initial window size"
+                                id="nb.projectSettings.appWindowMode"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('appWindowMode', event.target.value);
+                                }}
+                                value={props.packagerOptions.appWindowMode}
+                            >
+                                <option value="window">{props.intl.formatMessage(messages.windowModeWindow)}</option>
+                                <option value="maximize">{props.intl.formatMessage(messages.windowModeMaximized)}</option>
+                                <option value="fullscreen">{props.intl.formatMessage(messages.windowModeFullscreen)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Controls the initial size of the window."
+                        id="nb.projectSettings.appWindowModeHelp"
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Escape behavior"
+                                id="nb.projectSettings.escapeBehavior"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('appEscapeBehavior', event.target.value);
+                                }}
+                                value={props.packagerOptions.appEscapeBehavior}
+                            >
+                                <option value="unfullscreen-only">{props.intl.formatMessage(messages.escapeBehaviorUnFullscreenOnly)}</option>
+                                <option value="exit-only">{props.intl.formatMessage(messages.escapeBehaviorExitOnly)}</option>
+                                <option value="unfullscreen-or-exit">{props.intl.formatMessage(messages.escapeBehaviorUnFullscreenOrExit)}</option>
+                                <option value="nothing">{props.intl.formatMessage(messages.escapeBehaviorNothing)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Controls what happens when the escape key is pressed while the project window is focused."
+                        id="nb.projectSettings.escapeBehaviorHelp"
+                    />}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.appBackgroundThrottling}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.appBackgroundThrottling"
+                        defaultMessage="Background throttling"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appBackgroundThrottlingHelp"
+                        defaultMessage="Allows the project to be throttled when minimized or hidden."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('appBackgroundThrottling', e.target.checked)}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.appWindowControls === 'frameless'}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.appWindowControls"
+                        defaultMessage="Frameless window"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appWindowControlsHelp"
+                        defaultMessage="If checked, the window will not have a header bar."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('appWindowControls', props.packagerOptions.appWindowControls === 'frameless' ? 'default' : 'frameless')}
+                />
             </Box>
         },
         {
