@@ -515,6 +515,33 @@ const SettingsModalComponent = props => {
                     value={props.warpTimer}
                     onChange={props.onWarpTimerChange}
                 />
+                {!props.isEmbedded && (
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Username:"
+                                    id="nb.projectSettings.username"
+                                />
+                                <BufferedInput
+                                    value={props.packagerOptions.username}
+                                    // eslint-disable-next-line react/jsx-no-bind
+                                    onSubmit={value => {
+                                        props.onPackagerOptionChange('username', value);
+                                    }}
+                                    type="text"
+                                    spellCheck="false"
+                                />
+                            </div>
+                        )}
+                        help={<>
+                            <FormattedMessage
+                                id="nb.projectSettings.usernameHelp"
+                                defaultMessage={"Each \"#\" gets replaced with a random number. This is only used in packaged projects."}
+                            />
+                        </>}
+                    />
+                )}
                 <Header>
                     <FormattedMessage
                         defaultMessage="Remove Limits"
@@ -538,37 +565,25 @@ const SettingsModalComponent = props => {
                 {!props.isEmbedded && <>
                     <Header>
                         <FormattedMessage
-                            defaultMessage="Packager"
-                            description="Project settings modal section"
-                            id="nb.projectSettings.runtime.packager"
+                            defaultMessage="Window & Stage"
+                            description="Project settings window section"
+                            id="nb.projectSettings.runtime.window"
                         />
                     </Header>
-                    <Setting
-                        primary={(
-                            <div className={classNames(styles.label, styles.customStageSize)}>
-                                <FormattedMessage
-                                    defaultMessage="Username:"
-                                    id="nb.projectSettings.username"
-                                />
-                                <BufferedInput
-                                    value={props.packagerOptions.username}
-                                    // eslint-disable-next-line react/jsx-no-bind
-                                    onSubmit={value => {
-                                        props.onPackagerOptionChange("username", value);
-                                    }}
-                                    type="text"
-                                    pattern="[a-zA-Z0-9_\-#]*"
-                                    maxLength="20"
-                                    spellCheck="false"
-                                />
-                            </div>
-                        )}
-                        help={<>
-                            <FormattedMessage
-                                id="nb.projectSettings.usernameHelp"
-                                defaultMessage={"Each \"#\" gets replaced with a random number."}
-                            />
-                        </>}
+                    <BooleanSetting
+                        value={props.packagerOptions.closeWhenStopped}
+                        label={<FormattedMessage
+                            id="nb.projectSettings.closeWhenStopped"
+                            defaultMessage="Close window when project stops"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.projectSettings.closeWhenStoppedHelp"
+                            defaultMessage="Closes the project window when the project finishes running."
+                        />}
+                        onChange={e => props.onPackagerOptionChange('closeWhenStopped', e.target.checked)}
+                    />
+                    <CustomStageSize
+                        {...props}
                     />
                 </>}
                 <Header>
@@ -578,11 +593,6 @@ const SettingsModalComponent = props => {
                         id="tw.settingsModal.dangerZone"
                     />
                 </Header>
-                {!props.isEmbedded && (
-                    <CustomStageSize
-                        {...props}
-                    />
-                )}
                 <DisableErrorCatching
                     value={props.disableErrorCatching}
                     onChange={props.onDisableErrorCatchingChange}
