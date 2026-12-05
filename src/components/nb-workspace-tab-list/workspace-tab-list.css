@@ -1,0 +1,48 @@
+@import '../../css/colors.css';
+@import '../../css/units.css';
+
+.container {
+    display: contents;
+}
+
+.popout {
+    background-color: $ui-white;
+    width: calc($space * 2.5);
+    height: calc($space * 8);
+    position: absolute;
+    top: calc($space * 14);
+    right: 0;
+    border: 1px solid $ui-black-transparent;
+    border-top-left-radius: $space;
+    border-bottom-left-radius: $space;
+    border-right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.popout.open {
+    right: calc($space * 31 - 1px);
+}
+
+.popout > img {
+    rotate: 90deg;
+    user-select: none;
+}
+
+.popout.open > img {
+    rotate: -90deg;
+}
+
+.list {
+    position: absolute;
+    top: $space;
+    right: $space;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $space;
+    background-color: $ui-white;
+    width: calc($space * 30);
+    height: calc($space * 35);
+}
