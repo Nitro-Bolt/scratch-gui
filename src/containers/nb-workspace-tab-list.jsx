@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import bindAll from 'lodash.bindall';
+import { connect } from 'react-redux';
 
 import WorkspaceTabListComponent from '../components/nb-workspace-tab-list/workspace-tab-list.jsx';
-import { connect } from 'react-redux';
 
 class WorkspaceTabList extends React.Component {
     constructor(props) {
@@ -12,8 +12,7 @@ class WorkspaceTabList extends React.Component {
             'handleToggleOpen'
         ]);
         this.state = {
-            isOpen: false,
-            tabs: []
+            isOpen: false
         };
     }
 
@@ -27,14 +26,14 @@ class WorkspaceTabList extends React.Component {
         return <WorkspaceTabListComponent
             isOpen={this.state.isOpen}
             onClick={this.handleToggleOpen}
-            tabs={this.state.tabs}
             {...this.props}
         />;
     }
 }
 
 const mapStateToProps = state => ({
-    theme: state.scratchGui.theme.theme
+    theme: state.scratchGui.theme.theme,
+    tabs: state.scratchGui.vm.editingTarget.tabs
 });
 
 export default connect(

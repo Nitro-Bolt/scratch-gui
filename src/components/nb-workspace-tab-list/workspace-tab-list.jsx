@@ -32,18 +32,18 @@ const WorkspaceTabListComponent = ({
         </div>
         {isOpen && (
             <div className={styles.list}>
-                {tabs.map((tab, i) => (
+                {Object.keys(tabs).map((tabId) => (
                     <div
                         className={styles.listItem}
-                        key={i}
+                        key={tabId}
                     >
                         <div
                             className={styles.color}
                             style={{
-                                backgroundColor: tab.color
+                                backgroundColor: tabs[tabId].colour
                             }}
                         />
-                        <span>{tab.name}</span>
+                        <span>{tabs[tabId].title}</span>
                     </div>
                 ))}
             </div>
