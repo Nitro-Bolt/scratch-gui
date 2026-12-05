@@ -45,4 +45,31 @@
     background-color: $ui-white;
     width: calc($space * 30);
     height: calc($space * 35);
+    padding: $space;
+}
+
+.list-item {
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: calc($space * 2);
+    font-size: calc($space * 1.6);
+    line-height: 0;
+    border-radius: calc($space / 2);
+    cursor: pointer;
+}
+
+.list-item:hover {
+    background-color: $input-background;
+}
+
+.list-item .color {
+    width: calc($space * 1.25);
+    height: calc($space * 1.25);
+    border-radius: 100%;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
 }

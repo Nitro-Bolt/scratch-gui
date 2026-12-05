@@ -13,6 +13,7 @@ import styles from './workspace-tab-list.css';
 const WorkspaceTabListComponent = ({
     isOpen,
     onClick,
+    tabs,
     theme
 }) => (
     <div className={styles.container}>
@@ -30,7 +31,22 @@ const WorkspaceTabListComponent = ({
             />
         </div>
         {isOpen && (
-            <div className={styles.list}></div>
+            <div className={styles.list}>
+                {tabs.map((tab, i) => (
+                    <div
+                        className={styles.listItem}
+                        key={i}
+                    >
+                        <div
+                            className={styles.color}
+                            style={{
+                                backgroundColor: tab.color
+                            }}
+                        />
+                        <span>{tab.name}</span>
+                    </div>
+                ))}
+            </div>
         )}
     </div>
 );
