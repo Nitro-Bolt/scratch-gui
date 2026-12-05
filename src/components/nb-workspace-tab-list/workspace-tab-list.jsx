@@ -11,6 +11,7 @@ import dropdownCaretBlack from '../icon-button/dropdown-caret.svg';
 import styles from './workspace-tab-list.css';
 
 const WorkspaceTabListComponent = ({
+    activeTab,
     isOpen,
     onClick,
     tabs,
@@ -34,7 +35,9 @@ const WorkspaceTabListComponent = ({
             <div className={styles.list}>
                 {Object.keys(tabs).map((tabId) => (
                     <div
-                        className={styles.listItem}
+                        className={classNames(styles.listItem, {
+                            [styles.active]: activeTab
+                        })}
                         key={tabId}
                     >
                         <div
@@ -52,6 +55,7 @@ const WorkspaceTabListComponent = ({
 );
 
 WorkspaceTabListComponent.propTypes = {
+    activeTab: PropTypes.string,
     isOpen: PropTypes.bool,
     onClick: PropTypes.func,
     tabs: PropTypes.array,

@@ -63,6 +63,10 @@
     background-color: $input-background;
 }
 
+.list-item.active {
+    background-color: $looks-light-transparent;
+}
+
 .list-item .color {
     width: calc($space * 1.25);
     height: calc($space * 1.25);
