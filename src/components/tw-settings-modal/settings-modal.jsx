@@ -61,6 +61,28 @@ const messages = defineMessages({
         description: 'Section title for advanced project settings',
         id: 'nb.projectSettings.advancedSettings'
     },
+    steamworksSettings: {
+        defaultMessage: 'Steamworks',
+        description: 'Section title for Steamworks settings',
+        id: 'nb.projectSettings.steamworksSettings'
+    },
+    steamworksOnErrorNothing: {
+        defaultMessage: 'Do nothing',
+        id: 'nb.projectSettings.steamworksOnError.nothing'
+    },
+    steamworksOnErrorWarning: {
+        defaultMessage: 'Show a warning and continue',
+        id: 'nb.projectSettings.steamworksOnError.warning'
+    },
+    steamworksOnErrorError: {
+        defaultMessage: 'Show an error and exit',
+        id: 'nb.projectSettings.steamworksOnError.error'
+    },
+    richPresenceSettings: {
+        defaultMessage: 'Rich Presence',
+        description: 'Section title for rich presence settings',
+        id: 'nb.projectSettings.richPresenceSettings'
+    },
     stageSizeModePreserveRatio: {
         defaultMessage: 'Preserve aspect ratio',
         id: 'nb.projectSettings.stageSizeMode.preserveRatio'
@@ -1522,6 +1544,98 @@ const SettingsModalComponent = props => {
                         id="nb.projectSettings.maxTextureDimensionHelp"
                     />}
                     onChange={e => props.onPackagerOptionChange('maxTextureDimension', 2048 * (e.target.checked ? 2 : 1))}
+                />
+            </Box>
+        },
+        {
+            title: messages.steamworksSettings,
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Steamworks App ID:"
+                                id="nb.projectSettings.steamworksAppId"
+                            />
+                            <BufferedInput
+                                value={props.packagerOptions.steamworksAppId}
+                                onSubmit={value => {
+                                    props.onPackagerOptionChange('steamworksAppId', value);
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.steamworksAppIdHelp"
+                        defaultMessage="The ID of the Steamworks app this project is connected to. Use 480 for testing with the Steamworks demo game."
+                    />}
+                />
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="If there is an error initializing Steamworks,"
+                                id="nb.projectSettings.steamworksOnError"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('steamworksOnError', event.target.value);
+                                }}
+                                value={props.packagerOptions.steamworksOnError}
+                            >
+                                <option value="ignore">{props.intl.formatMessage(messages.steamworksOnErrorNothing)}</option>
+                                <option value="warning">{props.intl.formatMessage(messages.steamworksOnErrorWarning)}</option>
+                                <option value="error">{props.intl.formatMessage(messages.steamworksOnErrorError)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Choose what happens if Steamworks fails to initialize."
+                        id="nb.projectSettings.steamworksOnErrorHelp"
+                    />}
+                />
+            </Box>
+        },
+        {
+            title: messages.richPresenceSettings,
+            content: <Box>
+                <p>
+                    <FormattedMessage
+                        defaultMessage="These settings only apply once the project is packaged."
+                        id="nb.projectSettings.packageDisclaimer"
+                    />
+                </p>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="If there is an error initializing Rich Presence,"
+                                id="nb.projectSettings.richPresenceOnError"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('richPresenceOnError', event.target.value);
+                                }}
+                                value={props.packagerOptions.richPresenceOnError}
+                            >
+                                <option value="ignore">{props.intl.formatMessage(messages.steamworksOnErrorNothing)}</option>
+                                <option value="warning">{props.intl.formatMessage(messages.steamworksOnErrorWarning)}</option>
+                                <option value="error">{props.intl.formatMessage(messages.steamworksOnErrorError)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Choose what happens if Rich Presence fails to initialize."
+                        id="nb.projectSettings.richPresenceOnErrorHelp"
+                    />}
                 />
             </Box>
         }
