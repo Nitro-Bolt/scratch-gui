@@ -32,23 +32,26 @@ const WorkspaceTabListComponent = ({
             />
         </div>
         {isOpen && (
-            <div className={styles.list}>
-                {Object.keys(tabs).map((tabId) => (
-                    <div
-                        className={classNames(styles.listItem, {
-                            [styles.active]: activeTab
-                        })}
-                        key={tabId}
-                    >
+            <div className={styles.listContainer}>
+                <div className={styles.list}>
+                    {Object.keys(tabs).map((tabId) => (
                         <div
-                            className={styles.color}
-                            style={{
-                                backgroundColor: tabs[tabId].colour ?? "#636363"
-                            }}
-                        />
-                        <span>{tabs[tabId].title}</span>
-                    </div>
-                ))}
+                            className={classNames(styles.listItem, {
+                                [styles.active]: activeTab
+                            })}
+                            key={tabId}
+                        >
+                            <div
+                                className={styles.color}
+                                style={{
+                                    backgroundColor: tabs[tabId].colour ?? "#636363"
+                                }}
+                            />
+                            <span>{tabs[tabId].title}</span>
+                        </div>
+                    ))}
+                </div>
+                <div className={styles.newButton}>{'+'}</div>
             </div>
         )}
     </div>

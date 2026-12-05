@@ -36,7 +36,7 @@
     rotate: -90deg;
 }
 
-.list {
+.list-container {
     position: absolute;
     top: $space;
     right: $space;
@@ -45,7 +45,14 @@
     background-color: $ui-white;
     width: calc($space * 30);
     height: calc($space * 35);
+}
+
+.list {
+    width: 100%;
+    height: 100%;
     padding: $space;
+    position: relative;
+    overflow-y: scroll;
 }
 
 .list-item {
@@ -76,4 +83,38 @@
     padding: 0;
     margin: 0;
     flex-shrink: 0;
+}
+
+.new-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: $space;
+    left: $space;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    width: calc(100% - $space * 2);
+    padding: 0.1rem 0.75rem;
+    margin-top: $space;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: $input-background;
+    color: $text-primary;
+    font-family: inherit;
+    font-weight: bold;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.new-button:hover,
+.new-button:focus-visible {
+    border-color: $looks-secondary;
+}
+
+.new-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.25rem $looks-transparent;
 }
