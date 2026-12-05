@@ -43,7 +43,7 @@ const WorkspaceTabListComponent = ({
                         <div
                             className={styles.color}
                             style={{
-                                backgroundColor: tabs[tabId].colour
+                                backgroundColor: tabs[tabId].colour ?? "#636363"
                             }}
                         />
                         <span>{tabs[tabId].title}</span>
