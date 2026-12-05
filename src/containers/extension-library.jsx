@@ -447,6 +447,7 @@ class ExtensionLibrary extends React.PureComponent {
                 const sourceExtensionsToExclude = source.id === 'turbowarp' ? [
                     'DTcameracontrols',
                     'SPcamera',
+                    'lmsTempVars2',
                     'penP',
                     'xeltallivclipblend',
                     'cst1229extendable'
