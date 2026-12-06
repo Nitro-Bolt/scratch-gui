@@ -19,8 +19,7 @@ const WorkspaceTabListComponent = ({
     onClick,
     onSetEditingId,
     onSetEditingName,
-    tabs,
-    theme
+    tabs
 }) => (
     <div className={styles.container}>
         <div
@@ -29,12 +28,13 @@ const WorkspaceTabListComponent = ({
             })}
             onClick={onClick}
         >
-            <img
-                src={theme === GUI_DARK ? dropdownCaretWhite : dropdownCaretBlack}
-                draggable={false}
-                width={10}
-                height={7}
+            <div
+                className={styles.color}
+                style={{
+                    backgroundColor: tabs[activeTab].colour ?? "#636363"
+                }}
             />
+            <div className={styles.name}>{tabs[activeTab].title}</div>
         </div>
         {isOpen && (
             <div className={styles.listContainer}>

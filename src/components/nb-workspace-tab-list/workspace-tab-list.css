@@ -7,24 +7,19 @@
 
 .popout {
     background-color: $ui-white;
-    width: calc($space * 2.5);
-    height: calc($space * 8);
+    color: $text-primary;
     position: absolute;
-    top: calc($space * 14);
-    right: 0;
+    top: $space;
+    right: $space;
     border: 1px solid $ui-black-transparent;
-    border-top-left-radius: $space;
-    border-bottom-left-radius: $space;
-    border-right: 0;
+    border-radius: $space;
     display: flex;
     align-items: center;
-    justify-content: center;
     z-index: 100;
     cursor: pointer;
-}
-
-.popout.open {
-    right: calc($space * 31 - 1px);
+    padding: 0.25rem 0.5rem;
+    gap: $space;
+    font-size: calc($space * 1.6);
 }
 
 .popout > img {
@@ -38,13 +33,15 @@
 
 .list-container {
     position: absolute;
-    top: $space;
+    top: calc($space * 5);
     right: $space;
     border: 1px solid $ui-black-transparent;
     border-radius: $space;
     background-color: $ui-white;
+    color: $text-primary;
     width: calc($space * 30);
     height: calc($space * 35);
+    box-shadow: 0 calc($space / 2) $space #0000003b;
 }
 
 .list {
@@ -73,7 +70,7 @@
     background-color: $looks-light-transparent;
 }
 
-.list-item .color {
+.color {
     width: calc($space * 1.25);
     height: calc($space * 1.25);
     border-radius: 100%;
@@ -84,12 +81,12 @@
     flex-shrink: 0;
 }
 
-.list-item .name {
+.name {
     background-color: transparent;
     color: inherit;
     font: inherit;
     border: none;
-    width: 0;
+    width: fit-content;
     flex-grow: 1;
     outline: none;
     border-radius: 3px;
