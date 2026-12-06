@@ -373,6 +373,7 @@ $fade-out-distance: 15px;
     position: absolute;
     top: 1.25rem;
     pointer-events: none;
+    display: none;
 }
 
 [dir="ltr"] .watermark {
