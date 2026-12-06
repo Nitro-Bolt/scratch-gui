@@ -12,8 +12,17 @@ class WorkspaceTabList extends React.Component {
             'handleToggleOpen'
         ]);
         this.state = {
-            isOpen: false
+            isOpen: false,
+            tabs: props.tabs,
+            activeTab: props.activeTab
         };
+
+        props.runtime.addListener('WORKSPACE_TABS_UPDATE', (tabs) => {
+            this.setState({ tabs });
+        });
+        props.runtime.addListener('WORKSPACE_ACTIVE_TAB_UPDATE', (activeTab) => {
+            this.setState({ activeTab });
+        });
     }
 
     handleToggleOpen() {
@@ -23,10 +32,18 @@ class WorkspaceTabList extends React.Component {
     }
 
     render() {
+        const {
+            activeTab,
+            runtime,
+            tabs,
+            ...componentProps
+        } = this.props;
         return <WorkspaceTabListComponent
+            activeTab={this.state.activeTab}
             isOpen={this.state.isOpen}
             onClick={this.handleToggleOpen}
-            {...this.props}
+            tabs={this.state.tabs}
+            {...componentProps}
         />;
     }
 }
@@ -35,7 +52,8 @@ const mapStateToProps = state => ({
     theme: state.scratchGui.theme.theme,
     tabs: state.scratchGui.vm.editingTarget?.tabs || {},
     activeTab: state.scratchGui.vm.editingTarget?.activeTab,
-    editingTarget: state.scratchGui.vm.editingTarget
+    editingTarget: state.scratchGui.vm.editingTarget,
+    runtime: state.scratchGui.vm.runtime
 });
 
 export default connect(

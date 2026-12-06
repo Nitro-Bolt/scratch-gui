@@ -41,6 +41,7 @@ const WorkspaceTabListComponent = ({
                                 [styles.active]: activeTab === tabId
                             })}
                             key={tabId}
+                            onClick={() => editingTarget.activateTab(tabId)}
                         >
                             <div
                                 className={styles.color}
