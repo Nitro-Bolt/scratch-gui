@@ -566,10 +566,10 @@ body:not(.sa-columns-enabled) [class*="gui_tab-panel"] [class*="gui_extension-bu
 }
 
 [class*="prompt_body"],
-[class*="custom-procedures_body"],
-[class*="settings-modal_body"] {
+[class*="custom-procedures_body"] {
   padding: 1rem;
 }
+
 [class*="modal_modal-content"] [class*="box_box"] button {
   padding: 0.5rem 0.75rem;
 }
