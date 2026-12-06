@@ -35,7 +35,7 @@ class WorkspaceTabList extends React.Component {
             const target = nextProps.sprites?.[nextProps.editingTargetId] ?? nextProps.stage;
             this.setState({
                 tabs: target?.tabs ?? {},
-                activeTab: target?.activeTab ?? 0
+                activeTab: target?.activeTab
             });
         }
     }

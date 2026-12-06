@@ -3,11 +3,6 @@ import React from 'react';
 import classNames from 'classnames';
 import { injectIntl } from 'react-intl';
 
-import { GUI_DARK } from '../../lib/themes';
-
-import dropdownCaretWhite from '../menu-bar/dropdown-caret.svg';
-import dropdownCaretBlack from '../icon-button/dropdown-caret.svg';
-
 import styles from './workspace-tab-list.css';
 
 const WorkspaceTabListComponent = ({
@@ -26,23 +21,21 @@ const WorkspaceTabListComponent = ({
         className={styles.container}
         dir={isRtl ? "rtl" : "ltr"}
     >
-        {tabs[activeTab] && (
+        <div
+            className={classNames(styles.popout, {
+                [styles.open]: isOpen
+            })}
+            onClick={onClick}
+        >
             <div
-                className={classNames(styles.popout, {
-                    [styles.open]: isOpen
-                })}
-                onClick={onClick}
-            >
-                <div
-                    className={styles.color}
-                    style={{
-                        backgroundColor: tabs[activeTab].colour ?? "#636363"
-                    }}
-                />
-                <div className={styles.name}>{tabs[activeTab].title}</div>
-            </div>
-        )}
-        {isOpen && (
+                className={styles.color}
+                style={{
+                    backgroundColor: tabs[activeTab]?.colour ?? "#636363"
+                }}
+            />
+            <div className={styles.name}>{tabs[activeTab]?.title ?? "???"}</div>
+        </div>
+        {(isOpen || !tabs[activeTab]) && (
             <div className={styles.listContainer}>
                 <div className={styles.list}>
                     {Object.keys(tabs).map((tabId) => (
