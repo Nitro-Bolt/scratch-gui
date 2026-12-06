@@ -574,13 +574,19 @@ body:not(.sa-columns-enabled) [class*="gui_tab-panel"] [class*="gui_extension-bu
 }
 
 [class*="prompt_variable-name-text-input"] {
-  height: 1.5rem;
   padding: 0 0.5rem;
   margin-bottom: 1rem;
 }
-[class*="prompt_options-row"] {
-  padding-bottom: 0.5rem;
+
+[class*="prompt_variable-name-text-input"] input {
+  height: 2rem;
 }
+
+[class*="prompt_options-row"] {
+  margin-bottom: 0.5rem;
+}
+
+[class*="prompt_scope-option"],
 [class*="prompt_cloud-option"] {
   border: none;
   padding-top: 0;
