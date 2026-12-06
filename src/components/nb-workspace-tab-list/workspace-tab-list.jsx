@@ -52,6 +52,17 @@ const WorkspaceTabListComponent = ({
                                 style={{
                                     backgroundColor: tabs[tabId].colour ?? "#636363"
                                 }}
+                                onDoubleClick={() => {
+                                    const input = document.createElement("input");
+                                    input.type = "color";
+                                    input.value = tabs[tabId].colour ?? "#636363";
+                                    input.click();
+                                    const listener = (e) => {
+                                        input.removeEventListener("input", listener);
+                                        editingTarget.recolourTab(tabId, e.currentTarget.value);
+                                    };
+                                    input.addEventListener("input", listener);
+                                }}
                             />
                             {editingId === tabId ?
                                 <input
