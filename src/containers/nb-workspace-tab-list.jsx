@@ -11,7 +11,8 @@ class WorkspaceTabList extends React.Component {
         bindAll(this, [
             'handleToggleOpen',
             'handleSetEditingId',
-            'handleSetEditingName'
+            'handleSetEditingName',
+            'handleRecolor'
         ]);
         this.state = {
             isOpen: false,
@@ -59,6 +60,18 @@ class WorkspaceTabList extends React.Component {
         });
     }
 
+    handleRecolor(tabId) {
+        const input = document.createElement("input");
+        input.type = "color";
+        input.value = this.state.tabs[tabId].colour ?? "#636363";
+        input.click();
+        const listener = (e) => {
+            input.removeEventListener("input", listener);
+            this.props.editingTarget.recolourTab(tabId, e.currentTarget.value);
+        };
+        input.addEventListener("input", listener);
+    }
+
     render() {
         const {
             activeTab,
@@ -75,6 +88,7 @@ class WorkspaceTabList extends React.Component {
             onClick={this.handleToggleOpen}
             onSetEditingId={this.handleSetEditingId}
             onSetEditingName={this.handleSetEditingName}
+            onRecolor={this.handleRecolor}
             {...componentProps}
         />;
     }
