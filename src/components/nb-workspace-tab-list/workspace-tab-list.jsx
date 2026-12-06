@@ -13,8 +13,12 @@ import styles from './workspace-tab-list.css';
 const WorkspaceTabListComponent = ({
     activeTab,
     editingTarget,
+    editingId,
+    editingName,
     isOpen,
     onClick,
+    onSetEditingId,
+    onSetEditingName,
     tabs,
     theme
 }) => (
@@ -49,20 +53,43 @@ const WorkspaceTabListComponent = ({
                                     backgroundColor: tabs[tabId].colour ?? "#636363"
                                 }}
                             />
-                            <span>{tabs[tabId].title}</span>
+                            {editingId === tabId ?
+                                <input
+                                    type="text"
+                                    value={editingName}
+                                    className={styles.name}
+                                    ref={(e) => e?.focus()}
+                                    onBlur={() => onSetEditingId(null)}
+                                    onInput={(e) => onSetEditingName(e.currentTarget.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                            editingTarget.renameTab(tabId, e.currentTarget.value);
+                                            e.currentTarget.blur();
+                                        }
+                                    }}
+                                />
+                            :
+                                <div
+                                    className={styles.name}
+                                    onDoubleClick={() => onSetEditingId(tabId)}
+                                >{tabs[tabId].title}</div>
+                            }
                         </div>
                     )).sort((tabId) => tabs[tabId])}
                 </div>
                 <div
                     className={styles.newButton}
-                    onClick={() => editingTarget.createTab({
-                        title: 'New Tab',
-                        colour: null,
-                        index: Object.keys(tabs).length,
-                        cameraX: 0,
-                        cameraY: 0,
-                        blocks: []
-                    })}
+                    onClick={() => {
+                        const tabId = editingTarget.createTab({
+                            title: 'New Tab',
+                            colour: null,
+                            index: Object.keys(tabs).length,
+                            cameraX: 0,
+                            cameraY: 0,
+                            blocks: []
+                        });
+                        editingTarget.activateTab(tabId);
+                    }}
                 >{'+'}</div>
             </div>
         )}
@@ -74,8 +101,8 @@ WorkspaceTabListComponent.propTypes = {
     editingTarget: PropTypes.object,
     isOpen: PropTypes.bool,
     onClick: PropTypes.func,
-    tabs: PropTypes.array,
-    theme: PropTypes.string
+    tabs: PropTypes.object,
+    theme: PropTypes.object
 };
 
 export default injectIntl(WorkspaceTabListComponent);

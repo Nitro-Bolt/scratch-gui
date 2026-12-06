@@ -9,12 +9,16 @@ class WorkspaceTabList extends React.Component {
     constructor(props) {
         super(props);
         bindAll(this, [
-            'handleToggleOpen'
+            'handleToggleOpen',
+            'handleSetEditingId',
+            'handleSetEditingName'
         ]);
         this.state = {
             isOpen: false,
             tabs: props.tabs,
-            activeTab: props.activeTab
+            activeTab: props.activeTab,
+            editingId: null,
+            editingName: ""
         };
 
         props.runtime.addListener('WORKSPACE_TABS_UPDATE', (tabs) => {
@@ -31,6 +35,19 @@ class WorkspaceTabList extends React.Component {
         });
     }
 
+    handleSetEditingId(tabId) {
+        this.setState({
+            editingId: tabId,
+            editingName: this.state.tabs[tabId] ? this.state.tabs[tabId].title : ""
+        });
+    }
+
+    handleSetEditingName(name) {
+        this.setState({
+            editingName: name
+        });
+    }
+
     render() {
         const {
             activeTab,
@@ -40,9 +57,13 @@ class WorkspaceTabList extends React.Component {
         } = this.props;
         return <WorkspaceTabListComponent
             activeTab={this.state.activeTab}
+            editingId={this.state.editingId}
+            editingName={this.state.editingName}
+            tabs={this.state.tabs}
             isOpen={this.state.isOpen}
             onClick={this.handleToggleOpen}
-            tabs={this.state.tabs}
+            onSetEditingId={this.handleSetEditingId}
+            onSetEditingName={this.handleSetEditingName}
             {...componentProps}
         />;
     }
