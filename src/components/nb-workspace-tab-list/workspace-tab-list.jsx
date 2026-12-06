@@ -16,12 +16,16 @@ const WorkspaceTabListComponent = ({
     editingId,
     editingName,
     isOpen,
+    isRtl,
     onClick,
     onSetEditingId,
     onSetEditingName,
     tabs
 }) => (
-    <div className={styles.container}>
+    <div
+        className={styles.container}
+        dir={isRtl ? "rtl" : "ltr"}
+    >
         {tabs[activeTab] && (
             <div
                 className={classNames(styles.popout, {
@@ -108,14 +112,5 @@ const WorkspaceTabListComponent = ({
         )}
     </div>
 );
-
-WorkspaceTabListComponent.propTypes = {
-    activeTab: PropTypes.string,
-    editingTarget: PropTypes.object,
-    isOpen: PropTypes.bool,
-    onClick: PropTypes.func,
-    tabs: PropTypes.object,
-    theme: PropTypes.object
-};
 
 export default injectIntl(WorkspaceTabListComponent);

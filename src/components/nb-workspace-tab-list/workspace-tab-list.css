@@ -22,6 +22,11 @@
     font-size: calc($space * 1.6);
 }
 
+[dir="rtl"] .popout {
+    right: unset;
+    left: $space;
+}
+
 .popout > img {
     rotate: 90deg;
     user-select: none;
@@ -42,6 +47,11 @@
     width: calc($space * 30);
     height: calc($space * 35);
     box-shadow: 0 calc($space / 2) $space #0000003b;
+}
+
+[dir="rtl"] .list-container {
+    right: unset;
+    left: $space;
 }
 
 .list {

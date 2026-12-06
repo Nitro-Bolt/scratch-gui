@@ -81,11 +81,11 @@ class WorkspaceTabList extends React.Component {
 }
 
 const mapStateToProps = state => ({
-    theme: state.scratchGui.theme.theme,
     tabs: state.scratchGui.vm.editingTarget?.tabs || {},
     activeTab: state.scratchGui.vm.editingTarget?.activeTab,
     editingTarget: state.scratchGui.vm.editingTarget,
     editingTargetId: state.scratchGui.targets.editingTarget,
+    isRtl: state.locales.isRtl,
     sprites: state.scratchGui.targets.sprites,
     stage: state.scratchGui.targets.stage,
     runtime: state.scratchGui.vm.runtime
