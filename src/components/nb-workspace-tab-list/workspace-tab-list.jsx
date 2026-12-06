@@ -12,6 +12,7 @@ import styles from './workspace-tab-list.css';
 
 const WorkspaceTabListComponent = ({
     activeTab,
+    editingTarget,
     isOpen,
     onClick,
     tabs,
@@ -37,7 +38,7 @@ const WorkspaceTabListComponent = ({
                     {Object.keys(tabs).map((tabId) => (
                         <div
                             className={classNames(styles.listItem, {
-                                [styles.active]: activeTab
+                                [styles.active]: activeTab === tabId
                             })}
                             key={tabId}
                         >
@@ -49,9 +50,19 @@ const WorkspaceTabListComponent = ({
                             />
                             <span>{tabs[tabId].title}</span>
                         </div>
-                    ))}
+                    )).sort((tabId) => tabs[tabId])}
                 </div>
-                <div className={styles.newButton}>{'+'}</div>
+                <div
+                    className={styles.newButton}
+                    onClick={() => editingTarget.createTab({
+                        title: 'New Tab',
+                        colour: null,
+                        index: Object.keys(tabs).length,
+                        cameraX: 0,
+                        cameraY: 0,
+                        blocks: []
+                    })}
+                >{'+'}</div>
             </div>
         )}
     </div>
@@ -59,6 +70,7 @@ const WorkspaceTabListComponent = ({
 
 WorkspaceTabListComponent.propTypes = {
     activeTab: PropTypes.string,
+    editingTarget: PropTypes.object,
     isOpen: PropTypes.bool,
     onClick: PropTypes.func,
     tabs: PropTypes.array,
