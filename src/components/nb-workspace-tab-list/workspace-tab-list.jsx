@@ -24,20 +24,34 @@ const WorkspaceTabListComponent = ({
         className={styles.container}
         dir={isRtl ? "rtl" : "ltr"}
     >
-        <div
-            className={classNames(styles.popout, {
-                [styles.open]: isOpen
-            })}
-            onClick={onClick}
+        <ContextMenuTrigger
+            className={styles.contextMenuTrigger}
+            id="tab-preview"
         >
             <div
-                className={styles.color}
-                style={{
-                    backgroundColor: tabs[activeTab]?.colour ?? "#636363"
-                }}
-            />
-            <div className={styles.name}>{tabs[activeTab]?.title ?? "???"}</div>
-        </div>
+                className={classNames(styles.popout, {
+                    [styles.open]: isOpen
+                })}
+                onClick={onClick}
+            >
+                <div
+                    className={styles.color}
+                    style={{
+                        backgroundColor: tabs[activeTab]?.colour ?? "#636363"
+                    }}
+                />
+                <div className={styles.name}>{tabs[activeTab]?.title ?? "???"}</div>
+            </div>
+            <ContextMenu id="tab-preview">
+                {Object.keys(tabs).map((tabId) => (
+                    <MenuItem
+                        onClick={() => editingTarget.activateTab(tabId)}
+                    >
+                        {tabs[tabId].title}
+                    </MenuItem>
+                ))}
+            </ContextMenu>
+        </ContextMenuTrigger>
         {(isOpen || !tabs[activeTab]) && (
             <div className={styles.listContainer}>
                 <div className={styles.list}>
