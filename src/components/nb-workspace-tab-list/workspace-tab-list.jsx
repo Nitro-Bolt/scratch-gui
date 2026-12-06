@@ -22,20 +22,22 @@ const WorkspaceTabListComponent = ({
     tabs
 }) => (
     <div className={styles.container}>
-        <div
-            className={classNames(styles.popout, {
-                [styles.open]: isOpen
-            })}
-            onClick={onClick}
-        >
+        {tabs[activeTab] && (
             <div
-                className={styles.color}
-                style={{
-                    backgroundColor: tabs[activeTab].colour ?? "#636363"
-                }}
-            />
-            <div className={styles.name}>{tabs[activeTab].title}</div>
-        </div>
+                className={classNames(styles.popout, {
+                    [styles.open]: isOpen
+                })}
+                onClick={onClick}
+            >
+                <div
+                    className={styles.color}
+                    style={{
+                        backgroundColor: tabs[activeTab].colour ?? "#636363"
+                    }}
+                />
+                <div className={styles.name}>{tabs[activeTab].title}</div>
+            </div>
+        )}
         {isOpen && (
             <div className={styles.listContainer}>
                 <div className={styles.list}>
