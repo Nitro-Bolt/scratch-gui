@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React from 'react';
+import React, { useEffect } from 'react';
 import bindAll from 'lodash.bindall';
 import { connect } from 'react-redux';
 
@@ -27,6 +27,17 @@ class WorkspaceTabList extends React.Component {
         props.runtime.addListener('WORKSPACE_ACTIVE_TAB_UPDATE', (activeTab) => {
             this.setState({ activeTab });
         });
+    }
+
+    componentWillReceiveProps(nextProps) {
+        if (nextProps && nextProps.editingTargetId !== this.props.editingTargetId) {
+            this.handleSetEditingId(null);
+            const target = nextProps.sprites?.[nextProps.editingTargetId] ?? nextProps.stage;
+            this.setState({
+                tabs: target?.tabs ?? {},
+                activeTab: target?.activeTab ?? 0
+            });
+        }
     }
 
     handleToggleOpen() {
@@ -74,6 +85,9 @@ const mapStateToProps = state => ({
     tabs: state.scratchGui.vm.editingTarget?.tabs || {},
     activeTab: state.scratchGui.vm.editingTarget?.activeTab,
     editingTarget: state.scratchGui.vm.editingTarget,
+    editingTargetId: state.scratchGui.targets.editingTarget,
+    sprites: state.scratchGui.targets.sprites,
+    stage: state.scratchGui.targets.stage,
     runtime: state.scratchGui.vm.runtime
 });
 
