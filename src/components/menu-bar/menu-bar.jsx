@@ -1158,9 +1158,9 @@ class MenuBar extends React.Component {
                                         keybind={this.props.preferences['keybind-open-project-settings'] ?? defaultKeybinds['open-project-settings']}
                                     >
                                         <FormattedMessage
-                                            defaultMessage="Advanced Settings"
-                                            description="Menu bar item for advanced settings"
-                                            id="tw.menuBar.moreSettings"
+                                            defaultMessage="Project Settings"
+                                            description="Menu bar item for project settings"
+                                            id="nb.menuBar.projectSettings"
                                         />
                                     </MenuItem>
                                 </MenuSection>

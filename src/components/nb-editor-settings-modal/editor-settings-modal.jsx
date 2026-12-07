@@ -675,7 +675,7 @@ const EditorSettingsModal = props => {
                         />}
                         help={<FormattedMessage
                             id="nb.editorSettings.disableCompilerHelp"
-                            defaultMessage="Disables the {APP_NAME} compiler by default. It can still be manually enabled per-project through Edit > Advanced Settings."
+                            defaultMessage="Disables the {APP_NAME} compiler by default. It can still be manually enabled per-project through Edit > Project Settings."
                             values={{
                                 APP_NAME
                             }}
