@@ -8,10 +8,6 @@ const manifest = {
     {
       "name": "TheColaber",
       "link": "https://scratch.mit.edu/TheColaber"
-    },
-    {
-      "name": "raynepaws",
-      "link": "https://github.com/raynepaws"
     }
   ],
   "tags": [

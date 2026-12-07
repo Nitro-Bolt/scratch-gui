@@ -19,10 +19,6 @@ const manifest = {
       "name": "CST1229",
       "link": "https://scratch.mit.edu/users/CST1229/"
     },
-    {
-      "name": "raynepaws",
-      "link": "https://github.com/raynepaws"
-    }
   ],
   "tags": [
     "recommended"
