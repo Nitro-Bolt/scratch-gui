@@ -16,10 +16,9 @@
         flex: 0 0 calc(1rem + 2 * $space);
 
         & .body {
-            opacity: 0;
             visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.15s ease-out, visibility 0s linear 0.25s;
+            transition: visibility 0s linear 0.25s;
         }
     }
 }
