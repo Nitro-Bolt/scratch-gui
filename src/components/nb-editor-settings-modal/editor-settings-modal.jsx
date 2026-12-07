@@ -639,27 +639,6 @@ const EditorSettingsModal = props => {
                             }}
                         />
                     </Box>
-                    <BooleanSetting
-                        value={!!props.preferences['enable-debugger']}
-                        label={<FormattedMessage
-                            id="nb.editorSettings.enableDebugger"
-                            defaultMessage="Enable debugger"
-                        />}
-                        help={<FormattedMessage
-                            id="nb.editorSettings.enableDebuggerHelp"
-                            defaultMessage="Enables a debugger panel and extension that allows you to inspect logs and monitor performance. The debugger contains the most functionality with the compiler disabled."
-                        />}
-                        onChange={e => {
-                            props.onSetPreference('enable-debugger', e.target.checked);
-                            // Load debugger extension if it's enabled and not already loaded
-                            if (
-                                e.target.checked &&
-                                !props.vm.extensionManager.isExtensionLoaded('debugger')
-                            ) {
-                                props.vm.extensionManager.loadExtensionIdSync('debugger');
-                            }
-                        }}
-                    />
                 </Section>
                 <Section
                     title={<FormattedMessage
@@ -1000,6 +979,27 @@ const EditorSettingsModal = props => {
         {
             title: messages.code,
             content: <Box>
+                <BooleanSetting
+                    value={!!props.preferences['enable-debugger']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.enableDebugger"
+                        defaultMessage="Enable debugger"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.enableDebuggerHelp"
+                        defaultMessage="Enables a debugger panel and extension that allows you to inspect logs and monitor performance. The debugger contains the most functionality with the compiler disabled."
+                    />}
+                    onChange={e => {
+                        props.onSetPreference('enable-debugger', e.target.checked);
+                        // Load debugger extension if it's enabled and not already loaded
+                        if (
+                            e.target.checked &&
+                            !props.vm.extensionManager.isExtensionLoaded('debugger')
+                        ) {
+                            props.vm.extensionManager.loadExtensionIdSync('debugger');
+                        }
+                    }}
+                />
                 <Section
                     title={<FormattedMessage
                         id="nb.editorSettings.toolbox"
