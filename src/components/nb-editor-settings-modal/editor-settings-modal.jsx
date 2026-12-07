@@ -673,6 +673,19 @@ const EditorSettingsModal = props => {
         {
             title: messages.display,
             content: <Box>
+                <BooleanSetting
+                    value={!!props.preferences['animate-backpack']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.animateBackpackExperimental"
+                        defaultMessage="Animate backpack (experimental)"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.animateBackpackHelp"
+                        defaultMessage="If checked, the backpack will transition smoothly between being open and closed. Does not work on Firefox or Safari."
+                    />}
+                    // eslint-disable-next-line react/jsx-no-bind
+                    onChange={e => props.onSetPreference('animate-backpack', e.target.checked)}
+                />
                 <Section
                     title={<FormattedMessage
                         id="nb.editorSettings.theme"

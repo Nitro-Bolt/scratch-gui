@@ -33,6 +33,20 @@
     border-top-right-radius: 0;
 }
 
+.backpack-list-container {
+    height: fit-content;
+    overflow: hidden;
+}
+
+.backpack-list-container.interpolate {
+    transition: 0.25s height ease-out, 0.25s min-height ease-out;
+    interpolate-size: allow-keywords;
+}
+
+.backpack-list-container.collapsed {
+    height: 0;
+}
+
 .backpack-list {
     position: relative;
     display: flex;

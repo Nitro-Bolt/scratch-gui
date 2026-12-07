@@ -116,9 +116,13 @@ class Backpack extends React.Component {
     }
     handleToggle () {
         const newState = !this.state.expanded;
-        this.setState({expanded: newState, contents: []}, () => {
+        this.setState({expanded: newState}, () => {
             // Emit resize on window to get blocks to resize
             window.dispatchEvent(new Event('resize'));
+            if (this.props.preferences['animate-backpack']) {
+                const interval = setInterval(() => window.dispatchEvent(new Event('resize')), 0);
+                setTimeout(() => clearInterval(interval), 250);
+            }
         });
         if (newState) {
             this.getContents();

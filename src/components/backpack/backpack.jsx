@@ -418,7 +418,10 @@ const Backpack = ({
                     </ComingSoonTooltip>
                 )}
             </div>
-            {expanded ? (
+            <div className={classNames(styles.backpackListContainer, {
+                [styles.collapsed]: !expanded,
+                [styles.interpolate]: preferences['animate-backpack']
+            })}>
                 <div
                     className={classNames(styles.backpackList, {
                         [styles.dragOver]: dragOver || blockDragOver,
@@ -566,7 +569,7 @@ const Backpack = ({
                         )
                     )}
                 </div>
-            ) : null}
+            </div>
         </div>
     );
 };
