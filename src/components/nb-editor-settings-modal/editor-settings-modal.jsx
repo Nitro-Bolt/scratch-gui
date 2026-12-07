@@ -640,29 +640,6 @@ const EditorSettingsModal = props => {
                         />
                     </Box>
                 </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.dangerZone"
-                        defaultMessage="Danger Zone"
-                    />}
-                >
-                    <BooleanSetting
-                        value={!!props.preferences['disable-compiler']}
-                        label={<FormattedMessage
-                            id="nb.editorSettings.disableCompiler"
-                            defaultMessage="Always disable compiler"
-                        />}
-                        help={<FormattedMessage
-                            id="nb.editorSettings.disableCompilerHelp"
-                            defaultMessage="Disables the {APP_NAME} compiler by default. It can still be manually enabled per-project through Edit > Advanced Settings."
-                            values={{
-                                APP_NAME
-                            }}
-                        />}
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onChange={e => props.onSetPreference('disable-compiler', e.target.checked)}
-                    />
-                </Section>
             </Box>
         },
         {
@@ -999,6 +976,22 @@ const EditorSettingsModal = props => {
                             props.vm.extensionManager.loadExtensionIdSync('debugger');
                         }
                     }}
+                />
+                <BooleanSetting
+                    value={!!props.preferences['disable-compiler']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.disableCompiler"
+                        defaultMessage="Always disable compiler"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.disableCompilerHelp"
+                        defaultMessage="Disables the {APP_NAME} compiler by default. It can still be manually enabled per-project through Edit > Advanced Settings."
+                        values={{
+                            APP_NAME
+                        }}
+                    />}
+                    // eslint-disable-next-line react/jsx-no-bind
+                    onChange={e => props.onSetPreference('disable-compiler', e.target.checked)}
                 />
                 <Section
                     title={<FormattedMessage
