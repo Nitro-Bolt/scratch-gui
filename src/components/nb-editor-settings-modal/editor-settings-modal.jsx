@@ -16,7 +16,7 @@ import Input from '../forms/input.jsx';
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import {onExportSettings} from '../../playground/addon-settings.jsx';
 import {closeEditorSettingsModal, openCustomAccentModal} from '../../reducers/modals.js';
-import {setPreference} from '../../reducers/preferences.js';
+import {setPreference, setPreferences} from '../../reducers/preferences.js';
 import {connect} from 'react-redux';
 import helpIcon from './help-icon.svg';
 import {APP_NAME} from '../../lib/brand.js';
@@ -166,6 +166,10 @@ const messages = defineMessages({
     presets: {
         id: 'nb.editorSettings.blockShapePresets',
         defaultMessage: 'Presets'
+    },
+    overwriteWarning: {
+        id: 'nb.editorSettings.overwriteWarning',
+        defaultMessage: 'Are you sure you want to overwrite all editor settings? This is irreversible.'
     }
 });
 
@@ -2155,6 +2159,48 @@ const EditorSettingsModal = props => {
                             </div>
                         ))}
                     </div>
+                    <div className={styles.exportButtonContainer}>
+                        <button
+                            className={styles.exportButton}
+                            onClick={() => {
+                                const blob = new Blob([JSON.stringify(props.preferences)], { type: 'text/plain' });
+                                const url = URL.createObjectURL(blob);
+
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = 'nb-prefs.json';
+                                a.click();
+
+                                URL.revokeObjectURL(url);
+                            }}
+                        >
+                            <FormattedMessage
+                                id="nb.editorSettings.export"
+                                defaultMessage="Export"
+                            />
+                        </button>
+                        <button
+                            className={styles.exportButton}
+                            onClick={() => {
+                                const input = document.createElement('input');
+                                input.type = 'file';
+                                input.accept = '.json';
+                                const listener = async () => {
+                                    if (confirm(props.intl.formatMessage(messages.overwriteWarning))) {
+                                        props.onSetPreferences(JSON.parse(await input.files[0].text()));
+                                    }
+                                    input.removeEventListener('input', listener);
+                                }
+                                input.addEventListener('input', listener);
+                                input.click();
+                            }}
+                        >
+                            <FormattedMessage
+                                id="nb.editorSettings.import"
+                                defaultMessage="Import"
+                            />
+                        </button>
+                    </div>
                     {dirty && (
                         <button
                             className={classNames(styles.button, styles.dirtyButton)}
@@ -2229,6 +2275,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
     onSetPreference: (key, value) => dispatch(setPreference(key, value)),
+    onSetPreferences: value => dispatch(setPreferences(value)),
     onChangeTheme: theme => {
         dispatch(setTheme(theme));
         persistTheme(theme);
