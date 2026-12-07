@@ -768,30 +768,6 @@ const SettingsModalComponent = props => {
                     primary={(
                         <div className={classNames(styles.label, styles.customStageSize)}>
                             <FormattedMessage
-                                defaultMessage="Initial window size"
-                                id="nb.projectSettings.appWindowMode"
-                            />
-                            <FancyDropdown
-                                onChange={event => {
-                                    props.onPackagerOptionChange('appWindowMode', event.target.value);
-                                }}
-                                value={props.packagerOptions.appWindowMode}
-                            >
-                                <option value="window">{props.intl.formatMessage(messages.windowModeWindow)}</option>
-                                <option value="maximize">{props.intl.formatMessage(messages.windowModeMaximized)}</option>
-                                <option value="fullscreen">{props.intl.formatMessage(messages.windowModeFullscreen)}</option>
-                            </FancyDropdown>
-                        </div>
-                    )}
-                    help={<FormattedMessage
-                        defaultMessage="Controls the initial size of the window."
-                        id="nb.projectSettings.appWindowModeHelp"
-                    />}
-                />
-                <Setting
-                    primary={(
-                        <div className={classNames(styles.label, styles.customStageSize)}>
-                            <FormattedMessage
                                 defaultMessage="Escape behavior"
                                 id="nb.projectSettings.escapeBehavior"
                             />
@@ -825,26 +801,14 @@ const SettingsModalComponent = props => {
                     />}
                     onChange={e => props.onPackagerOptionChange('appBackgroundThrottling', e.target.checked)}
                 />
-                <BooleanSetting
-                    value={props.packagerOptions.appWindowControls === 'frameless'}
-                    label={<FormattedMessage
-                        id="nb.projectSettings.appWindowControls"
-                        defaultMessage="Frameless window"
-                    />}
-                    help={<FormattedMessage
-                        id="nb.projectSettings.appWindowControlsHelp"
-                        defaultMessage="If checked, the window will not have a header bar."
-                    />}
-                    onChange={e => props.onPackagerOptionChange('appWindowControls', props.packagerOptions.appWindowControls === 'frameless' ? 'default' : 'frameless')}
-                />
+                <Header>
+                    <FormattedMessage
+                        defaultMessage="Window & Stage"
+                        description="Project settings window section"
+                        id="nb.projectSettings.windowAndStage"
+                    />
+                </Header>
                 {!props.isEmbedded && <>
-                    <Header>
-                        <FormattedMessage
-                            defaultMessage="Window & Stage"
-                            description="Project settings window section"
-                            id="nb.projectSettings.windowAndStage"
-                        />
-                    </Header>
                     <BooleanSetting
                         value={props.packagerOptions.closeWhenStopped}
                         label={<FormattedMessage
@@ -887,6 +851,42 @@ const SettingsModalComponent = props => {
                         />}
                     />
                 </>}
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Initial window size"
+                                id="nb.projectSettings.appWindowMode"
+                            />
+                            <FancyDropdown
+                                onChange={event => {
+                                    props.onPackagerOptionChange('appWindowMode', event.target.value);
+                                }}
+                                value={props.packagerOptions.appWindowMode}
+                            >
+                                <option value="window">{props.intl.formatMessage(messages.windowModeWindow)}</option>
+                                <option value="maximize">{props.intl.formatMessage(messages.windowModeMaximized)}</option>
+                                <option value="fullscreen">{props.intl.formatMessage(messages.windowModeFullscreen)}</option>
+                            </FancyDropdown>
+                        </div>
+                    )}
+                    help={<FormattedMessage
+                        defaultMessage="Controls the initial size of the window."
+                        id="nb.projectSettings.appWindowModeHelp"
+                    />}
+                />
+                <BooleanSetting
+                    value={props.packagerOptions.appWindowControls === 'frameless'}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.appWindowControls"
+                        defaultMessage="Frameless window"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.appWindowControlsHelp"
+                        defaultMessage="If checked, the window will not have a header bar."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('appWindowControls', props.packagerOptions.appWindowControls === 'frameless' ? 'default' : 'frameless')}
+                />
             </Box>
         },
         {
