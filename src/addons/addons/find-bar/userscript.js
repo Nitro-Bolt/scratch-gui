@@ -64,7 +64,7 @@ export default async function ({ addon, msg, console }) {
         return;
       }
       const tab = addon.tab.redux.state.scratchGui.editorTab.activeTabIndex;
-      const visible = tab === 0 || tab === 1 || tab === 2 || tab === 3;
+      const visible = tab === 0 || tab === 1 || tab === 2 || tab === 3 || tab === 4;
       this.findBarOuter.hidden = !visible;
     }
 
@@ -189,7 +189,9 @@ export default async function ({ addon, msg, console }) {
               ? this.getScratchSounds()
               : this.selectedTab === 3
                 ? this.getScratchAssets()
-                : [];
+                : this.selectedTab === 4
+                  ? this.getScratchVariables()
+                  : [];
 
       this.dropdown.empty();
 
@@ -393,6 +395,30 @@ export default async function ({ addon, msg, console }) {
       return items;
     }
 
+    getScratchVariables() {
+      let map = this.workspace.getVariableMap();
+      let variables = map.getVariablesOfType("");
+      let lists = map.getVariablesOfType("list");
+
+      let items = [];
+
+      let i = 0;
+      for (const variable of Object.values(variables)) {
+        let item = new BlockItem("var", variable.name, variable.name, i);
+        items.push(item);
+        i++;
+      }
+
+      i = 0;
+      for (const list of Object.values(lists)) {
+        let item = new BlockItem("list", list.name, list.name, i);
+        items.push(item);
+        i++;
+      }
+
+      return items;
+    }
+
     getCallsToEvents() {
       const uses = [];
       const alreadyFound = new Set();
@@ -554,10 +580,15 @@ export default async function ({ addon, msg, console }) {
           let wrapper = assetPanel.closest("div[class*=gui_flex-wrapper]");
           wrapper.scrollTop = 0;
         }
-      } else if (cls === "var" || cls === "VAR" || cls === "list" || cls === "LIST") {
+      } else if ((cls === "var" || cls === "VAR" || cls === "list" || cls === "LIST") && addon.tab.redux.state.scratchGui.editorTab.activeTabIndex === 0) {
         // Search now for all instances
         let blocks = this.getVariableUsesById(item.data.labelID);
         this.carousel.build(item, blocks, instanceBlock);
+      } else if (cls === "var" || cls === "list") {
+        // Variables tab
+        const listItem = document.querySelector(`div[class*=variables-tab_variable-item]:has(> input[value="${item.data.labelID.replace("\\", "\\\\").replace("\"", "\\\"")}"]`);
+        listItem.scrollIntoView();
+        listItem.querySelector(":last-child").focus();
       } else if (cls === "define") {
         let blocks = this.getCallsToProcedureById(item.data.labelID);
         this.carousel.build(item, blocks, instanceBlock);
