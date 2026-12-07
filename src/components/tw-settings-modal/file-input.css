@@ -1,0 +1,37 @@
+@import "../../css/colors.css";
+
+.container {
+    display: block;
+    position: relative;
+    padding: 1rem;
+    text-align: center;
+    border: 4px dashed $ui-tertiary;
+    border-radius: 5px;
+    cursor: pointer;
+    background: none;
+    width: 100%;
+}
+.container:focus-within {
+    border-color: $looks-secondary;
+}
+.container img {
+    max-height: 10rem;
+}
+.button {
+    font-family: inherit;
+    font-size: 14px;
+    background-color: $looks-secondary;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    width: fit-content;
+    margin-top: 0.5rem;
+}
+.button:active, .button:focus-within {
+    box-shadow: 0 0 0 3px $looks-transparent;
+}

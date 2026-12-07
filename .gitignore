@@ -1,6 +1,9 @@
 # Mac OS
 .DS_Store
 
+# JetBrains
+.idea
+
 # NPM
 /node_modules
 npm-*

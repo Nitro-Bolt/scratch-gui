@@ -569,25 +569,34 @@ body:not(.sa-columns-enabled) [class*="gui_tab-panel"] [class*="gui_extension-bu
 [class*="custom-procedures_body"] {
   padding: 1rem;
 }
+
 [class*="modal_modal-content"] [class*="box_box"] button {
   padding: 0.5rem 0.75rem;
 }
+[class*="editor-settings-modal_content"] {
+  padding: 0.5rem 1rem;
+}
 
 [class*="prompt_variable-name-text-input"] {
-  height: 1.5rem;
   padding: 0 0.5rem;
   margin-bottom: 1rem;
 }
-[class*="prompt_options-row"] {
-  padding-bottom: 0.5rem;
+
+[class*="prompt_variable-name-text-input"] input {
+  height: 2rem;
 }
+
+[class*="prompt_options-row"] {
+  margin-bottom: 0;
+}
+
+[class*="prompt_scope-option"],
 [class*="prompt_cloud-option"] {
   border: none;
-  padding-top: 0;
 }
 
 [class*="custom-procedures_modal-content"] {
-  width: 500px;
+  width: 550px;
 }
 [class*="custom-procedures_workspace"] {
   min-height: 100px;
@@ -597,6 +606,16 @@ body:not(.sa-columns-enabled) [class*="gui_tab-panel"] [class*="gui_extension-bu
 }
 [class*="custom-procedures_body"] [role="button"] {
   padding: 0.5rem;
+}
+[class*="custom-procedures_option-title"] {
+  font-size: 0.8rem;
+}
+[class*="custom-procedures_color-option"],
+[class*="color-picker_color-picker"] {
+  border-radius: 15%;
+}
+[class*="custom-procedures_section-title"] {
+  display: none;
 }
 
 /* Backpack */

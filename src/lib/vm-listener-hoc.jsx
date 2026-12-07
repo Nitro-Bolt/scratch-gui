@@ -18,6 +18,7 @@ import {
     addCompileError,
     clearCompileErrors,
     setRuntimeOptionsState,
+    setPackagerOptionsState,
     setInterpolationState,
     setHasCloudVariables,
     setPlatformMismatchDetails
@@ -73,6 +74,7 @@ const vmListenerHOC = function (WrappedComponent) {
             this.props.vm.on('HAS_CLOUD_DATA_UPDATE', this.handleCloudDataUpdate);
             this.props.vm.on('COMPILER_OPTIONS_CHANGED', this.props.onCompilerOptionsChanged);
             this.props.vm.on('RUNTIME_OPTIONS_CHANGED', this.props.onRuntimeOptionsChanged);
+            this.props.vm.on('PACKAGER_OPTIONS_CHANGED', this.props.onPackagerOptionsChanged);
             this.props.vm.on('FRAMERATE_CHANGED', this.props.onFramerateChanged);
             this.props.vm.on('INTERPOLATION_CHANGED', this.props.onInterpolationChanged);
             this.props.vm.on('COMPILE_ERROR', this.handleCompileError);
@@ -127,6 +129,7 @@ const vmListenerHOC = function (WrappedComponent) {
             this.props.vm.off('HAS_CLOUD_DATA_UPDATE', this.handleCloudDataUpdate);
             this.props.vm.off('COMPILER_OPTIONS_CHANGED', this.props.onCompilerOptionsChanged);
             this.props.vm.off('RUNTIME_OPTIONS_CHANGED', this.props.onRuntimeOptionsChanged);
+            this.props.vm.off('PACKAGER_OPTIONS_CHANGED', this.props.onPackagerOptionsChanged);
             this.props.vm.off('FRAMERATE_CHANGED', this.props.onFramerateChanged);
             this.props.vm.off('INTERPOLATION_CHANGED', this.props.onInterpolationChanged);
             this.props.vm.off('COMPILE_ERROR', this.handleCompileError);
@@ -259,6 +262,7 @@ const vmListenerHOC = function (WrappedComponent) {
                 onCompilerOptionsChanged,
                 onPlatformMismatch,
                 onRuntimeOptionsChanged,
+                onPackagerOptionsChanged,
                 onStageSizeChanged,
                 onCompileError,
                 onClearCompileErrors,
@@ -302,6 +306,7 @@ const vmListenerHOC = function (WrappedComponent) {
         onCompilerOptionsChanged: PropTypes.func.isRequired,
         onPlatformMismatch: PropTypes.func.isRequired,
         onRuntimeOptionsChanged: PropTypes.func.isRequired,
+        onPackagerOptionsChanged: PropTypes.func.isRequired,
         onStageSizeChanged: PropTypes.func,
         onCompileError: PropTypes.func,
         onClearCompileErrors: PropTypes.func,
@@ -370,6 +375,7 @@ const vmListenerHOC = function (WrappedComponent) {
             dispatch(openUnknownPlatformModal());
         },
         onRuntimeOptionsChanged: options => dispatch(setRuntimeOptionsState(options)),
+        onPackagerOptionsChanged: options => dispatch(setPackagerOptionsState(options)),
         onStageSizeChanged: (width, height) => dispatch(setCustomStageSize(width, height)),
         onCompileError: errors => dispatch(addCompileError(errors)),
         onClearCompileErrors: () => dispatch(clearCompileErrors()),

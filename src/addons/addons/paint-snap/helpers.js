@@ -53,18 +53,18 @@ export function loadModules(paper, vm) {
   let CANVAS_SIZE_MULTIPLIER = window.canvasSizeMultiplier;
 
   const updateStageSize = () => {
-    SVG_ART_BOARD_WIDTH = vm.runtime.stageWidth * CANVAS_SIZE_MULTIPLIER;
-    SVG_ART_BOARD_HEIGHT = vm.runtime.stageHeight * CANVAS_SIZE_MULTIPLIER;
+    SVG_ART_BOARD_WIDTH = vm.runtime.stageWidth;
+    SVG_ART_BOARD_HEIGHT = vm.runtime.stageHeight;
     ART_BOARD_WIDTH = SVG_ART_BOARD_WIDTH * 2;
     ART_BOARD_HEIGHT = SVG_ART_BOARD_HEIGHT * 2;
-    CENTER = new paper.Point(ART_BOARD_WIDTH / 2, ART_BOARD_HEIGHT / 2);
-    ART_BOARD_BOUNDS = new paper.Rectangle(0, 0, ART_BOARD_WIDTH, ART_BOARD_HEIGHT);
-    MAX_WORKSPACE_BOUNDS = new paper.Rectangle(
-      -ART_BOARD_WIDTH / 4,
-      -ART_BOARD_HEIGHT / 4,
-      ART_BOARD_WIDTH * 1.5,
-      ART_BOARD_HEIGHT * 1.5
-    );  
+    CENTER = new paper.Point(ART_BOARD_WIDTH, ART_BOARD_HEIGHT);
+    ART_BOARD_BOUNDS = new paper.Rectangle(
+      CENTER.x / 2,
+      CENTER.y / 2,
+      CENTER.x,
+      CENTER.y
+    );
+    MAX_WORKSPACE_BOUNDS = new paper.Rectangle(ART_BOARD_BOUNDS);
   };
   vm.on("STAGE_SIZE_CHANGED", updateStageSize);
   updateStageSize();

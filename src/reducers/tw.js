@@ -2,6 +2,7 @@ const SET_FRAMERATE = 'tw/SET_FRAMERATE';
 const SET_INTERPOLATION = 'tw/SET_INTERPOLATION';
 const SET_COMPILER_OPTIONS = 'tw/SET_COMPILER_OPTIONS';
 const SET_RUNTIME_OPTIONS = 'tw/SET_RUNTIME_OPTIONS';
+const SET_PACKAGER_OPTIONS = 'nb/SET_PACKAGER_OPTIONS';
 const SET_USERNAME = 'tw/SET_USERNAME';
 const SET_CLOUD = 'tw/SET_CLOUD';
 const SET_HIGH_QUALITY_PEN = 'tw/SET_HIGH_QUALITY_PEN';
@@ -35,6 +36,57 @@ export const initialState = {
         maxClones: 300,
         miscLimits: true,
         fencing: true
+    },
+    packagerOptions: {
+        resizeMode: 'preserve-ratio',
+        autoplay: false,
+        username: "player####",
+        closeWhenStopped: false,
+        customCSS: '',
+        customJS: '',
+        appearanceBackground: '#000000',
+        appearanceForeground: '#ffffff',
+        appearanceAccent: '#ff5726',
+        loadingScreenProgressBar: true,
+        loadingScreenText: '',
+        loadingScreenImageMode: 'normal',
+        loadingScreenImage: null,
+        controlsGreenFlag: false,
+        controlsPause: false,
+        controlsStopAll: false,
+        controlsFullscreen: false,
+        monitorsEditableLists: false,
+        monitorsVariableColor: '#ff8c1a',
+        monitorsListColor: '#fc662c',
+        compilerEnabled: true,
+        compilerWarpTimer: false,
+        packagedRuntime: true,
+        target: 'html',
+        appIcon: null,
+        appPackageName: 'project',
+        appWindowTitle: '',
+        appWindowMode: 'window',
+        appVersion: '1.0.0',
+        appEscapeBehavior: 'unfullscreen-only',
+        appWindowControls: 'default',
+        appBackgroundThrottling: false,
+        chunksGamepad: false,
+        chunksPointerlock: false,
+        cloudMode: 'ws',
+        cloudHost: 'wss://clouddata.turbowarp.org',
+        cloudCustom: {},
+        specialCloudBehaviors: false,
+        unsafeCloudBehaviors: false,
+        cursorType: 'auto',
+        cursorCustom: null,
+        cursorCenterX: 0,
+        cursorCenterY: 0,
+        steamworksAppId: '480',
+        steamworksOnError: 'warning',
+        richPresenceOnError: 'warning',
+        extensionPermissions: 'all',
+        bakeExtensions: true,
+        maxTextureDimension: 2048
     },
     isWindowFullScreen: false,
     dimensions: [0, 0],
@@ -78,6 +130,10 @@ const reducer = function (state, action) {
     case SET_RUNTIME_OPTIONS:
         return Object.assign({}, state, {
             runtimeOptions: action.runtimeOptions
+        });
+    case SET_PACKAGER_OPTIONS:
+        return Object.assign({}, state, {
+            packagerOptions: action.packagerOptions
         });
     case SET_USERNAME:
         return Object.assign({}, state, {
@@ -185,6 +241,13 @@ const setRuntimeOptionsState = function (runtimeOptions) {
     return {
         type: SET_RUNTIME_OPTIONS,
         runtimeOptions: runtimeOptions
+    };
+};
+
+const setPackagerOptionsState = function (packagerOptions) {
+    return {
+        type: SET_PACKAGER_OPTIONS,
+        packagerOptions: packagerOptions
     };
 };
 
@@ -313,6 +376,7 @@ export {
     setInterpolationState,
     setCompilerOptionsState,
     setRuntimeOptionsState,
+    setPackagerOptionsState,
     setUsername,
     setCloud,
     setHighQualityPenState,

@@ -231,3 +231,7 @@ $sides: 20rem;
     opacity: 0.8;
     filter: blur(0.4rem);
 }
+.peeking.no-blur {
+    opacity: 0;
+    filter: none;
+}
