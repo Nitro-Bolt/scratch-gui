@@ -1019,6 +1019,18 @@ const SettingsModalComponent = props => {
                         />
                     )}
                 />
+                <BooleanSetting
+                    value={props.packagerOptions.loadingScreenImageMode !== 'normal'}
+                    label={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenImageMode"
+                        defaultMessage="Make image fill screen"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.projectSettings.loadingScreenImageModeHelp"
+                        defaultMessage="If checked, the loading screen image will fill the window instead of displaying at regular size."
+                    />}
+                    onChange={e => props.onPackagerOptionChange('loadingScreenImageMode', e.target.checked ? 'stretch' : 'normal')}
+                />
                 <Header>
                     <FormattedMessage
                         defaultMessage="Controls"
@@ -1252,7 +1264,7 @@ const SettingsModalComponent = props => {
                         id="nb.projectSettings.cursorHelp"
                     />}
                 />
-                {props.packagerOptions.cursorType === "custom" && (
+                {props.packagerOptions.cursorType === "custom" && <>
                     <Setting
                         primary={(
                             <div className={classNames(styles.label, styles.customStageSize)}>
@@ -1282,7 +1294,45 @@ const SettingsModalComponent = props => {
                             />
                         )}
                     />
-                )}
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Cursor center:"
+                                    id="nb.projectSettings.cursorCenter"
+                                />
+                                <BufferedInput
+                                    value={props.packagerOptions.cursorCenterX}
+                                    onSubmit={value => {
+                                        props.onPackagerOptionChange('cursorCenterX', value);
+                                    }}
+                                    className={styles.customStageSizeInput}
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                />
+                                <span>{','}</span>
+                                <BufferedInput
+                                    value={props.packagerOptions.cursorCenterY}
+                                    onSubmit={value => {
+                                        props.onPackagerOptionChange('cursorCenterY', value);
+                                    }}
+                                    className={styles.customStageSizeInput}
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                />
+                            </div>
+                        )}
+                        help={(
+                            <FormattedMessage
+                                // eslint-disable-next-line max-len
+                                defaultMessage="Changes the center coordinates of the custom cursor."
+                                id="nb.projectSettings.cursorCenterHelp"
+                            />
+                        )}
+                    />
+                </>}
                 <BooleanSetting
                     value={props.packagerOptions.chunksPointerlock}
                     label={<FormattedMessage
