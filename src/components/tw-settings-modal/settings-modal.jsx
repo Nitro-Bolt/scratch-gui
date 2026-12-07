@@ -686,59 +686,6 @@ const SettingsModalComponent = props => {
                     value={props.removeLimits}
                     onChange={props.onRemoveLimitsChange}
                 />
-                {!props.isEmbedded && <>
-                    <Header>
-                        <FormattedMessage
-                            defaultMessage="Window & Stage"
-                            description="Project settings window section"
-                            id="nb.projectSettings.windowAndStage"
-                        />
-                    </Header>
-                    <BooleanSetting
-                        value={props.packagerOptions.closeWhenStopped}
-                        label={<FormattedMessage
-                            id="nb.projectSettings.closeWhenStopped"
-                            defaultMessage="Close window when project stops"
-                        />}
-                        help={<FormattedMessage
-                            id="nb.projectSettings.closeWhenStoppedHelp"
-                            defaultMessage="Closes the project window when the project finishes running."
-                        />}
-                        onChange={e => props.onPackagerOptionChange('closeWhenStopped', e.target.checked)}
-                    />
-                    <CustomStageSize
-                        {...props}
-                    />
-                    <Setting
-                        primary={(
-                            <div className={classNames(styles.label, styles.customStageSize)}>
-                                <FormattedMessage
-                                    defaultMessage="Resize mode"
-                                    id="nb.projectSettings.resizeMode"
-                                />
-                                <FancyDropdown
-                                    onChange={event => {
-                                        props.onPackagerOptionChange('resizeMode', event.target.value);
-                                    }}
-                                    value={props.packagerOptions.resizeMode}
-                                    style={{
-                                        width: "20rem"
-                                    }}
-                                >
-                                    <option value="preserve-ratio">{props.intl.formatMessage(messages.stageSizeModePreserveRatio)}</option>
-                                    <option value="integer-scale">{props.intl.formatMessage(messages.stageSizeModeIntegerScale)}</option>
-                                    <option value="integer-scale-extend">{props.intl.formatMessage(messages.stageSizeModeIntegerScaleExtend)}</option>
-                                    <option value="stretch">{props.intl.formatMessage(messages.stageSizeModeStretch)}</option>
-                                    <option value="dynamic-resize">{props.intl.formatMessage(messages.stageSizeModeDynamicResize)}</option>
-                                </FancyDropdown>
-                            </div>
-                        )}
-                        help={<FormattedMessage
-                            defaultMessage="Controls the behavior of the stage when the window/page is resized."
-                            id="nb.projectSettings.resizeModeHelp"
-                        />}
-                    />
-                </>}
                 <Header>
                     <FormattedMessage
                         defaultMessage="Danger Zone"
@@ -746,6 +693,9 @@ const SettingsModalComponent = props => {
                         id="tw.settingsModal.dangerZone"
                     />
                 </Header>
+                <CustomStageSize
+                    {...props}
+                />
                 <DisableErrorCatching
                     value={props.disableErrorCatching}
                     onChange={props.onDisableErrorCatchingChange}
@@ -887,6 +837,56 @@ const SettingsModalComponent = props => {
                     />}
                     onChange={e => props.onPackagerOptionChange('appWindowControls', props.packagerOptions.appWindowControls === 'frameless' ? 'default' : 'frameless')}
                 />
+                {!props.isEmbedded && <>
+                    <Header>
+                        <FormattedMessage
+                            defaultMessage="Window & Stage"
+                            description="Project settings window section"
+                            id="nb.projectSettings.windowAndStage"
+                        />
+                    </Header>
+                    <BooleanSetting
+                        value={props.packagerOptions.closeWhenStopped}
+                        label={<FormattedMessage
+                            id="nb.projectSettings.closeWhenStopped"
+                            defaultMessage="Close window when project stops"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.projectSettings.closeWhenStoppedHelp"
+                            defaultMessage="Closes the project window when the project finishes running."
+                        />}
+                        onChange={e => props.onPackagerOptionChange('closeWhenStopped', e.target.checked)}
+                    />
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Resize mode"
+                                    id="nb.projectSettings.resizeMode"
+                                />
+                                <FancyDropdown
+                                    onChange={event => {
+                                        props.onPackagerOptionChange('resizeMode', event.target.value);
+                                    }}
+                                    value={props.packagerOptions.resizeMode}
+                                    style={{
+                                        width: "20rem"
+                                    }}
+                                >
+                                    <option value="preserve-ratio">{props.intl.formatMessage(messages.stageSizeModePreserveRatio)}</option>
+                                    <option value="integer-scale">{props.intl.formatMessage(messages.stageSizeModeIntegerScale)}</option>
+                                    <option value="integer-scale-extend">{props.intl.formatMessage(messages.stageSizeModeIntegerScaleExtend)}</option>
+                                    <option value="stretch">{props.intl.formatMessage(messages.stageSizeModeStretch)}</option>
+                                    <option value="dynamic-resize">{props.intl.formatMessage(messages.stageSizeModeDynamicResize)}</option>
+                                </FancyDropdown>
+                            </div>
+                        )}
+                        help={<FormattedMessage
+                            defaultMessage="Controls the behavior of the stage when the window/page is resized."
+                            id="nb.projectSettings.resizeModeHelp"
+                        />}
+                    />
+                </>}
             </Box>
         },
         {
