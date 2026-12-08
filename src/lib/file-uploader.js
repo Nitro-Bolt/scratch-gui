@@ -172,8 +172,8 @@ const costumeUpload = function (fileData, fileType, vm, handleCostume, handleErr
 
     const bitmapAdapter = new BitmapAdapter();
     if (bitmapAdapter.setStageSize) {
-        const width = vm.runtime.stageWidth;
-        const height = vm.runtime.stageHeight;
+        const width = vm.runtime.stageWidth * window.canvasSizeMultiplier;
+        const height = vm.runtime.stageHeight * window.canvasSizeMultiplier;
         bitmapAdapter.setStageSize(width, height);
     }
     const addCostumeFromBuffer = function (dataBuffer) {
