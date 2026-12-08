@@ -2138,7 +2138,7 @@ const EditorSettingsModal = props => {
                 <div className={styles.topicList}>
                     <div className={styles.navigation}>
                         {sections.map((section, index) => (
-                            <div
+                            <button
                                 key={index}
                                 className={classNames(styles.topicItem, {
                                     [styles.active]: selectedSectionIndex === index
@@ -2156,7 +2156,7 @@ const EditorSettingsModal = props => {
                                 <FormattedMessage
                                     {...section.title}
                                 />
-                            </div>
+                            </button>
                         ))}
                     </div>
                     <div className={styles.exportButtonContainer}>
