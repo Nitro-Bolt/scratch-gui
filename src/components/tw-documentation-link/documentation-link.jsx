@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-const DocumentationLink = ({slug, children}) => (
+const DocumentationLink = ({slug, site, children}) => (
     <a
-        href={`https://docs.turbowarp.org/${slug}`}
+        href={`${site === 'nitrobolt' ? 'https://docs.nitrobolt.org' : 'https://docs.turbowarp.org'}/${slug}`}
         target="_blank"
         rel="noopener noreferrer"
     >
@@ -12,7 +12,11 @@ const DocumentationLink = ({slug, children}) => (
 );
 DocumentationLink.propTypes = {
     slug: PropTypes.string,
+    site: PropTypes.oneOf(['nitrobolt', 'turbowarp']),
     children: PropTypes.node
+};
+DocumentationLink.defaultProps = {
+    site: 'turbowarp'
 };
 
 export default DocumentationLink;
