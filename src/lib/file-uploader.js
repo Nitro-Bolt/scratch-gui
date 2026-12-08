@@ -195,7 +195,6 @@ const costumeUpload = function (fileData, fileType, vm, handleCostume, handleErr
     } else {
         // otherwise it's a bitmap (extra gross edition)
         bitmapAdapter.importBitmap(fileData, fileType).then(async dataBuffer => {
-            console.log(pixelUploadSize)
             if (pixelUploadSize) {
                 const bitmap = await createImageBitmap(
                     new Blob([dataBuffer], {type: fileType})
