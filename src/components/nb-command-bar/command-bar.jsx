@@ -16,6 +16,7 @@ const CommandBar = ({
             value={query}
             onFocus={() => onQuery('')}
         />
+        {results.length > 0 && <hr />}
         {results.map((result, i) => (
             <button
                 className={styles.result}

@@ -10,6 +10,7 @@
     left: 50vw;
     transform: translateX(-50%);
     background-color: $ui-primary;
+    border: 1px solid $ui-black-transparent;
     font-size: 0.85rem;
     box-shadow: 0 0.2rem 0.8rem #00000058;
     z-index: 1000;
@@ -23,13 +24,23 @@
     padding: 0 0.75rem;
     height: 2.5rem;
     background-color: inherit;
-    border: 1px solid $looks-secondary;
+    border: none;
     box-sizing: border-box;
-    border-radius: inherit;
     outline: none;
     font: inherit;
     position: sticky;
     top: 0;
+}
+
+hr {
+    margin: 0 auto;
+    margin-bottom: 0.25rem;
+    width: 38rem;
+    height: 1px;
+    background-color: $looks-secondary;
+    border: none;
+    position: sticky;
+    top: 2.5rem;
 }
 
 .result {
