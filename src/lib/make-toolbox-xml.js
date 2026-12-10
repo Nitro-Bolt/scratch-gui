@@ -664,26 +664,26 @@ const operators = function (isInitialSetup, isStage, targetId, colors, nbBlocks 
         ` : `
         <block type="operator_lt">
             <value name="OPERAND1">
-                ${numberShadow()}
+                ${textShadow()}
             </value>
             <value name="OPERAND2">
-                ${numberShadow(50)}
-            </value>
-        </block>
-        <block type="operator_equals">
-            <value name="OPERAND1">
-                ${numberShadow()}
-            </value>
-            <value name="OPERAND2">
-                ${numberShadow(50)}
+                ${textShadow(50)}
             </value>
         </block>
         <block type="operator_gt">
             <value name="OPERAND1">
-                ${numberShadow()}
+                ${textShadow()}
             </value>
             <value name="OPERAND2">
-                ${numberShadow(50)}
+                ${textShadow(50)}
+            </value>
+        </block>
+        <block type="operator_equals">
+            <value name="OPERAND1">
+                ${textShadow()}
+            </value>
+            <value name="OPERAND2">
+                ${textShadow(50)}
             </value>
         </block>
         ${blockSeparator}
