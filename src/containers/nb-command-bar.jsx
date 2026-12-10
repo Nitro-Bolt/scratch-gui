@@ -1,0 +1,188 @@
+import React from 'react';
+import bindAll from 'lodash.bindall';
+import {defineMessages, injectIntl} from 'react-intl';
+import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
+
+import {connect} from 'react-redux';
+import { openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
+import { activateTab } from '../reducers/editor-tab.js';
+
+const messages = defineMessages({
+    openBackdropLibrary: {
+        defaultMessage: 'Add Backdrop: Library',
+        id: 'nb.commandBar.openBackdropLibrary'
+    },
+    openCostumeLibrary: {
+        defaultMessage: 'Add Costume: Library',
+        id: 'nb.commandBar.openCostumeLibrary'
+    },
+    openExtensionLibrary: {
+        defaultMessage: 'Add Extension',
+        id: 'nb.commandBar.openExtensionLibrary'
+    },
+    openSoundLibrary: {
+        defaultMessage: 'Add Sound: Library',
+        id: 'nb.commandBar.openSoundLibrary'
+    },
+    openSpriteLibrary: {
+        defaultMessage: 'Add Sprite: Library',
+        id: 'nb.commandBar.openSprite'
+    },
+    openEditorSettings: {
+        defaultMessage: 'Open Editor Settings',
+        id: 'nb.commandBar.openEditorSettings'
+    },
+    editorSettingsGeneral: {
+        defaultMessage: 'Editor Settings: General',
+        id: 'nb.commandBar.editorSettingsGeneral'
+    },
+    editorSettingsSecurity: {
+        defaultMessage: 'Editor Settings: Security',
+        id: 'nb.commandBar.editorSettingsSecurity'
+    },
+    editorSettingsAddons: {
+        defaultMessage: 'Editor Settings: Addons',
+        id: 'nb.commandBar.editorSettingsAddons'
+    },
+    editorSettingsDisplay: {
+        defaultMessage: 'Editor Settings: Display',
+        id: 'nb.commandBar.editorSettingsDisplay'
+    },
+    editorSettingsCode: {
+        defaultMessage: 'Editor Settings: Code',
+        id: 'nb.commandBar.editorSettingsCode'
+    },
+    editorSettingsPaint: {
+        defaultMessage: 'Editor Settings: Paint',
+        id: 'nb.commandBar.editorSettingsPaint'
+    },
+    editorSettingsSound: {
+        defaultMessage: 'Editor Settings: Sound',
+        id: 'nb.commandBar.editorSettingsSound'
+    },
+    editorSettingsKeymap: {
+        defaultMessage: 'Editor Settings: Keymap',
+        id: 'nb.commandBar.editorSettingsKeymap'
+    },
+});
+
+class CommandBar extends React.Component {
+    constructor (props) {
+        super(props);
+        bindAll(this, [
+            'handleQuery'
+        ]);
+        this.state = {
+            query: '',
+            results: []
+        };
+        this.commands = [
+            {
+                message: messages.openBackdropLibrary,
+                onClick: props.onOpenBackdropLibrary
+            },
+            {
+                message: messages.openCostumeLibrary,
+                onClick: props.onOpenCostumeLibrary
+            },
+            {
+                message: messages.openExtensionLibrary,
+                onClick: props.onOpenExtensionLibrary
+            },
+            {
+                message: messages.openSoundLibrary,
+                onClick: props.onOpenSoundLibrary
+            },
+            {
+                message: messages.openSpriteLibrary,
+                onClick: props.onOpenSpriteLibrary
+            },
+            {
+                message: messages.openEditorSettings,
+                onClick: props.onOpenEditorSettings
+            },
+            {
+                message: messages.editorSettingsGeneral,
+                onClick: props.onOpenEditorSettingsGeneral
+            },
+            {
+                message: messages.editorSettingsSecurity,
+                onClick: props.onOpenEditorSettingsSecurity
+            },
+            {
+                message: messages.editorSettingsAddons,
+                onClick: props.onOpenEditorSettingsAddons
+            },
+            {
+                message: messages.editorSettingsDisplay,
+                onClick: props.onOpenEditorSettingsDisplay
+            },
+            {
+                message: messages.editorSettingsCode,
+                onClick: props.onOpenEditorSettingsCode
+            },
+            {
+                message: messages.editorSettingsPaint,
+                onClick: props.onOpenEditorSettingsPaint
+            },
+            {
+                message: messages.editorSettingsSound,
+                onClick: props.onOpenEditorSettingsSound
+            },
+            {
+                message: messages.editorSettingsKeymap,
+                onClick: props.onOpenEditorSettingsKeymap
+            },
+        ];
+    }
+    handleQuery(query) {
+        this.setState({
+            query,
+            results: this.commands.filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
+        });
+    }
+    render () {
+        return (
+            <CommandBarComponent
+                query={this.state.query}
+                onQuery={this.handleQuery}
+                results={this.state.results}
+            />
+        );
+    }
+}
+
+const mapStateToProps = () => ({});
+
+const mapDispatchToProps = dispatch => ({
+    onOpenBackdropLibrary: () => {
+        dispatch(activateTab(1));
+        dispatch(openBackdropLibrary());
+    },
+    onOpenCostumeLibrary: () => {
+        dispatch(activateTab(1));
+        dispatch(openCostumeLibrary());
+    },
+    onOpenExtensionLibrary: () => dispatch(openExtensionLibrary()),
+    onOpenSoundLibrary: () => {
+        dispatch(activateTab(2));
+        dispatch(openSoundLibrary());
+    },
+    onOpenSpriteLibrary: () => dispatch(openSpriteLibrary()),
+    onOpenEditorSettings: () => dispatch(openEditorSettingsModal()),
+    onOpenEditorSettingsGeneral: () => dispatch(openEditorSettingsModal(0)),
+    onOpenEditorSettingsSecurity: () => dispatch(openEditorSettingsModal(1)),
+    onOpenEditorSettingsAddons: () => dispatch(openEditorSettingsModal(2)),
+    onOpenEditorSettingsDisplay: () => dispatch(openEditorSettingsModal(3)),
+    onOpenEditorSettingsCode: () => dispatch(openEditorSettingsModal(4)),
+    onOpenEditorSettingsPaint: () => dispatch(openEditorSettingsModal(5)),
+    onOpenEditorSettingsSound: () => dispatch(openEditorSettingsModal(6)),
+    onOpenEditorSettingsKeymap: () => dispatch(openEditorSettingsModal(7)),
+    onOpenCodeTab: () => dispatch(activateTab(0)),
+    onOpenCostumesTab: () => dispatch(activateTab(1)),
+    onOpenSoundsTab: () => dispatch(activateTab(2)),
+    onOpenAssetsTab: () => dispatch(activateTab(3)),
+    onOpenVariablesTab: () => dispatch(activateTab(4))
+});
+
+export default injectIntl(connect(mapStateToProps, mapDispatchToProps)(CommandBar));
