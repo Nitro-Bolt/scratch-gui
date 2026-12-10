@@ -6,6 +6,7 @@ import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 import {connect} from 'react-redux';
 import { openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { activateTab } from '../reducers/editor-tab.js';
+import { defaultKeybinds } from '../lib/nb-keybinds.js';
 
 const messages = defineMessages({
     openBackdropLibrary: {
@@ -76,69 +77,72 @@ class CommandBar extends React.Component {
             query: '',
             results: []
         };
-        this.commands = [
+    }
+    getCommands() {
+        return [
             {
                 message: messages.openBackdropLibrary,
-                onClick: props.onOpenBackdropLibrary
+                onClick: this.props.onOpenBackdropLibrary
             },
             {
                 message: messages.openCostumeLibrary,
-                onClick: props.onOpenCostumeLibrary
+                onClick: this.props.onOpenCostumeLibrary
             },
             {
                 message: messages.openExtensionLibrary,
-                onClick: props.onOpenExtensionLibrary
+                onClick: this.props.onOpenExtensionLibrary
             },
             {
                 message: messages.openSoundLibrary,
-                onClick: props.onOpenSoundLibrary
+                onClick: this.props.onOpenSoundLibrary
             },
             {
                 message: messages.openSpriteLibrary,
-                onClick: props.onOpenSpriteLibrary
+                onClick: this.props.onOpenSpriteLibrary
             },
             {
                 message: messages.openEditorSettings,
-                onClick: props.onOpenEditorSettings
+                onClick: this.props.onOpenEditorSettings,
+                keybind: this.props.preferences['keybind-open-editor-settings'] ?? defaultKeybinds['open-editor-settings']
             },
             {
                 message: messages.editorSettingsGeneral,
-                onClick: props.onOpenEditorSettingsGeneral
+                onClick: this.props.onOpenEditorSettingsGeneral
             },
             {
                 message: messages.editorSettingsSecurity,
-                onClick: props.onOpenEditorSettingsSecurity
+                onClick: this.props.onOpenEditorSettingsSecurity
             },
             {
                 message: messages.editorSettingsAddons,
-                onClick: props.onOpenEditorSettingsAddons
+                onClick: this.props.onOpenEditorSettingsAddons
             },
             {
                 message: messages.editorSettingsDisplay,
-                onClick: props.onOpenEditorSettingsDisplay
+                onClick: this.props.onOpenEditorSettingsDisplay
             },
             {
                 message: messages.editorSettingsCode,
-                onClick: props.onOpenEditorSettingsCode
+                onClick: this.props.onOpenEditorSettingsCode
             },
             {
                 message: messages.editorSettingsPaint,
-                onClick: props.onOpenEditorSettingsPaint
+                onClick: this.props.onOpenEditorSettingsPaint
             },
             {
                 message: messages.editorSettingsSound,
-                onClick: props.onOpenEditorSettingsSound
+                onClick: this.props.onOpenEditorSettingsSound
             },
             {
                 message: messages.editorSettingsKeymap,
-                onClick: props.onOpenEditorSettingsKeymap
+                onClick: this.props.onOpenEditorSettingsKeymap
             },
         ];
     }
     handleQuery(query) {
         this.setState({
             query,
-            results: this.commands.filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
+            results: this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
         });
     }
     render () {
@@ -152,7 +156,9 @@ class CommandBar extends React.Component {
     }
 }
 
-const mapStateToProps = () => ({});
+const mapStateToProps = state => ({
+    preferences: state.scratchGui.preferences
+});
 
 const mapDispatchToProps = dispatch => ({
     onOpenBackdropLibrary: () => {

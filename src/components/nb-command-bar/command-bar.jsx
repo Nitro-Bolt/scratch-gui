@@ -1,6 +1,13 @@
 import React from 'react';
 import { injectIntl } from 'react-intl';
+
 import styles from './command-bar.css';
+
+const Key = ({
+    value
+}) => (
+    <div className={styles.key}>{value}</div>
+);
 
 const CommandBar = ({
     query,
@@ -22,7 +29,22 @@ const CommandBar = ({
                 className={styles.result}
                 onClick={result.onClick}
                 key={i}
-            >{intl.formatMessage(result.message)}</button>
+            >
+                <span>
+                    {intl.formatMessage(result.message)}
+                </span>
+                {result.keybind && (
+                    <div className={styles.keybindContainer}>
+                        {result.keybind.ctrl && <Key value="Ctrl" />}
+                        {result.keybind.alt && <Key value="Alt" />}
+                        {result.keybind.shift && <Key value="Shift" />}
+                        <Key value={result.keybind.key.toUpperCase()
+                            .replace('ENTER', 'Enter')
+                            .replace('TAB', 'Tab')
+                            .replace(' ', 'Space')} />
+                    </div>
+                )}
+            </button>
         ))}
     </div>
 );
