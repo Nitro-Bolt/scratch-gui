@@ -225,7 +225,10 @@ class CommandBar extends React.Component {
         return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));;
     }
     getResults(query) {
-        return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
+        if (query.startsWith(">")) {
+            return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.slice(1).trimStart().toLowerCase()));
+        }
+        return [];
     }
     handleQuery(query) {
         this.setState({

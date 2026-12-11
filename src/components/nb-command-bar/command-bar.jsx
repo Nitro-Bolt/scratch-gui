@@ -26,8 +26,21 @@ const CommandBar = ({
     intl
 }) => {
     registerKeybind(
+        {
+            ctrl: true,
+            key: 'f'
+        },
+        () => {
+            inputElement?.focus();
+            onQuery('');
+        }
+    );
+    registerKeybind(
         keybind ?? defaultKeybinds['open-command-bar'],
-        () => inputElement?.focus()
+        () => {
+            inputElement?.focus();
+            onQuery('>');
+        }
     );
     return (
         <div className={styles.containerContainer}>
@@ -37,7 +50,6 @@ const CommandBar = ({
                     type="text"
                     onChange={(e) => onQuery(e.currentTarget.value)}
                     onKeyDown={onKeyDown}
-                    onFocus={() => onQuery('')}
                     onBlur={onClose}
                     ref={inputRef}
                     value={query}
@@ -47,6 +59,7 @@ const CommandBar = ({
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
                             const message = intl.formatMessage(result.message);
+                            const highlight = (query.startsWith(">") ? query.slice(1) : query).trimStart();
                             return (
                                 <button
                                     className={classNames(styles.result, {
@@ -63,9 +76,9 @@ const CommandBar = ({
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
                                     <span>
-                                        {message.slice(0, message.toLowerCase().indexOf(query.toLowerCase()))}
-                                        <strong>{message.slice(message.toLowerCase().indexOf(query.toLowerCase()), message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}</strong>
-                                        {message.slice(message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}
+                                        {message.slice(0, message.toLowerCase().indexOf(highlight.toLowerCase()))}
+                                        <strong>{message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()), message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}</strong>
+                                        {message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}
                                     </span>
                                     {result.keybind && !result.keybind.disabled && (
                                         <div className={styles.keybindContainer}>
