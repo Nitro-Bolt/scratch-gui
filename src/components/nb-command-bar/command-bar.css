@@ -63,6 +63,16 @@ hr {
     background-color: $ui-secondary;
 }
 
+.result strong {
+    font-weight: inherit;
+    text-shadow:
+        -0.2px 0 0 $looks-secondary,
+        0.2px 0 0 $looks-secondary,
+        0 -0.2px 0 $looks-secondary,
+        0 0.2px 0 $looks-secondary;
+    color: $looks-secondary;
+}
+
 .keybind-container {
     display: flex;
     gap: 0.3rem;

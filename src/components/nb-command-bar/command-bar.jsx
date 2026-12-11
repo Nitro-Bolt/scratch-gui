@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { injectIntl } from 'react-intl';
 
 import classNames from 'classnames';
@@ -21,25 +21,24 @@ const CommandBar = ({
     selectedRef,
     inputRef,
     intl
-}) => {
-    useEffect(() => {
-    }, [selected]);
-    return (
-        <div className={styles.container}>
-            <input
-                className={styles.input}
-                type="text"
-                onChange={(e) => onQuery(e.currentTarget.value)}
-                onKeyDown={onKeyDown}
-                onFocus={() => onQuery('')}
-                onBlur={onClose}
-                ref={inputRef}
-                value={query}
-            />
-            {results.length > 0 && <>
-                <hr />
-                <div className={styles.resultsContainer}>
-                    {results.map((result, i) => (
+}) => (
+    <div className={styles.container}>
+        <input
+            className={styles.input}
+            type="text"
+            onChange={(e) => onQuery(e.currentTarget.value)}
+            onKeyDown={onKeyDown}
+            onFocus={() => onQuery('')}
+            onBlur={onClose}
+            ref={inputRef}
+            value={query}
+        />
+        {results.length > 0 && <>
+            <hr />
+            <div className={styles.resultsContainer}>
+                {results.map((result, i) => {
+                    const message = intl.formatMessage(result.message);
+                    return (
                         <button
                             className={classNames(styles.result, {
                                 [styles.focused]: selected === i
@@ -55,7 +54,9 @@ const CommandBar = ({
                             ref={selected === i ? selectedRef : () => {}}
                         >
                             <span>
-                                {intl.formatMessage(result.message)}
+                                {message.slice(0, message.toLowerCase().indexOf(query.toLowerCase()))}
+                                <strong>{message.slice(message.toLowerCase().indexOf(query.toLowerCase()), message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}</strong>
+                                {message.slice(message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}
                             </span>
                             {result.keybind && (
                                 <div className={styles.keybindContainer}>
@@ -69,11 +70,11 @@ const CommandBar = ({
                                 </div>
                             )}
                         </button>
-                    ))}
-                </div>
-            </>}
-        </div>
-    );
-}
+                    );
+                })}
+            </div>
+        </>}
+    </div>
+);
 
 export default injectIntl(CommandBar);
