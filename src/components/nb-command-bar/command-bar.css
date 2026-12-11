@@ -40,7 +40,7 @@ hr {
 
 .results-container {
     overflow-y: scroll;
-    max-height: 15rem;
+    max-height: 20rem;
     padding: 0.25rem;
 }
 
