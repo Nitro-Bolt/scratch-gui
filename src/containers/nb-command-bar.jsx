@@ -90,7 +90,8 @@ class CommandBar extends React.Component {
             },
             {
                 message: messages.openExtensionLibrary,
-                onClick: this.props.onOpenExtensionLibrary
+                onClick: this.props.onOpenExtensionLibrary,
+                keybind: this.props.preferences['keybind-open-extensions'] ?? defaultKeybinds['open-extensions']
             },
             {
                 message: messages.openSoundLibrary,
