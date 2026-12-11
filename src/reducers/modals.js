@@ -24,6 +24,7 @@ const MODAL_GIT = 'gitModal';
 const MODAL_EDITOR_SETTINGS = 'editorSettingsModal';
 const MODAL_INSPECT_BLOCK = 'inspectBlockModal';
 const MODAL_INSPECT_THREAD = 'inspectThreadModal';
+const MODAL_COMMAND_BAR = 'commandBar';
 
 const initialState = {
     [MODAL_BACKDROP_LIBRARY]: false,
@@ -48,6 +49,7 @@ const initialState = {
     [MODAL_EDITOR_SETTINGS]: false,
     [MODAL_INSPECT_BLOCK]: false,
     [MODAL_INSPECT_THREAD]: false,
+    [MODAL_COMMAND_BAR]: false,
     editorSettingsModalTab: 0,
     inspectBlockModalBlock: null,
     inspectThreadModalThread: null,
@@ -174,6 +176,9 @@ const openInspectThreadModal = function (thread) {
         thread
     };
 };
+const openCommandBar = function () {
+    return openModal(MODAL_COMMAND_BAR);
+};
 const closeBackdropLibrary = function () {
     return closeModal(MODAL_BACKDROP_LIBRARY);
 };
@@ -240,6 +245,9 @@ const closeInspectBlockModal = function () {
 const closeInspectThreadModal = function () {
     return closeModal(MODAL_INSPECT_THREAD);
 };
+const closeCommandBar = function () {
+    return closeModal(MODAL_COMMAND_BAR);
+};
 const togglePeekAtWorkspace = function () {
     return {
         type: PEEK_AT_WORKSPACE
@@ -270,6 +278,7 @@ export {
     openEditorSettingsModal,
     openInspectBlockModal,
     openInspectThreadModal,
+    openCommandBar,
     closeBackdropLibrary,
     closeCostumeLibrary,
     closeExtensionLibrary,
@@ -292,5 +301,6 @@ export {
     closeEditorSettingsModal,
     closeInspectBlockModal,
     closeInspectThreadModal,
+    closeCommandBar,
     togglePeekAtWorkspace
 };

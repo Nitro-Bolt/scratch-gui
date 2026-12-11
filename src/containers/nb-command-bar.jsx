@@ -4,7 +4,7 @@ import {defineMessages, injectIntl} from 'react-intl';
 import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 
 import {connect} from 'react-redux';
-import { openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
+import { closeCommandBar, openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { defaultKeybinds } from '../lib/nb-keybinds.js';
 
@@ -171,10 +171,16 @@ class CommandBar extends React.Component {
             this.handleSelectDown();
         } else if (event.key === "Enter") {
             this.getCommands()[this.state.selected].onClick();
+            this.props.onCloseCommandBar();
+        } else if (event.key === "Escape") {
+            this.props.onCloseCommandBar();
         }
     }
-    handleRef(ref) {
+    selectedRef(ref) {
         ref?.scrollIntoView(false);
+    }
+    inputRef(ref) {
+        ref?.focus();
     }
     render () {
         return (
@@ -184,7 +190,9 @@ class CommandBar extends React.Component {
                 results={this.state.results}
                 onKeyDown={this.handleKeyDown}
                 selected={this.state.selected}
-                handleRef={this.handleRef}
+                selectedRef={this.selectedRef}
+                inputRef={this.inputRef}
+                onClose={this.props.onCloseCommandBar}
             />
         );
     }
@@ -218,6 +226,7 @@ const mapDispatchToProps = dispatch => ({
     onOpenEditorSettingsPaint: () => dispatch(openEditorSettingsModal(5)),
     onOpenEditorSettingsSound: () => dispatch(openEditorSettingsModal(6)),
     onOpenEditorSettingsKeymap: () => dispatch(openEditorSettingsModal(7)),
+    onCloseCommandBar: () => dispatch(closeCommandBar()),
     onOpenCodeTab: () => dispatch(activateTab(0)),
     onOpenCostumesTab: () => dispatch(activateTab(1)),
     onOpenSoundsTab: () => dispatch(activateTab(2)),

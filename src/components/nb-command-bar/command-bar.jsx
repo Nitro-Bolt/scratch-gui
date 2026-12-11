@@ -13,11 +13,13 @@ const Key = ({
 
 const CommandBar = ({
     query,
-    handleRef,
+    onClose,
     onKeyDown,
     onQuery,
     results,
     selected,
+    selectedRef,
+    inputRef,
     intl
 }) => {
     useEffect(() => {
@@ -30,6 +32,8 @@ const CommandBar = ({
                 onChange={(e) => onQuery(e.currentTarget.value)}
                 onKeyDown={onKeyDown}
                 onFocus={() => onQuery('')}
+                onBlur={onClose}
+                ref={inputRef}
                 value={query}
             />
             {results.length > 0 && <>
@@ -40,12 +44,15 @@ const CommandBar = ({
                             className={classNames(styles.result, {
                                 [styles.focused]: selected === i
                             })}
-                            onClick={result.onClick}
+                            onMouseDown={() => {
+                                result.onClick();
+                                onClose();
+                            }}
                             onLoad={(e) => {
                                 e.currentTarget.scrollIntoView();
                             }}
                             key={i}
-                            ref={selected === i ? handleRef : () => {}}
+                            ref={selected === i ? selectedRef : () => {}}
                         >
                             <span>
                                 {intl.formatMessage(result.message)}

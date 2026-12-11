@@ -1709,6 +1709,15 @@ const EditorSettingsModal = props => {
                     />
                     <KeybindSetting
                         name={<FormattedMessage
+                            defaultMessage="Open command bar"
+                            id="nb.editorSettings.keymap.openCommandBar"
+                        />}
+                        onSetPreference={props.onSetPreference}
+                        preferences={props.preferences}
+                        shortcutId="open-command-bar"
+                    />
+                    <KeybindSetting
+                        name={<FormattedMessage
                             defaultMessage="Peek at workspace"
                             id="nb.editorSettings.keymap.peekAtWorkspace"
                         />}
