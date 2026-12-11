@@ -182,7 +182,6 @@ const GUIComponent = props => {
         fontsModalVisible,
         unknownPlatformModalVisible,
         invalidProjectModalVisible,
-        commandBarVisible,
         variablesTabVisible,
         gitModalVisible,
         vm,
@@ -277,11 +276,6 @@ const GUIComponent = props => {
     registerKeybind(
         props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control'],
         props.onOpenGitModal
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-command-bar'] ?? defaultKeybinds['open-command-bar'],
-        props.onOpenCommandBar
     );
 
     registerKeybind(
@@ -500,9 +494,6 @@ const GUIComponent = props => {
                         onClickDesktopSettings={onClickDesktopSettings}
                     />
                 )}
-                {commandBarVisible ? (
-                    <NBCommandBar />
-                ) : null}
                 {tipsLibraryVisible ? (
                     <TipsLibrary />
                 ) : null}
@@ -684,6 +675,7 @@ const GUIComponent = props => {
                                             id="gui.gui.variablesTab"
                                         />
                                     </Tab>
+                                    <NBCommandBar />
                                 </TabList>
                                 <TabPanel
                                     className={tabClassNames.tabPanel}

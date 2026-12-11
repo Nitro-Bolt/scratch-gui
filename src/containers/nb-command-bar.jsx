@@ -4,7 +4,7 @@ import {defineMessages, injectIntl} from 'react-intl';
 import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 
 import {connect} from 'react-redux';
-import { closeCommandBar, openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
+import { openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { defaultKeybinds } from '../lib/nb-keybinds.js';
@@ -108,12 +108,15 @@ class CommandBar extends React.Component {
             'handleQuery',
             'handleSelectUp',
             'handleSelectDown',
-            'handleKeyDown'
+            'handleKeyDown',
+            'handleClose',
+            'inputRef'
         ]);
         this.state = {
             query: '',
             results: [],
-            selected: 0
+            selected: 0,
+            inputElement: null
         };
     }
     getCommands() {
@@ -219,7 +222,7 @@ class CommandBar extends React.Component {
                 keybind: this.props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control']
             });
         }
-        return cmds;
+        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));;
     }
     getResults(query) {
         return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
@@ -251,16 +254,25 @@ class CommandBar extends React.Component {
             this.handleSelectDown();
         } else if (event.key === "Enter") {
             this.getResults(this.state.query)[this.state.selected]?.onClick();
-            this.props.onCloseCommandBar();
+            this.handleClose();
         } else if (event.key === "Escape") {
-            this.props.onCloseCommandBar();
+            this.handleClose();
         }
+    }
+    handleClose() {
+        this.setState({
+            query: '',
+            results: []
+        });
+        this.state.inputElement?.blur();
     }
     selectedRef(ref) {
         ref?.scrollIntoView(false);
     }
     inputRef(ref) {
-        ref?.focus();
+        this.setState({
+            inputElement: ref
+        });
     }
     render () {
         return (
@@ -271,8 +283,10 @@ class CommandBar extends React.Component {
                 onKeyDown={this.handleKeyDown}
                 selected={this.state.selected}
                 selectedRef={this.selectedRef}
+                inputElement={this.state.inputElement}
                 inputRef={this.inputRef}
-                onClose={this.props.onCloseCommandBar}
+                onClose={this.handleClose}
+                keybind={this.props.preferences['keybind-open-command-bar']}
             />
         );
     }
@@ -309,7 +323,6 @@ const mapDispatchToProps = dispatch => ({
     onOpenEditorSettingsPaint: () => dispatch(openEditorSettingsModal(5)),
     onOpenEditorSettingsSound: () => dispatch(openEditorSettingsModal(6)),
     onOpenEditorSettingsKeymap: () => dispatch(openEditorSettingsModal(7)),
-    onCloseCommandBar: () => dispatch(closeCommandBar()),
     onOpenCodeTab: () => dispatch(activateTab(0)),
     onOpenCostumesTab: () => dispatch(activateTab(1)),
     onOpenSoundsTab: () => dispatch(activateTab(2)),
