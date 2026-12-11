@@ -36,7 +36,7 @@ const CommandBar = ({
         {results.length > 0 && <>
             <hr />
             <div className={styles.resultsContainer}>
-                {results.map((result, i) => {
+                {results.sort((a, b) => intl.formatMessage(a.message) > intl.formatMessage(b.message)).map((result, i) => {
                     const message = intl.formatMessage(result.message);
                     return (
                         <button
@@ -58,7 +58,7 @@ const CommandBar = ({
                                 <strong>{message.slice(message.toLowerCase().indexOf(query.toLowerCase()), message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}</strong>
                                 {message.slice(message.toLowerCase().indexOf(query.toLowerCase()) + query.length)}
                             </span>
-                            {result.keybind && (
+                            {result.keybind && !result.keybind.disabled && (
                                 <div className={styles.keybindContainer}>
                                     {result.keybind.ctrl && <Key value="Ctrl" />}
                                     {result.keybind.alt && <Key value="Alt" />}

@@ -4,10 +4,11 @@ import {defineMessages, injectIntl} from 'react-intl';
 import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 
 import {connect} from 'react-redux';
-import { closeCommandBar, openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
+import { closeCommandBar, openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { defaultKeybinds } from '../lib/nb-keybinds.js';
+import isScratchDesktop from '../lib/isScratchDesktop.js';
 
 const messages = defineMessages({
     openBackdropLibrary: {
@@ -70,6 +71,34 @@ const messages = defineMessages({
         defaultMessage: 'Editor Settings: Keymap',
         id: 'nb.commandBar.editorSettingsKeymap'
     },
+    openExtensionManager: {
+        defaultMessage: 'Open Extension Manager',
+        id: 'nb.commandBar.openExtensionManager'
+    },
+    openProjectSettings: {
+        defaultMessage: 'Open Project Settings',
+        id: 'nb.commandBar.openProjectSettings'
+    },
+    openSourceControl: {
+        defaultMessage: 'Open Source Control',
+        id: 'nb.commandBar.openSourceControl'
+    },
+    reloadWindow: {
+        defaultMessage: 'Reload Window',
+        id: 'nb.commandBar.reloadWindow'
+    },
+    toggleTurboMode: {
+        defaultMessage: 'Toggle Turbo Mode',
+        id: 'nb.commandBar.toggleTurboMode'
+    },
+    openRestorePoints: {
+        defaultMessage: 'Open Restore Points',
+        id: 'nb.commandBar.openRestorePoints'
+    },
+    openCustomAccents: {
+        defaultMessage: 'Open Custom Accent Manager',
+        id: 'nb.commandBar.openCustomAccents'
+    },
 });
 
 class CommandBar extends React.Component {
@@ -88,7 +117,7 @@ class CommandBar extends React.Component {
         };
     }
     getCommands() {
-        return [
+        let cmds = [
             {
                 message: messages.openBackdropLibrary,
                 onClick: this.props.onOpenBackdropLibrary
@@ -152,7 +181,45 @@ class CommandBar extends React.Component {
                 message: messages.editorSettingsKeymap,
                 onClick: this.props.onOpenEditorSettingsKeymap
             },
+            {
+                message: messages.openExtensionManager,
+                onClick: this.props.onOpenExtensionManager,
+                keybind: this.props.preferences['keybind-open-extension-manager'] ?? defaultKeybinds['open-extension-manager']
+            },
+            {
+                message: messages.openProjectSettings,
+                onClick: this.props.onOpenProjectSettings,
+                keybind: this.props.preferences['keybind-open-project-settings'] ?? defaultKeybinds['open-project-settings']
+            },
+            {
+                message: messages.reloadWindow,
+                onClick: () => location.reload(),
+                keybind: {
+                    ctrl: true,
+                    key: 'r'
+                }
+            },
+            {
+                message: messages.toggleTurboMode,
+                onClick: () => this.props.vm.setTurboMode(!this.props.turboMode)
+            },
+            {
+                message: messages.openRestorePoints,
+                onClick: this.props.onOpenRestorePoints
+            },
+            {
+                message: messages.openCustomAccents,
+                onClick: this.props.onOpenCustomAccents
+            },
         ];
+        if (isScratchDesktop()) {
+            cmds.push({
+                message: messages.openSourceControl,
+                onClick: this.props.onOpenGit,
+                keybind: this.props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control']
+            });
+        }
+        return cmds;
     }
     getResults(query) {
         return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
@@ -212,7 +279,9 @@ class CommandBar extends React.Component {
 }
 
 const mapStateToProps = state => ({
-    preferences: state.scratchGui.preferences
+    preferences: state.scratchGui.preferences,
+    turboMode: state.scratchGui.vmStatus.turbo,
+    vm: state.scratchGui.vm
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -245,7 +314,12 @@ const mapDispatchToProps = dispatch => ({
     onOpenCostumesTab: () => dispatch(activateTab(1)),
     onOpenSoundsTab: () => dispatch(activateTab(2)),
     onOpenAssetsTab: () => dispatch(activateTab(3)),
-    onOpenVariablesTab: () => dispatch(activateTab(4))
+    onOpenVariablesTab: () => dispatch(activateTab(4)),
+    onOpenExtensionManager: () => dispatch(openExtensionManagerModal()),
+    onOpenProjectSettings: () => dispatch(openSettingsModal()),
+    onOpenGit: () => dispatch(openGitModal()),
+    onOpenRestorePoints: () => dispatch(openRestorePointModal()),
+    onOpenCustomAccents: () => dispatch(openCustomAccentModal()),
 });
 
 export default injectIntl(connect(mapStateToProps, mapDispatchToProps)(CommandBar));
