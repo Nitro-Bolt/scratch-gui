@@ -144,10 +144,13 @@ class CommandBar extends React.Component {
             },
         ];
     }
+    getResults(query) {
+        return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
+    }
     handleQuery(query) {
         this.setState({
             query,
-            results: this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase())),
+            results: this.getResults(query),
             selected: 0
         });
     }
@@ -170,7 +173,7 @@ class CommandBar extends React.Component {
             event.preventDefault();
             this.handleSelectDown();
         } else if (event.key === "Enter") {
-            this.getCommands()[this.state.selected].onClick();
+            this.getResults(this.state.query)[this.state.selected]?.onClick();
             this.props.onCloseCommandBar();
         } else if (event.key === "Escape") {
             this.props.onCloseCommandBar();
