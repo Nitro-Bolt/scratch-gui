@@ -10,8 +10,8 @@
     left: 50vw;
     transform: translateX(-50%);
     background-color: $ui-primary;
-    border: 1px solid $ui-black-transparent;
-    font-size: 0.85rem;
+    border: 2px solid $ui-black-transparent;
+    font-size: 0.8rem;
     box-shadow: 0 0.2rem 0.8rem #00000058;
     z-index: 1000;
     overflow-y: scroll;
@@ -21,8 +21,8 @@
 .input {
     width: 100%;
     height: 100%;
-    padding: 0 0.75rem;
-    height: 2.5rem;
+    padding: 0 0.5rem;
+    height: 2rem;
     background-color: inherit;
     border: none;
     box-sizing: border-box;
@@ -35,12 +35,12 @@
 hr {
     margin: 0 auto;
     margin-bottom: 0.25rem;
-    width: 38rem;
+    width: 39rem;
     height: 1px;
     background-color: $looks-secondary;
     border: none;
     position: sticky;
-    top: 2.5rem;
+    top: 2rem;
 }
 
 .result {
@@ -49,10 +49,10 @@ hr {
     border: none;
     margin: 0;
     display: block;
-    padding: 0.5rem 1.25rem;
+    padding: 0.4rem 1rem;
     width: 100%;
     text-align: start;
-    border-radius: inherit;
+    border-radius: 0.25rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
