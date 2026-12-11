@@ -569,7 +569,10 @@ const sensing = function (isInitialSetup, isStage, targetId, colors, nbBlocks = 
         ${isStage ? '' : `
             ${blockSeparator}
             ${nbBlocks ?
-        '<block type="sensing_setdraggable" id="sensing_setdraggable"/>' :
+        `
+        <block type="sensing_setdraggable" id="sensing_setdraggable"/>
+        <block type="sensing_getdraggable" id="sensing_getdraggable"/>
+        ` :
         '<block type="sensing_setdragmode" id="sensing_setdragmode"/>'}
             ${blockSeparator}
         `}

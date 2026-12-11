@@ -83,6 +83,11 @@ const messages = defineMessages({
         description: 'Label for the mouse y monitor when show on the stage',
         id: 'tw.opcode.mousey'
     },
+    sensing_getdraggable: {
+        defaultMessage: 'draggable?',
+        description: 'Label for the draggable monitor when shown on the stage',
+        id: 'gui.opcodeLabels.getdraggable'
+    },
     sensing_loudness: {
         defaultMessage: 'loudness',
         description: 'Label for the loudness monitor when shown on the stage',
@@ -196,6 +201,7 @@ class OpcodeLabels {
             sensing_mousedown: {category: 'sensing'},
             sensing_mousex: {category: 'sensing'},
             sensing_mousey: {category: 'sensing'},
+            sensing_getdraggable: {category: 'sensing'},
             sensing_loudness: {category: 'sensing'},
             sensing_username: {category: 'sensing'},
             sensing_current: {category: 'sensing'},
@@ -259,6 +265,7 @@ class OpcodeLabels {
         this._opcodeMap.sensing_mousedown.labelFn = () => this._translator(messages.sensing_mousedown);
         this._opcodeMap.sensing_mousex.labelFn = () => this._translator(messages.sensing_mousex);
         this._opcodeMap.sensing_mousey.labelFn = () => this._translator(messages.sensing_mousey);
+        this._opcodeMap.sensing_getdraggable.labelFn = () => this._translator(messages.sensing_getdraggable);
         this._opcodeMap.sensing_loudness.labelFn = () => this._translator(messages.sensing_loudness);
         this._opcodeMap.sensing_username.labelFn = () => this._translator(messages.sensing_username);
         this._opcodeMap.sensing_current.labelFn = params => {
