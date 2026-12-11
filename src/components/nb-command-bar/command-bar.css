@@ -14,8 +14,7 @@
     font-size: 0.8rem;
     box-shadow: 0 0.2rem 0.8rem #00000058;
     z-index: 1000;
-    overflow-y: scroll;
-    max-height: 30rem;
+    overflow: hidden;
 }
 
 .input {
@@ -23,24 +22,26 @@
     height: 100%;
     padding: 0 0.5rem;
     height: 2rem;
-    background-color: inherit;
+    background-color: transparent;
     border: none;
     box-sizing: border-box;
     outline: none;
     font: inherit;
-    position: sticky;
-    top: 0;
 }
 
 hr {
     margin: 0 auto;
-    margin-bottom: 0.25rem;
     width: 39rem;
     height: 1px;
     background-color: $looks-secondary;
     border: none;
-    position: sticky;
-    top: 2rem;
+    pointer-events: none;
+}
+
+.results-container {
+    overflow-y: scroll;
+    max-height: 15rem;
+    padding: 0.25rem;
 }
 
 .result {
@@ -58,7 +59,7 @@ hr {
     align-items: center;
 }
 
-.result:hover {
+.result:hover, .result.focused {
     background-color: $ui-secondary;
 }
 

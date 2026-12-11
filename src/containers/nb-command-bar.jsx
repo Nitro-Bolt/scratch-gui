@@ -71,11 +71,15 @@ class CommandBar extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
-            'handleQuery'
+            'handleQuery',
+            'handleSelectUp',
+            'handleSelectDown',
+            'handleKeyDown'
         ]);
         this.state = {
             query: '',
-            results: []
+            results: [],
+            selected: 0
         };
     }
     getCommands() {
@@ -143,8 +147,34 @@ class CommandBar extends React.Component {
     handleQuery(query) {
         this.setState({
             query,
-            results: this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase()))
+            results: this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.toLowerCase())),
+            selected: 0
         });
+    }
+    handleSelectUp() {
+        this.setState({
+            selected: this.state.selected > 0 ? this.state.selected - 1 : this.state.results.length - 1
+        });
+    }
+    handleSelectDown() {
+        this.setState({
+            selected: this.state.selected < this.state.results.length - 1 ? this.state.selected + 1 : 0
+        });
+    }
+    handleKeyDown(event) {
+        if (event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+            this.handleSelectUp();
+        } else if (event.key === "ArrowDown") {
+            event.preventDefault();
+            this.handleSelectDown();
+        } else if (event.key === "Enter") {
+            this.getCommands()[this.state.selected].onClick();
+        }
+    }
+    handleRef(ref) {
+        ref?.scrollIntoView(false);
     }
     render () {
         return (
@@ -152,6 +182,9 @@ class CommandBar extends React.Component {
                 query={this.state.query}
                 onQuery={this.handleQuery}
                 results={this.state.results}
+                onKeyDown={this.handleKeyDown}
+                selected={this.state.selected}
+                handleRef={this.handleRef}
             />
         );
     }
