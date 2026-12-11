@@ -5,6 +5,7 @@ import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 
 import {connect} from 'react-redux';
 import { closeCommandBar, openBackdropLibrary, openCostumeLibrary, openEditorSettingsModal, openExtensionLibrary, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
+import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { defaultKeybinds } from '../lib/nb-keybinds.js';
 
@@ -16,6 +17,10 @@ const messages = defineMessages({
     openCostumeLibrary: {
         defaultMessage: 'Add Costume: Library',
         id: 'nb.commandBar.openCostumeLibrary'
+    },
+    openDebugger: {
+        defaultMessage: 'Open Debugger',
+        id: 'nb.commandBar.openDebugger'
     },
     openExtensionLibrary: {
         defaultMessage: 'Add Extension',
@@ -91,6 +96,11 @@ class CommandBar extends React.Component {
             {
                 message: messages.openCostumeLibrary,
                 onClick: this.props.onOpenCostumeLibrary
+            },
+            {
+                message: messages.openDebugger,
+                onClick: this.props.onOpenDebugger,
+                keybind: this.props.preferences['keybind-open-debugger'] ?? defaultKeybinds['open-debugger']
             },
             {
                 message: messages.openExtensionLibrary,
@@ -214,6 +224,7 @@ const mapDispatchToProps = dispatch => ({
         dispatch(activateTab(1));
         dispatch(openCostumeLibrary());
     },
+    onOpenDebugger: () => dispatch(openDebugger()),
     onOpenExtensionLibrary: () => dispatch(openExtensionLibrary()),
     onOpenSoundLibrary: () => {
         dispatch(activateTab(2));
