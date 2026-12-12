@@ -423,7 +423,9 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 },
                 'reloadWindow': {
                     category: null,
-                    defaultKeybind: null
+                    defaultKeybind: {
+                        key: 'F5'
+                    }
                 },
                 'toggleTurboMode': {
                     category: 'runtime',
