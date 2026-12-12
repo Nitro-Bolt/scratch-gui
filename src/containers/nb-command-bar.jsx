@@ -136,9 +136,28 @@ class CommandBar extends React.Component {
             carouselIndex: 0
         };
     }
+    componentDidUpdate (_, prevState) {
+        const selected = this.state.results[this.state.selected];
+        if (prevState.carouselIndex !== this.state.carouselIndex && selected?.isBlock) {
+            selected.onClick();
+        }
+    }
+    getBlocks () {
+        const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
+        const blocks = [...topBlocks];
+        for (const topBlock of topBlocks) {
+            let children = topBlock.getDescendants?.();
+            if (children) {
+                for (const block of children) {
+                    if (['data_variable', 'data_listcontents', 'data_tablecontents'].includes(block.type)) {
+                        blocks.push(block);
+                    }
+                }
+            }
+        }
+        return blocks.sort((a, b) => a.type > b.type);
+    }
     getCommands () {
-        const blocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
-
         const cmds = [
             {
                 message: messages.openBackdropLibrary,
@@ -251,27 +270,23 @@ class CommandBar extends React.Component {
             });
         }
 
-        return [
-            ...blocks.sort((a, b) => a.type > b.type),
-            ...cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message))
-        ];
+        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));
     }
     getResults(query) {
-        // Blocks have id and type properties,
-        // so we can use those to detect/filter them.
         const cmds = this.getCommands();
+        const blocks = this.getBlocks();
         const search = query.trimStart().toLowerCase();
 
         if (search.startsWith(">")) {
             return cmds.filter(cmd =>
-                (!cmd.id && !cmd.type) && this.props.intl.formatMessage(cmd?.message)
+                this.props.intl.formatMessage(cmd?.message)
                     .toLowerCase()
                     .includes(search.slice(1))
             );
         }
 
         const blockGroups = new Map();
-        for (const b of cmds) {
+        for (const b of blocks) {
             if (!b.id || !b.type) continue;
 
             const label = window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b);
@@ -283,7 +298,6 @@ class CommandBar extends React.Component {
                     message: label,
                     onClick: (selected) => {
                         if (selected) this.setState({ selected });
-                        this.handleCarousel(false);
                         const block = blockGroups.get(label).blocks[this.state.carouselIndex];
                         window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
                         block.setGlowBlock(true);
@@ -393,6 +407,7 @@ class CommandBar extends React.Component {
                 onQuery={this.handleQuery}
                 results={this.state.results}
                 carouselIndex={this.state.carouselIndex}
+                onCarousel={this.handleCarousel}
                 onKeyDown={this.handleKeyDown}
                 selected={this.state.selected}
                 selectedRef={this.selectedRef}
