@@ -158,7 +158,7 @@ class CommandBar extends React.Component {
                 }
             }
         }
-        return blocks.sort((a, b) => a.type > b.type);
+        return blocks.sort((a, b) => a.type.localeCompare(b.type));
     }
     getCommands () {
         const cmds = [
@@ -275,6 +275,30 @@ class CommandBar extends React.Component {
 
         return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));
     }
+    stopGlow () {
+        if (this.glowTimers) {
+            this.glowTimers.forEach(clearTimeout);
+            this.glowTimers = [];
+        }
+        if (this.glowingBlock) {
+            this.glowingBlock.setGlowBlock(false);
+            this.glowingBlock = null;
+        }
+    }
+    glowBlock (block) {
+        this.stopGlow();
+        this.glowingBlock = block;
+        block.setGlowBlock(true);
+        this.glowTimers = [
+            setTimeout(() => block.setGlowBlock(false), 200),
+            setTimeout(() => block.setGlowBlock(true), 400),
+            setTimeout(() => {
+                block.setGlowBlock(false);
+                this.glowingBlock = null;
+                this.glowTimers = [];
+            }, 600)
+        ];
+    }
     getResults(query) {
         const cmds = this.getCommands();
         const blocks = this.getBlocks();
@@ -303,10 +327,7 @@ class CommandBar extends React.Component {
                         if (selected) this.setState({ selected });
                         const block = blockGroups.get(label).blocks[this.state.carouselIndex];
                         window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
-                        block.setGlowBlock(true);
-                        setTimeout(() => block.setGlowBlock(false), 200);
-                        setTimeout(() => block.setGlowBlock(true), 400);
-                        setTimeout(() => block.setGlowBlock(false), 600);
+                        this.glowBlock(block);
                     },
                     disableClose: true,
                     isBlock: true,
