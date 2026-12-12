@@ -258,15 +258,37 @@ class CommandBar extends React.Component {
         // Blocks have id and type properties,
         // so we can use those to detect/filter them.
         const cmds = this.getCommands();
+        const search = query.slice(1).trimStart().toLowerCase();
 
         if (query.startsWith(">")) {
             return cmds.filter(cmd =>
                 (!cmd.id && !cmd.type) && this.props.intl.formatMessage(cmd?.message)
                     .toLowerCase()
-                    .includes(query.slice(1).trimStart().toLowerCase())
+                    .includes(search)
             );
         }
-        
+
+        const blockGroups = new Map();
+        for (const b of cmds) {
+            if (!b.id || !b.type) continue;
+
+            const label = window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b);
+            if (!label.toLowerCase().includes(search)) continue;
+
+            if (!blockGroups.has(label)) {
+                const blocks = [];
+                blockGroups.set(label, {
+                    message: label,
+                    onClick: () => console.log(blocks),
+                    disableClose: true,
+                    isBlock: true,
+                    blocks,
+                    color: b?.colour_
+                });
+            }
+            blockGroups.get(label).blocks.push(b);
+        }
+
         return [
             {
                 message: messages.showCommands,
@@ -276,20 +298,7 @@ class CommandBar extends React.Component {
                 },
                 disableClose: true
             },
-            ...cmds
-                .filter(b =>
-                    b.id && b.type && window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b)
-                        .toLowerCase()
-                        .includes(query.slice(1).trimStart()
-                            .toLowerCase())
-                )
-                .map(b => ({
-                    message: window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b),
-                    onClick: () => console.log(b),
-                    disableClose: true,
-                    isBlock: true,
-                    color: b?.colour_
-                }))
+            ...blockGroups.values()
         ];
     }
     handleQuery(query) {
