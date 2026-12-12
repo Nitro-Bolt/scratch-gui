@@ -2,15 +2,18 @@ import React from 'react';
 import { defineMessages, FormattedMessage, injectIntl } from 'react-intl';
 import classNames from 'classnames';
 
-import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds.js';
-
 import caretIcon from './caret.svg';
 import styles from './command-bar.css';
+import { commandMessages } from '../../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
     hint: {
         defaultMessage: 'Search workspace or run commands',
         id: 'nb.commandBar.hint'
+    },
+    categoryScaffold: {
+        defaultMessage: '{category}: {command}',
+        id: 'nb.commandBar.categoryScaffold'
     }
 })
 
@@ -28,32 +31,12 @@ const CommandBar = ({
     isExpanded,
     results,
     carouselIndex,
-    onCarousel,
     selected,
     selectedRef,
     inputRef,
     inputElement,
-    keybind,
     intl
 }) => {
-    registerKeybind(
-        {
-            ctrl: true,
-            key: 'f'
-        },
-        () => {
-            inputElement?.focus();
-            onQuery('');
-        }
-    );
-    registerKeybind(
-        keybind ?? defaultKeybinds['open-command-bar'],
-        () => {
-            inputElement?.focus();
-            onQuery('>');
-        }
-    );
-
     const highlight = (message, q) => {
         const words = [];
 
@@ -123,7 +106,15 @@ const CommandBar = ({
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
                                     <span style={result.isBlock && result.color ? {color: result.color} : {}}>
-                                        {highlight(message, q)}
+                                        {highlight(
+                                            result.category ?
+                                                intl.formatMessage(messages.categoryScaffold, {
+                                                    category: intl.formatMessage(commandMessages[`${result.category}Category`]),
+                                                    command: message
+                                                })
+                                                : message,
+                                                q
+                                        )}
                                     </span>
                                     {result.keybind && !result.keybind.disabled && (
                                         <div className={styles.keybindContainer}>

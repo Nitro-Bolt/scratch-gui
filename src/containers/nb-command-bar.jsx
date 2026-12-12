@@ -9,160 +9,28 @@ import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { defaultKeybinds } from '../lib/nb-keybinds.js';
 import isScratchDesktop from '../lib/isScratchDesktop.js';
+import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
     showCommands: {
         defaultMessage: 'Show and Run Commands',
         id: 'nb.commandBar.showCommands'
     },
-
-    openBackdropLibrary: {
-        defaultMessage: 'Add Backdrop from Library',
-        id: 'nb.commands.openBackdropLibrary'
-    },
-    openCostumeLibrary: {
-        defaultMessage: 'Add Costume from Library',
-        id: 'nb.commands.openCostumeLibrary'
-    },
-    openDebugger: {
-        defaultMessage: 'Open Debugger',
-        id: 'nb.commands.openDebugger'
-    },
-    openExtensionLibrary: {
-        defaultMessage: 'Add Extension',
-        id: 'nb.commands.openExtensionLibrary'
-    },
-    openSoundLibrary: {
-        defaultMessage: 'Add Sound from Library',
-        id: 'nb.commands.openSoundLibrary'
-    },
-    openSpriteLibrary: {
-        defaultMessage: 'Add Sprite from Library',
-        id: 'nb.commands.openSpriteLibrary'
-    },
-    openEditorSettings: {
-        defaultMessage: 'Open Editor Settings',
-        id: 'nb.commands.openEditorSettings'
-    },
-    editorSettingsGeneral: {
-        defaultMessage: 'Editor Settings: General',
-        id: 'nb.commands.editorSettingsGeneral'
-    },
-    editorSettingsSecurity: {
-        defaultMessage: 'Editor Settings: Security',
-        id: 'nb.commands.editorSettingsSecurity'
-    },
-    editorSettingsAddons: {
-        defaultMessage: 'Editor Settings: Addons',
-        id: 'nb.commands.editorSettingsAddons'
-    },
-    editorSettingsDisplay: {
-        defaultMessage: 'Editor Settings: Display',
-        id: 'nb.commands.editorSettingsDisplay'
-    },
-    editorSettingsCode: {
-        defaultMessage: 'Editor Settings: Code',
-        id: 'nb.commands.editorSettingsCode'
-    },
-    editorSettingsPaint: {
-        defaultMessage: 'Editor Settings: Paint',
-        id: 'nb.commands.editorSettingsPaint'
-    },
-    editorSettingsSound: {
-        defaultMessage: 'Editor Settings: Sound',
-        id: 'nb.commands.editorSettingsSound'
-    },
-    editorSettingsKeymap: {
-        defaultMessage: 'Editor Settings: Keymap',
-        id: 'nb.commands.editorSettingsKeymap'
-    },
-    openExtensionManager: {
-        defaultMessage: 'Open Extension Manager',
-        id: 'nb.commands.openExtensionManager'
-    },
-    openProjectSettings: {
-        defaultMessage: 'Open Project Settings',
-        id: 'nb.commands.openProjectSettings'
-    },
-    openSourceControl: {
-        defaultMessage: 'Open Source Control',
-        id: 'nb.commands.openSourceControl'
-    },
-    reloadWindow: {
-        defaultMessage: 'Reload Window',
-        id: 'nb.commands.reloadWindow'
-    },
-    toggleTurboMode: {
-        defaultMessage: 'Runtime: Toggle Turbo Mode',
-        id: 'nb.commands.toggleTurboMode'
-    },
-    openRestorePoints: {
-        defaultMessage: 'Open Restore Points',
-        id: 'nb.commands.openRestorePoints'
-    },
-    openCustomAccents: {
-        defaultMessage: 'Open Custom Accent Manager',
-        id: 'nb.commands.openCustomAccents'
-    },
-    openDocs: {
-        defaultMessage: 'Open Documentation',
-        id: 'nb.commands.openDocs'
-    },
-    openPackager: {
-        defaultMessage: 'Package Project',
-        id: 'nb.commands.openPackager'
-    },
-    tabCode: {
-        defaultMessage: 'View: Code Tab',
-        id: 'nb.commands.tabCode'
-    },
-    tabCostumes: {
-        defaultMessage: 'View: Costumes/Backdrops Tab',
-        id: 'nb.commands.tabCostumes'
-    },
-    tabSounds: {
-        defaultMessage: 'View: Sounds Tab',
-        id: 'nb.commands.tabSounds'
-    },
-    tabAssets: {
-        defaultMessage: 'View: Assets Tab',
-        id: 'nb.commands.tabAssets'
-    },
-    tabVariables: {
-        defaultMessage: 'View: Variables Tab',
-        id: 'nb.commands.tabVariables'
+    categoryScaffold: {
+        defaultMessage: '{category}: {command}',
+        id: 'nb.commandBar.categoryScaffold'
     },
     focusSprite: {
-        defaultMessage: 'Sprites: Switch to {name}',
+        defaultMessage: 'Switch to {name}',
         id: 'nb.commands.focusSprite'
     },
-    focusStage: {
-        defaultMessage: 'Sprites: Switch to Stage',
-        id: 'nb.commands.focusStage'
-    },
     hideSprite: {
-        defaultMessage: 'Sprites: Hide {name}',
+        defaultMessage: 'Hide {name}',
         id: 'nb.commands.hideSprite'
     },
     showSprite: {
-        defaultMessage: 'Sprites: Show {name}',
+        defaultMessage: 'Show {name}',
         id: 'nb.commands.showSprite'
-    },
-    startProject: {
-        defaultMessage: 'Runtime: Start Project',
-        id: 'nb.commands.startProject'
-    },
-    pauseProject: {
-        defaultMessage: 'Runtime: Pause Project',
-        id: 'nb.commands.pauseProject'
-    },
-    resumeProject: {
-        defaultMessage: 'Runtime: Resume Project',
-        id: 'nb.commands.resumeProject'
-    },
-    stopProject: {
-        defaultMessage: 'Runtime: Stop Project',
-        id: 'nb.commands.stopProject'
     },
 });
 
@@ -187,6 +55,14 @@ class CommandBar extends React.Component {
             isExpanded: false,
             carouselIndex: 0
         };
+        window.addEventListener('command://searchWorkspace', () => {
+            this.state.inputElement.focus();
+            this.handleQuery('');
+        });
+        window.addEventListener('command://openCommandPalette', () => {
+            this.state.inputElement.focus();
+            this.handleQuery('>');
+        });
     }
     componentDidUpdate (_, prevState) {
         const selected = this.state.results[this.state.selected];
@@ -210,191 +86,50 @@ class CommandBar extends React.Component {
         return blocks.sort((a, b) => a.type > b.type);
     }
     getCommands () {
-        const cmds = [
-            {
-                message: messages.openBackdropLibrary,
-                onClick: this.props.onOpenBackdropLibrary
-            },
-            {
-                message: messages.openCostumeLibrary,
-                onClick: this.props.onOpenCostumeLibrary
-            },
-            {
-                message: messages.openDebugger,
-                onClick: this.props.onOpenDebugger,
-                keybind: this.props.preferences['keybind-open-debugger'] ?? defaultKeybinds['open-debugger']
-            },
-            {
-                message: messages.openExtensionLibrary,
-                onClick: this.props.onOpenExtensionLibrary,
-                keybind: this.props.preferences['keybind-open-extensions'] ?? defaultKeybinds['open-extensions']
-            },
-            {
-                message: messages.openSoundLibrary,
-                onClick: this.props.onOpenSoundLibrary
-            },
-            {
-                message: messages.openSpriteLibrary,
-                onClick: this.props.onOpenSpriteLibrary
-            },
-            {
-                message: messages.openEditorSettings,
-                onClick: this.props.onOpenEditorSettings,
-                keybind: this.props.preferences['keybind-open-editor-settings'] ?? defaultKeybinds['open-editor-settings']
-            },
-            {
-                message: messages.editorSettingsGeneral,
-                onClick: this.props.onOpenEditorSettingsGeneral
-            },
-            {
-                message: messages.editorSettingsSecurity,
-                onClick: this.props.onOpenEditorSettingsSecurity
-            },
-            {
-                message: messages.editorSettingsAddons,
-                onClick: this.props.onOpenEditorSettingsAddons
-            },
-            {
-                message: messages.editorSettingsDisplay,
-                onClick: this.props.onOpenEditorSettingsDisplay
-            },
-            {
-                message: messages.editorSettingsCode,
-                onClick: this.props.onOpenEditorSettingsCode
-            },
-            {
-                message: messages.editorSettingsPaint,
-                onClick: this.props.onOpenEditorSettingsPaint
-            },
-            {
-                message: messages.editorSettingsSound,
-                onClick: this.props.onOpenEditorSettingsSound
-            },
-            {
-                message: messages.editorSettingsKeymap,
-                onClick: this.props.onOpenEditorSettingsKeymap
-            },
-            {
-                message: messages.openExtensionManager,
-                onClick: this.props.onOpenExtensionManager,
-                keybind: this.props.preferences['keybind-open-extension-manager'] ?? defaultKeybinds['open-extension-manager']
-            },
-            {
-                message: messages.openProjectSettings,
-                onClick: this.props.onOpenProjectSettings,
-                keybind: this.props.preferences['keybind-open-project-settings'] ?? defaultKeybinds['open-project-settings']
-            },
-            {
-                message: messages.reloadWindow,
-                onClick: () => location.reload(),
-                keybind: {
-                    ctrl: true,
-                    key: 'r'
-                }
-            },
-            {
-                message: messages.toggleTurboMode,
-                onClick: () => this.props.vm.setTurboMode(!this.props.turboMode)
-            },
-            {
-                message: messages.openRestorePoints,
-                onClick: this.props.onOpenRestorePoints
-            },
-            {
-                message: messages.openCustomAccents,
-                onClick: this.props.onOpenCustomAccents
-            },
-            {
-                message: messages.openDocs,
-                onClick: () => window.open('https://docs.nitrobolt.org'),
-            },
-            {
-                message: messages.openPackager,
-                onClick: () => window.open('https://packager.nitrobolt.org/?import_from='.concat(location.protocol, '//', location.host)),
-                keybind: this.props.preferences['keybind-package-project'] ?? defaultKeybinds['package-project']
-            },
-            {
-                message: messages.tabCode,
-                onClick: this.props.onOpenCodeTab,
-                keybind: this.props.preferences['keybind-tab-code'] ?? defaultKeybinds['tab-code']
-            },
-            {
-                message: messages.tabCostumes,
-                onClick: this.props.onOpenCostumesTab,
-                keybind: this.props.preferences['keybind-tab-costumes'] ?? defaultKeybinds['tab-costumes']
-            },
-            {
-                message: messages.tabSounds,
-                onClick: this.props.onOpenSoundsTab,
-                keybind: this.props.preferences['keybind-tab-sounds'] ?? defaultKeybinds['tab-sounds']
-            },
-            {
-                message: messages.tabAssets,
-                onClick: this.props.onOpenAssetsTab,
-                keybind: this.props.preferences['keybind-tab-assets'] ?? defaultKeybinds['tab-assets']
-            },
-            {
-                message: messages.tabVariables,
-                onClick: this.props.onOpenVariablesTab,
-                keybind: this.props.preferences['keybind-tab-variables'] ?? defaultKeybinds['tab-variables']
-            },
-            {
-                message: messages.focusStage,
-                onClick: () => this.props.vm.setEditingTarget(this.props.stage.id)
-            },
-            {
-                message: messages.startProject,
-                onClick: () => this.props.vm.runtime.greenFlag(),
-                keybind: this.props.preferences['keybind-start-project'] ?? defaultKeybinds['start-project']
-            },
-            {
-                message: messages.pauseProject,
-                onClick: () => this.props.vm.runtime.pause(),
-                keybind: this.props.preferences['keybind-pause-project'] ?? defaultKeybinds['pause-project']
-            },
-            {
-                message: messages.resumeProject,
-                onClick: () => this.props.vm.runtime.resume(),
-                keybind: this.props.preferences['keybind-pause-project'] ?? defaultKeybinds['pause-project']
-            },
-            {
-                message: messages.stopProject,
-                onClick: () => this.props.vm.runtime.stopAll(),
-                keybind: this.props.preferences['keybind-stop-project'] ?? defaultKeybinds['stop-project']
-            },
-        ];
+        const fetchedCommands = this.props.getCommands();
+        const commands = [];
+        for (const commandId of Object.keys(fetchedCommands)) {
+            const command = fetchedCommands[commandId];
+            if (commandMessages[commandId]) {
+                commands.push({
+                    message: commandMessages[commandId],
+                    category: command.category,
+                    onClick: () => dispatchEvent(new Event(`command://${commandId}`)),
+                    disableClose: ['searchWorkspace', 'openCommandPalette'].includes(commandId),
+                    keybind: this.props.preferences[`keybind-${commandId}`] ?? command.defaultKeybind
+                });
+            } else {
+                console.warn(commandId, 'does not have message, skipping');
+            }
+        }
         for (const sprite of Object.values(this.props.sprites)) {
-            cmds.push({
+            commands.push({
                 message: messages.focusSprite,
+                category: 'sprites',
                 onClick: () => this.props.vm.setEditingTarget(sprite.id),
                 values: {
                     name: sprite.name
                 }
             });
-            cmds.push({
+            commands.push({
                 message: messages.hideSprite,
+                category: 'sprites',
                 onClick: () => this.props.vm.postSpriteInfo({ visible: false }),
                 values: {
                     name: sprite.name
                 }
             });
-            cmds.push({
+            commands.push({
                 message: messages.showSprite,
+                category: 'sprites',
                 onClick: () => this.props.vm.postSpriteInfo({ visible: true }),
                 values: {
                     name: sprite.name
                 }
             });
         }
-        if (isScratchDesktop()) {
-            cmds.push({
-                message: messages.openSourceControl,
-                onClick: this.props.onOpenGit,
-                keybind: this.props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control']
-            });
-        }
 
-        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message, a.values) > this.props.intl.formatMessage(b.message, b.values));
+        return commands.sort((a, b) => this.props.intl.formatMessage(a.message, a.values) > this.props.intl.formatMessage(b.message, b.values));
     }
     getResults(query) {
         const wordSearch = (message, query) => {
@@ -422,7 +157,14 @@ class CommandBar extends React.Component {
             const s = search.slice(1);
             return cmds.filter(cmd => {
                 const message = this.props.intl.formatMessage(cmd?.message, cmd?.values);
-                return wordSearch(message, s);
+                return wordSearch(
+                    cmd.category ?
+                        this.props.intl.formatMessage(messages.categoryScaffold, {
+                            category: this.props.intl.formatMessage(commandMessages[`${cmd.category}Category`]),
+                            command: message
+                        })
+                        : message,
+                    s);
             });
         }
 

@@ -122,7 +122,7 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {isScratchDesktop, notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
-import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds.js';
+import { defaultKeybinds } from '../../lib/nb-keybinds.js';
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -224,21 +224,6 @@ MenuItemLink.propTypes = {
     href: PropTypes.string.isRequired
 };
 
-const MenuBarKeybindWrapper = props => {
-    registerKeybind(props.preferences['keybind-new-project'] ?? defaultKeybinds['new-project'], props.onClickNew);
-    registerKeybind(props.preferences['keybind-new-window'] ?? defaultKeybinds['new-window'], props.onClickNewWindow);
-    registerKeybind(props.preferences['keybind-save'] ?? defaultKeybinds['save'], props.onClickSave);
-    registerKeybind(props.preferences['keybind-open-project'] ?? defaultKeybinds['open-project'], props.onStartSelectingFileUpload);
-    registerKeybind(
-        props.gitAvailable ?
-            (props.preferences['keybind-open-git-project'] ?? defaultKeybinds['open-git-project']) :
-            {disabled: true},
-        props.onStartSelectingGitProject
-    );
-
-    return props.children;
-}
-
 class MenuBar extends React.Component {
     constructor (props) {
         super(props);
@@ -276,6 +261,8 @@ class MenuBar extends React.Component {
         this.mounted = true;
         document.addEventListener('keydown', this.handleKeyPress);
         this.refreshGitMenu();
+
+        window.addEventListener('command://newProject', this.handleClickNew);
     }
     componentDidUpdate (prevProps) {
         if (prevProps.gitProjectPath !== this.props.gitProjectPath) {
@@ -1332,20 +1319,10 @@ class MenuBar extends React.Component {
         );
 
         return (
-            <MenuBarKeybindWrapper
-                onClickNew={this.handleClickNew}
-                onClickNewWindow={this.handleClickNewWindow}
-                onClickSave={this.props.handleSaveProject}
-                gitAvailable={this.state.gitAvailable === true}
-                onStartSelectingFileUpload={this.props.onStartSelectingFileUpload}
-                onStartSelectingGitProject={this.props.onStartSelectingGitProject}
-                preferences={this.props.preferences}
-            >
-                <React.Fragment>
-                    {menuBar}
-                    <TWNews />
-                </React.Fragment>
-            </MenuBarKeybindWrapper>
+            <React.Fragment>
+                {menuBar}
+                <TWNews />
+            </React.Fragment>
         );
     }
 }

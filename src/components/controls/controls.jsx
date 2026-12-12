@@ -11,7 +11,6 @@ import TurboMode from '../turbo-mode/turbo-mode.jsx';
 import FramerateIndicator from '../tw-framerate-indicator/framerate-indicator.jsx';
 
 import styles from './controls.css';
-import {defaultKeybinds, keybindTooltip, registerKeybind} from '../../lib/nb-keybinds.js';
 
 const messages = defineMessages({
     goTitle: {
@@ -56,26 +55,6 @@ const Controls = function (props) {
         ...componentProps
     } = props;
 
-    registerKeybind(
-        preferences['keybind-start-project'] ?? defaultKeybinds['start-project'],
-        onGreenFlagClick
-    );
-
-    registerKeybind(
-        preferences['keybind-pause-project'] ?? defaultKeybinds['pause-project'],
-        onPauseClick
-    );
-
-    registerKeybind(
-        preferences['keybind-step-project'] ?? defaultKeybinds['step-project'],
-        onStepClick
-    );
-
-    registerKeybind(
-        preferences['keybind-stop-project'] ?? defaultKeybinds['stop-project'],
-        onStopAllClick
-    );
-
     return (
         <>
             <div
@@ -87,28 +66,19 @@ const Controls = function (props) {
             >
                 <GreenFlag
                     active={active}
-                    title={keybindTooltip(
-                        intl.formatMessage(messages.goTitle),
-                        preferences["keybind-start-project"] ?? defaultKeybinds["start-project"]
-                    )}
+                    title={intl.formatMessage(messages.goTitle)}
                     onClick={onGreenFlagClick}
                 />
                 {preferences['hide-pause'] !== true &&
                     <>
                         <Pause
                             paused={paused}
-                            title={keybindTooltip(
-                                intl.formatMessage(messages.pauseTitle),
-                                preferences["keybind-pause-project"] ?? defaultKeybinds["pause-project"]
-                            )}
+                            title={intl.formatMessage(messages.pauseTitle)}
                             onClick={onPauseClick}
                         />
                         {paused && !compilerEnabled &&
                             <Step
-                                title={keybindTooltip(
-                                    intl.formatMessage(messages.stepTitle),
-                                    preferences["keybind-step-project"] ?? defaultKeybinds["step-project"]
-                                )}
+                                title={intl.formatMessage(messages.stepTitle)}
                                 onClick={onStepClick}
                             />
                         }
@@ -116,10 +86,7 @@ const Controls = function (props) {
                 }
                 <StopAll
                     active={active}
-                    title={keybindTooltip(
-                        intl.formatMessage(messages.stopTitle),
-                        preferences["keybind-stop-project"] ?? defaultKeybinds["stop-project"]
-                    )}
+                    title={intl.formatMessage(messages.stopTitle)}
                     onClick={onStopAllClick}
                 />
                 {turbo ? (

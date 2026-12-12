@@ -2,10 +2,11 @@
 
 /**
  * @typedef {Object} Keybind
- * @property {string} key
+ * @property {string?} key
  * @property {boolean?} ctrl
  * @property {boolean?} alt
  * @property {boolean?} shift
+ * @property {boolean?} disabled
  */
 
 import {useCallback, useEffect} from 'react';

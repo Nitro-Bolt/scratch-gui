@@ -32,8 +32,7 @@ import {
     openSettingsModal,
     openGitModal,
     openExtensionManagerModal,
-    togglePeekAtWorkspace,
-    openCommandBar
+    togglePeekAtWorkspace
 } from '../reducers/modals';
 
 import FontLoaderHOC from '../lib/font-loader-hoc.jsx';
@@ -52,6 +51,7 @@ import '../lib/block-color-persistence';
 import {setIsScratchDesktop} from '../lib/isScratchDesktop.js';
 import TWFullScreenResizerHOC from '../lib/tw-fullscreen-resizer-hoc.jsx';
 import TWThemeManagerHOC from './tw-theme-manager-hoc.jsx';
+import NBCommandManagerHOC from '../lib/nb-command-manager-hoc.jsx';
 import { openDebugger } from '../reducers/debugger.js';
 import { setPreference } from '../reducers/preferences.js';
 
@@ -249,6 +249,7 @@ const WrappedGui = compose(
     ErrorBoundaryHOC('Top Level App'),
     TWThemeManagerHOC, // componentDidUpdate() needs to run very early for icons to update immediately
     TWFullScreenResizerHOC,
+    NBCommandManagerHOC,
     FontLoaderHOC,
     // QueryParserHOC, // tw: HOC is unused
     ProjectFetcherHOC,

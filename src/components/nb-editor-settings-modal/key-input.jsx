@@ -91,9 +91,11 @@ class KeyInput extends React.Component {
     }
 
     handleReset () {
-        const shortcut = new KeybindClass(defaultKeybinds[this.props.shortcutId]);
-        this.setState({shortcut});
-        this.props.onChange(shortcut);
+        this.props.onChange(null);
+        setTimeout(() => {
+            const shortcut = new KeybindClass(this.props.default ?? { disabled: true });
+            this.setState({shortcut});
+        }, 1);
     }
 
     handleBlur () {
