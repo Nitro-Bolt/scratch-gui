@@ -12,7 +12,7 @@ import isScratchDesktop from '../lib/isScratchDesktop.js';
 
 const messages = defineMessages({
     showCommands: {
-        defaultMessage: 'Show Commands',
+        defaultMessage: 'Show and Run Commands',
         id: 'nb.commandBar.showCommands'
     },
 
