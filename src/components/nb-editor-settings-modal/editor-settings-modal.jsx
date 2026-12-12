@@ -101,8 +101,8 @@ const messages = defineMessages({
         defaultMessage: 'Toggle whether Bitmap file uploads in the paint editor are doubled or not, and change how it displays their sizes.'
     },
     keymap: {
-        id: 'nb.editorSettings.keymapSection',
-        defaultMessage: 'Keymap'
+        id: 'nb.editorSettings.keybindSection',
+        defaultMessage: 'Keybinds'
     },
     visibleTabs: {
         id: 'nb.editorSettings.visibleTabs',

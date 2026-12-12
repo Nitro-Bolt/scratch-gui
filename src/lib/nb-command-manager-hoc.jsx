@@ -103,7 +103,7 @@ export const commandMessages = defineMessages({
         id: 'nb.commands.editorSettingsSound'
     },
     editorSettingsKeymap: {
-        defaultMessage: 'Editor Settings: Keymap',
+        defaultMessage: 'Editor Settings: Keybinds',
         id: 'nb.commands.editorSettingsKeymap'
     },
     openExtensionManager: {
