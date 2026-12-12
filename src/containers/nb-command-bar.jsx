@@ -112,6 +112,26 @@ const messages = defineMessages({
         defaultMessage: 'Package Project',
         id: 'nb.commandBar.openPackager'
     },
+    tabCode: {
+        defaultMessage: 'Switch to Code Tab',
+        id: 'nb.commandBar.tabCode'
+    },
+    tabCostumes: {
+        defaultMessage: 'Switch to Costumes/Backdrops Tab',
+        id: 'nb.commandBar.tabCostumes'
+    },
+    tabSounds: {
+        defaultMessage: 'Switch to Sounds Tab',
+        id: 'nb.commandBar.tabSounds'
+    },
+    tabAssets: {
+        defaultMessage: 'Switch to Assets Tab',
+        id: 'nb.commandBar.tabAssets'
+    },
+    tabVariables: {
+        defaultMessage: 'Switch to Variables Tab',
+        id: 'nb.commandBar.tabVariables'
+    },
 });
 
 class CommandBar extends React.Component {
@@ -260,6 +280,31 @@ class CommandBar extends React.Component {
                 message: messages.openPackager,
                 onClick: () => window.open('https://packager.nitrobolt.org/?import_from='.concat(location.protocol, '//', location.host)),
                 keybind: this.props.preferences['keybind-package-project'] ?? defaultKeybinds['package-project']
+            },
+            {
+                message: messages.tabCode,
+                onClick: this.props.onOpenCodeTab,
+                keybind: this.props.preferences['keybind-tab-code'] ?? defaultKeybinds['tab-code']
+            },
+            {
+                message: messages.tabCostumes,
+                onClick: this.props.onOpenCostumesTab,
+                keybind: this.props.preferences['keybind-tab-costumes'] ?? defaultKeybinds['tab-costumes']
+            },
+            {
+                message: messages.tabSounds,
+                onClick: this.props.onOpenSoundsTab,
+                keybind: this.props.preferences['keybind-tab-sounds'] ?? defaultKeybinds['tab-sounds']
+            },
+            {
+                message: messages.tabAssets,
+                onClick: this.props.onOpenAssetsTab,
+                keybind: this.props.preferences['keybind-tab-assets'] ?? defaultKeybinds['tab-assets']
+            },
+            {
+                message: messages.tabVariables,
+                onClick: this.props.onOpenVariablesTab,
+                keybind: this.props.preferences['keybind-tab-variables'] ?? defaultKeybinds['tab-variables']
             },
         ];
         if (isScratchDesktop()) {
