@@ -258,13 +258,13 @@ class CommandBar extends React.Component {
         // Blocks have id and type properties,
         // so we can use those to detect/filter them.
         const cmds = this.getCommands();
-        const search = query.slice(1).trimStart().toLowerCase();
+        const search = query.trimStart().toLowerCase();
 
-        if (query.startsWith(">")) {
+        if (search.startsWith(">")) {
             return cmds.filter(cmd =>
                 (!cmd.id && !cmd.type) && this.props.intl.formatMessage(cmd?.message)
                     .toLowerCase()
-                    .includes(search)
+                    .includes(search.slice(1))
             );
         }
 
@@ -288,6 +288,8 @@ class CommandBar extends React.Component {
             }
             blockGroups.get(label).blocks.push(b);
         }
+
+        if (search !== '') return [...blockGroups.values()];
 
         return [
             {
