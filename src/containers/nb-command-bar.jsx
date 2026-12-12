@@ -149,10 +149,10 @@ class CommandBar extends React.Component {
             const children = topBlock.getDescendants?.();
             if (children) {
                 for (const block of children) {
-                    if ([
-                        'data_variable', 'data_listcontents',
-                        'data_tablecontents', 'procedures_call'
-                    ].includes(block.type) && !blocks.includes(block)) {
+                    if (
+                        !blocks.includes(block) &&
+                        (block.type.startsWith('data_') || block.type === 'procedures_call')
+                    ) {
                         blocks.push(block);
                     }
                 }
