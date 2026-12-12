@@ -7,8 +7,6 @@ import {connect} from 'react-redux';
 import { openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
-import { defaultKeybinds } from '../lib/nb-keybinds.js';
-import isScratchDesktop from '../lib/isScratchDesktop.js';
 import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
@@ -71,19 +69,28 @@ class CommandBar extends React.Component {
         }
     }
     getBlocks () {
-        const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
-        const blocks = [...topBlocks];
-        for (const topBlock of topBlocks) {
-            let children = topBlock.getDescendants?.();
-            if (children) {
-                for (const block of children) {
-                    if (['data_variable', 'data_listcontents', 'data_tablecontents'].includes(block.type)) {
-                        blocks.push(block);
+        let blocks = [];
+        if (this.props.preferences['find-all-blocks']) {
+            const allBlocks = window.ScratchBlocks.getMainWorkspace().getAllBlocks();
+            blocks = [...allBlocks.filter(b => !b.isShadow())];
+        } else {
+            const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
+            blocks = topBlocks;
+            for (const topBlock of topBlocks) {
+                const children = topBlock.getDescendants?.();
+                if (children) {
+                    for (const block of children) {
+                        if (
+                            !blocks.includes(block) &&
+                            (block.type.startsWith('data_') || block.type === 'procedures_call')
+                        ) {
+                            blocks.push(block);
+                        }
                     }
                 }
             }
         }
-        return blocks.sort((a, b) => a.type > b.type);
+        return blocks.sort((a, b) => a.type.localeCompare(b.type));
     }
     getCommands () {
         const fetchedCommands = this.props.getCommands();
@@ -131,6 +138,30 @@ class CommandBar extends React.Component {
 
         return commands.sort((a, b) => this.props.intl.formatMessage(a.message, a.values) > this.props.intl.formatMessage(b.message, b.values));
     }
+    stopGlow () {
+        if (this.glowTimers) {
+            this.glowTimers.forEach(clearTimeout);
+            this.glowTimers = [];
+        }
+        if (this.glowingBlock) {
+            this.glowingBlock.setGlowBlock(false);
+            this.glowingBlock = null;
+        }
+    }
+    glowBlock (block) {
+        this.stopGlow();
+        this.glowingBlock = block;
+        block.setGlowBlock(true);
+        this.glowTimers = [
+            setTimeout(() => block.setGlowBlock(false), 200),
+            setTimeout(() => block.setGlowBlock(true), 400),
+            setTimeout(() => {
+                block.setGlowBlock(false);
+                this.glowingBlock = null;
+                this.glowTimers = [];
+            }, 600)
+        ];
+    }
     getResults(query) {
         const wordSearch = (message, query) => {
             message = message.toLowerCase();
@@ -172,8 +203,8 @@ class CommandBar extends React.Component {
         for (const b of blocks) {
             if (!b.id || !b.type) continue;
 
-            const label = window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b);
-            if (!wordSearch(label, query)) continue;
+            const label = b.toString(50, '...', true, false);
+            if (!label.toLowerCase().includes(search)) continue;
 
             if (!blockGroups.has(label)) {
                 const blocks = [];
@@ -183,8 +214,7 @@ class CommandBar extends React.Component {
                         if (selected) this.setState({ selected });
                         const block = blockGroups.get(label).blocks[this.state.carouselIndex];
                         window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
-                        block.setGlowBlock(true);
-                        setTimeout(() => block.setGlowBlock(false), 1000);
+                        this.glowBlock(block);
                     },
                     disableClose: true,
                     isBlock: true,

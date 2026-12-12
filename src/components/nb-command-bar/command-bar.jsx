@@ -132,6 +132,7 @@ const CommandBar = ({
                                             <img
                                                 className={styles.carouselLeftCaret}
                                                 src={caretIcon}
+                                                onClick={() => onCarousel(true)}
                                             />
                                             <div className={styles.carousel}>
                                                 {carouselIndex + 1}
@@ -139,6 +140,7 @@ const CommandBar = ({
                                             <img
                                                 className={styles.carouselRightCaret}
                                                 src={caretIcon}
+                                                onClick={() => onCarousel(false)}
                                             />
                                         </div>
                                     )}
