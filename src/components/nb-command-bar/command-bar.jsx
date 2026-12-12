@@ -1,5 +1,5 @@
 import React from 'react';
-import { defineMessages, injectIntl } from 'react-intl';
+import { defineMessages, FormattedMessage, injectIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
@@ -24,6 +24,7 @@ const CommandBar = ({
     onClose,
     onKeyDown,
     onQuery,
+    isExpanded,
     results,
     selected,
     selectedRef,
@@ -62,7 +63,7 @@ const CommandBar = ({
                     value={query}
                     placeholder={intl.formatMessage(messages.hint)}
                 />
-                {results.length > 0 && <>
+                {isExpanded && <>
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
@@ -76,9 +77,6 @@ const CommandBar = ({
                                     onMouseDown={() => {
                                         result.onClick();
                                         onClose();
-                                    }}
-                                    onLoad={(e) => {
-                                        e.currentTarget.scrollIntoView();
                                     }}
                                     key={i}
                                     ref={selected === i ? selectedRef : () => {}}
@@ -102,6 +100,19 @@ const CommandBar = ({
                                 </button>
                             );
                         })}
+                        {results.length === 0 && (
+                            <button
+                                className={classNames(styles.result)}
+                                disabled
+                            >
+                                <i>
+                                    <FormattedMessage
+                                        defaultMessage="No results"
+                                        id="nb.commandBar.noResults"
+                                    />
+                                </i>
+                            </button>
+                        )}
                     </div>
                 </>}
             </div>

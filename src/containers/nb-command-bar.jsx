@@ -11,6 +11,11 @@ import { defaultKeybinds } from '../lib/nb-keybinds.js';
 import isScratchDesktop from '../lib/isScratchDesktop.js';
 
 const messages = defineMessages({
+    showCommands: {
+        defaultMessage: 'Show Commands',
+        id: 'nb.commandBar.showCommands'
+    },
+
     openBackdropLibrary: {
         defaultMessage: 'Add Backdrop: Library',
         id: 'nb.commandBar.openBackdropLibrary'
@@ -110,13 +115,15 @@ class CommandBar extends React.Component {
             'handleSelectDown',
             'handleKeyDown',
             'handleClose',
+            'getResults',
             'inputRef'
         ]);
         this.state = {
             query: '',
             results: [],
             selected: 0,
-            inputElement: null
+            inputElement: null,
+            isExpanded: false
         };
     }
     getCommands() {
@@ -227,6 +234,15 @@ class CommandBar extends React.Component {
     getResults(query) {
         if (query.startsWith(">")) {
             return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.slice(1).trimStart().toLowerCase()));
+        } else if (query.trim().length === 0) {
+            return [{
+                message: messages.showCommands,
+                onClick: () => this.handleQuery('>'),
+                keybind: {
+                    key: '>'
+                },
+                disableClose: true
+            }]
         }
         return [];
     }
@@ -234,7 +250,8 @@ class CommandBar extends React.Component {
         this.setState({
             query,
             results: this.getResults(query),
-            selected: 0
+            selected: 0,
+            isExpanded: true
         });
     }
     handleSelectUp() {
@@ -256,8 +273,9 @@ class CommandBar extends React.Component {
             event.preventDefault();
             this.handleSelectDown();
         } else if (event.key === "Enter") {
-            this.getResults(this.state.query)[this.state.selected]?.onClick();
-            this.handleClose();
+            const item = this.getResults(this.state.query)[this.state.selected];
+            item?.onClick();
+            if (!item.disableClose) this.handleClose();
         } else if (event.key === "Escape") {
             this.handleClose();
         }
@@ -265,7 +283,8 @@ class CommandBar extends React.Component {
     handleClose() {
         this.setState({
             query: '',
-            results: []
+            results: [],
+            isExpanded: false
         });
         this.state.inputElement?.blur();
     }
@@ -289,6 +308,7 @@ class CommandBar extends React.Component {
                 inputElement={this.state.inputElement}
                 inputRef={this.inputRef}
                 onClose={this.handleClose}
+                isExpanded={this.state.isExpanded}
                 keybind={this.props.preferences['keybind-open-command-bar']}
             />
         );

@@ -77,7 +77,7 @@ hr {
     align-items: center;
 }
 
-.result:hover, .result.focused {
+.result:hover:not(:disabled), .result.focused {
     background-color: $ui-tertiary;
 }
 
