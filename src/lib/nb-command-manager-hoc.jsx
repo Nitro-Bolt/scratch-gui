@@ -573,9 +573,8 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 'openCommandPalette': {
                     category: null,
                     defaultKeybind: {
-                        ctrl: true,
                         shift: true,
-                        key: 'm'
+                        key: '>'
                     }
                 },
             };
