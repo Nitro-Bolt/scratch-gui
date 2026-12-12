@@ -72,7 +72,7 @@ const CommandBar = ({
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
-                            const message = intl.formatMessage(result.message);
+                            const message = result.isBlock ? result.message : intl.formatMessage(result.message);
                             const highlight = (query.startsWith(">") ? query.slice(1) : query).trimStart();
                             return (
                                 <button
@@ -89,7 +89,7 @@ const CommandBar = ({
                                     key={i}
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
-                                    <span>
+                                    <span style={result.isBlock && result.color ? {color: result.color} : {}}>
                                         {message.slice(0, message.toLowerCase().indexOf(highlight.toLowerCase()))}
                                         <strong>{message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()), message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}</strong>
                                         {message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}

@@ -134,8 +134,10 @@ class CommandBar extends React.Component {
             isExpanded: false
         };
     }
-    getCommands() {
-        let cmds = [
+    getCommands () {
+        const blocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
+        
+        const cmds = [
             {
                 message: messages.openBackdropLibrary,
                 onClick: this.props.onOpenBackdropLibrary
@@ -246,22 +248,48 @@ class CommandBar extends React.Component {
                 keybind: this.props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control']
             });
         }
-        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));;
+
+        return [
+            ...blocks.sort((a, b) => a.type > b.type),
+            ...cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message))
+        ];
     }
     getResults(query) {
+        // Blocks have id and type properties,
+        // so we can use those to detect/filter them.
+        const cmds = this.getCommands();
+        console.log(cmds)
+
         if (query.startsWith(">")) {
-            return this.getCommands().filter(cmd => this.props.intl.formatMessage(cmd.message).toLowerCase().includes(query.slice(1).trimStart().toLowerCase()));
-        } else if (query.trim().length === 0) {
-            return [{
+            return cmds.filter(cmd =>
+                (!cmd.id && !cmd.type) && this.props.intl.formatMessage(cmd?.message)
+                    .toLowerCase()
+                    .includes(query.slice(1).trimStart().toLowerCase())
+            );
+        }
+        
+        return [
+            {
                 message: messages.showCommands,
                 onClick: () => this.handleQuery('>'),
                 keybind: {
                     key: '>'
                 },
                 disableClose: true
-            }]
-        }
-        return [];
+            },
+            ...cmds
+                .filter(b => b.id && b.type && window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type).toLowerCase()
+                    .includes(query.slice(1).trimStart()
+                        .toLowerCase())
+                )
+                .map(b => ({
+                    message: window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type),
+                    onClick: () => console.log(b),
+                    disableClose: true,
+                    isBlock: true,
+                    color: b?.colour_
+                }))
+        ];
     }
     handleQuery(query) {
         this.setState({
