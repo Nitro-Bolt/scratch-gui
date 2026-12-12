@@ -204,7 +204,7 @@ class CommandBar extends React.Component {
             if (!b.id || !b.type) continue;
 
             const label = b.toString(50, '...', true, false);
-            if (!label.toLowerCase().includes(search)) continue;
+            if (!wordSearch(label.toLowerCase(), search)) continue;
 
             if (!blockGroups.has(label)) {
                 const blocks = [];
