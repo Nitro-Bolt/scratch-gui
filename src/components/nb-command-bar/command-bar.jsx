@@ -58,6 +58,7 @@ const CommandBar = ({
                     type="text"
                     onChange={(e) => onQuery(e.currentTarget.value)}
                     onKeyDown={onKeyDown}
+                    onFocus={() => onQuery('')}
                     onBlur={onClose}
                     ref={inputRef}
                     value={query}
@@ -74,9 +75,12 @@ const CommandBar = ({
                                     className={classNames(styles.result, {
                                         [styles.focused]: selected === i
                                     })}
-                                    onMouseDown={() => {
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onClick={() => {
                                         result.onClick();
-                                        onClose();
+                                        if (!result.disableClose) {
+                                            onClose();
+                                        }
                                     }}
                                     key={i}
                                     ref={selected === i ? selectedRef : () => {}}
