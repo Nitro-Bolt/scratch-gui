@@ -284,7 +284,7 @@ class CommandBar extends React.Component {
                     onClick: (selected) => {
                         this.setState({ selected });
                         this.handleCarousel(false);
-                        const block = window.ScratchBlocks.getMainWorkspace().getTopBlocks()[this.state.carouselIndex];
+                        const block = blockGroups.get(label).blocks[this.state.carouselIndex];
                         window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
                         block.setGlowBlock(true);
                         setTimeout(() => block.setGlowBlock(false), 1000);
@@ -334,13 +334,13 @@ class CommandBar extends React.Component {
         });
     }
     handleCarousel(backwards) {
-        if (!backwards && this.state.carouselIndex + 1 >= this.state.results[this.state.selected].blocks.length) {
+        if (!backwards && this.state.carouselIndex + 1 >= this.state.results[this.state.selected].blocks?.length) {
             this.setState({
                 carouselIndex: 0
             });
         } else if (backwards && this.state.carouselIndex <= 0) {
             this.setState({
-                carouselIndex: this.state.results[this.state.selected].blocks.length - 1
+                carouselIndex: this.state.results[this.state.selected].blocks?.length - 1
             });
         } else {
             this.setState({
