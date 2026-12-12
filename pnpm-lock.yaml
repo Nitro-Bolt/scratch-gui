@@ -188,6 +188,9 @@ importers:
       scratch-audio:
         specifier: github:TurboWarp/scratch-audio#develop
         version: https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a
+      scratch-blocks:
+        specifier: github:Nitro-Bolt/scratch-blocks#develop-builds
+        version: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/69eef98a20e30be64e942c9e0319f77b72bf27c3
       scratch-l10n:
         specifier: github:Nitro-Bolt/scratch-l10n#develop
         version: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6
@@ -4450,6 +4453,10 @@ packages:
 
   scratch-audio@https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a:
     resolution: {tarball: https://codeload.github.com/TurboWarp/scratch-audio/tar.gz/dc47bf3bc177289531ed8a4fb616fed895dc303a}
+    version: 0.1.0
+
+  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/69eef98a20e30be64e942c9e0319f77b72bf27c3:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/69eef98a20e30be64e942c9e0319f77b72bf27c3}
     version: 0.1.0
 
   scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6:
@@ -10365,6 +10372,8 @@ snapshots:
     dependencies:
       '@turbowarp/nanolog': 0.2.0
       '@turbowarp/startaudiocontext': 1.0.0
+
+  scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/69eef98a20e30be64e942c9e0319f77b72bf27c3: {}
 
   scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/48711247fd7a0f9a39dcee13567eea7b742d45e6:
     dependencies:

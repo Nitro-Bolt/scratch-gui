@@ -227,7 +227,12 @@ class UnwrappedSetting extends React.Component {
                 {this.state.helpVisible && (
                     <div className={styles.detail}>
                         {this.props.help}
-                        {this.props.slug && <LearnMore slug={this.props.slug} />}
+                        {this.props.slug && (
+                            <LearnMore
+                                site={this.props.site}
+                                slug={this.props.slug}
+                            />
+                        )}
                     </div>
                 )}
                 {this.props.secondary}
@@ -241,7 +246,8 @@ UnwrappedSetting.propTypes = {
     help: PropTypes.node,
     primary: PropTypes.node,
     secondary: PropTypes.node,
-    slug: PropTypes.string
+    slug: PropTypes.string,
+    site: PropTypes.oneOf(['nitrobolt', 'turbowarp'])
 };
 const Setting = injectIntl(UnwrappedSetting);
 
@@ -484,6 +490,7 @@ const DisableErrorCatching = props => (
                 id="tw.settingsModal.disableErrorCatchingHelp"
             />
         }
+        site="nitrobolt"
         slug="disable-error-catching"
     />
 );

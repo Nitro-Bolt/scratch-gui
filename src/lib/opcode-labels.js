@@ -23,6 +23,11 @@ const messages = defineMessages({
         description: 'Label for the size monitor when shown on the stage',
         id: 'gui.opcodeLabels.size'
     },
+    looks_visible: {
+        defaultMessage: 'visible?',
+        description: 'Label for the visible monitor when shown on the stage',
+        id: 'gui.opcodeLabels.visible'
+    },
     looks_costumename: {
         defaultMessage: 'costume name',
         description: 'Label for the costume name monitor when shown on the stage',
@@ -77,6 +82,11 @@ const messages = defineMessages({
         defaultMessage: 'mouse y',
         description: 'Label for the mouse y monitor when show on the stage',
         id: 'tw.opcode.mousey'
+    },
+    sensing_getdraggable: {
+        defaultMessage: 'draggable?',
+        description: 'Label for the draggable monitor when shown on the stage',
+        id: 'gui.opcodeLabels.getdraggable'
     },
     sensing_loudness: {
         defaultMessage: 'loudness',
@@ -172,6 +182,7 @@ class OpcodeLabels {
 
             // Looks
             looks_size: {category: 'looks'},
+            looks_visible: {category: 'looks'},
             looks_costumenumbername: {category: 'looks'},
             looks_backdropnumbername: {category: 'looks'},
             looks_backdropname: {category: 'looks'},
@@ -190,6 +201,7 @@ class OpcodeLabels {
             sensing_mousedown: {category: 'sensing'},
             sensing_mousex: {category: 'sensing'},
             sensing_mousey: {category: 'sensing'},
+            sensing_getdraggable: {category: 'sensing'},
             sensing_loudness: {category: 'sensing'},
             sensing_username: {category: 'sensing'},
             sensing_current: {category: 'sensing'},
@@ -224,6 +236,7 @@ class OpcodeLabels {
 
         // Looks
         this._opcodeMap.looks_size.labelFn = () => this._translator(messages.looks_size);
+        this._opcodeMap.looks_visible.labelFn = () => this._translator(messages.looks_visible);
         this._opcodeMap.looks_costumenumbername.labelFn = params => {
             if (params.NUMBER_NAME === 'number') {
                 return this._translator(messages.looks_costumenumber);
@@ -252,6 +265,7 @@ class OpcodeLabels {
         this._opcodeMap.sensing_mousedown.labelFn = () => this._translator(messages.sensing_mousedown);
         this._opcodeMap.sensing_mousex.labelFn = () => this._translator(messages.sensing_mousex);
         this._opcodeMap.sensing_mousey.labelFn = () => this._translator(messages.sensing_mousey);
+        this._opcodeMap.sensing_getdraggable.labelFn = () => this._translator(messages.sensing_getdraggable);
         this._opcodeMap.sensing_loudness.labelFn = () => this._translator(messages.sensing_loudness);
         this._opcodeMap.sensing_username.labelFn = () => this._translator(messages.sensing_username);
         this._opcodeMap.sensing_current.labelFn = params => {

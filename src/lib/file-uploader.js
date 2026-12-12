@@ -172,8 +172,8 @@ const costumeUpload = function (fileData, fileType, vm, handleCostume, handleErr
 
     const bitmapAdapter = new BitmapAdapter();
     if (bitmapAdapter.setStageSize) {
-        const width = vm.runtime.stageWidth;
-        const height = vm.runtime.stageHeight;
+        const width = vm.runtime.stageWidth * window.canvasSizeMultiplier;
+        const height = vm.runtime.stageHeight * window.canvasSizeMultiplier;
         bitmapAdapter.setStageSize(width, height);
     }
     const addCostumeFromBuffer = function (dataBuffer) {
@@ -195,7 +195,6 @@ const costumeUpload = function (fileData, fileType, vm, handleCostume, handleErr
     } else {
         // otherwise it's a bitmap (extra gross edition)
         bitmapAdapter.importBitmap(fileData, fileType).then(async dataBuffer => {
-            console.log(pixelUploadSize)
             if (pixelUploadSize) {
                 const bitmap = await createImageBitmap(
                     new Blob([dataBuffer], {type: fileType})

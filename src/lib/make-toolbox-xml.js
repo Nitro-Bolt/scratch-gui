@@ -261,9 +261,14 @@ const looks = function (isInitialSetup, isStage, targetId, costumeName, backdrop
         <block type="looks_cleargraphiceffects"/>
         ${blockSeparator}
         ${isStage ? '' : `
+            ${nbBlocks ? `
+            <block type="looks_setvisible"/>
+            <block id="${targetId}_visible" type="looks_visible"/>
+            ` : `
             <block type="looks_show"/>
             <block type="looks_hide"/>
-        ${blockSeparator}
+            `}
+            ${blockSeparator}
             <block type="looks_gotofrontback"/>
             <block type="looks_goforwardbackwardlayers">
                 <value name="NUM">
@@ -563,7 +568,12 @@ const sensing = function (isInitialSetup, isStage, targetId, colors, nbBlocks = 
         <block type="sensing_mousey"/>
         ${isStage ? '' : `
             ${blockSeparator}
-            '<block type="sensing_setdragmode" id="sensing_setdragmode"></block>'+
+            ${nbBlocks ?
+        `
+        <block type="sensing_setdraggable" id="sensing_setdraggable"/>
+        <block type="sensing_getdraggable" id="sensing_getdraggable"/>
+        ` :
+        '<block type="sensing_setdragmode" id="sensing_setdragmode"/>'}
             ${blockSeparator}
         `}
         ${blockSeparator}
@@ -657,26 +667,26 @@ const operators = function (isInitialSetup, isStage, targetId, colors, nbBlocks 
         ` : `
         <block type="operator_lt">
             <value name="OPERAND1">
-                ${numberShadow()}
+                ${textShadow()}
             </value>
             <value name="OPERAND2">
-                ${numberShadow(50)}
-            </value>
-        </block>
-        <block type="operator_equals">
-            <value name="OPERAND1">
-                ${numberShadow()}
-            </value>
-            <value name="OPERAND2">
-                ${numberShadow(50)}
+                ${textShadow(50)}
             </value>
         </block>
         <block type="operator_gt">
             <value name="OPERAND1">
-                ${numberShadow()}
+                ${textShadow()}
             </value>
             <value name="OPERAND2">
-                ${numberShadow(50)}
+                ${textShadow(50)}
+            </value>
+        </block>
+        <block type="operator_equals">
+            <value name="OPERAND1">
+                ${textShadow()}
+            </value>
+            <value name="OPERAND2">
+                ${textShadow(50)}
             </value>
         </block>
         ${blockSeparator}

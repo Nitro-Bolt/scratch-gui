@@ -50,7 +50,6 @@ export function loadModules(paper, vm) {
   let CENTER;
   let ART_BOARD_BOUNDS;
   let MAX_WORKSPACE_BOUNDS;
-  let CANVAS_SIZE_MULTIPLIER = window.canvasSizeMultiplier;
 
   const updateStageSize = () => {
     SVG_ART_BOARD_WIDTH = vm.runtime.stageWidth;
