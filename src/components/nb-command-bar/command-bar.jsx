@@ -118,7 +118,7 @@ const CommandBar = ({
                                                 .replace(' ', 'Space')} />
                                         </div>
                                     )}
-                                    {result.isBlock && selected === i && result.blocks.length > 1 && (
+                                    {result.isBlock && selected === i && result.blocks?.length > 1 && (
                                         <div className={styles.keybindContainer}>
                                             <img
                                                 className={styles.carouselLeftCaret}
