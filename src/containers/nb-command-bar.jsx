@@ -258,7 +258,6 @@ class CommandBar extends React.Component {
         // Blocks have id and type properties,
         // so we can use those to detect/filter them.
         const cmds = this.getCommands();
-        console.log(cmds)
 
         if (query.startsWith(">")) {
             return cmds.filter(cmd =>
@@ -278,12 +277,14 @@ class CommandBar extends React.Component {
                 disableClose: true
             },
             ...cmds
-                .filter(b => b.id && b.type && window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type).toLowerCase()
-                    .includes(query.slice(1).trimStart()
-                        .toLowerCase())
+                .filter(b =>
+                    b.id && b.type && window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b)
+                        .toLowerCase()
+                        .includes(query.slice(1).trimStart()
+                            .toLowerCase())
                 )
                 .map(b => ({
-                    message: window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type),
+                    message: window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b),
                     onClick: () => console.log(b),
                     disableClose: true,
                     isBlock: true,
