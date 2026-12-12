@@ -95,7 +95,7 @@ const CommandBar = ({
                                     })}
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => {
-                                        result.onClick();
+                                        result.onClick(carouselIndex);
                                         if (!result.disableClose) {
                                             onClose();
                                         }
