@@ -50,6 +50,19 @@ const CommandBar = ({
             onQuery('>');
         }
     );
+
+    const highlight = (message, q) => {
+        const index = q ? message.toLowerCase().indexOf(q.toLowerCase()) : -1;
+        if (index === -1) return message;
+        return (
+            <>
+                {message.slice(0, index)}
+                <strong>{message.slice(index, index + q.length)}</strong>
+                {message.slice(index + q.length)}
+            </>
+        );
+    };
+
     return (
         <div className={styles.containerContainer}>
             <div
@@ -73,7 +86,7 @@ const CommandBar = ({
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
                             const message = result.isBlock ? result.message : intl.formatMessage(result.message);
-                            const highlight = (query.startsWith(">") ? query.slice(1) : query).trimStart();
+                            const q = (query.startsWith(">") ? query.slice(1) : query).trimStart();
                             return (
                                 <button
                                     className={classNames(styles.result, {
@@ -90,9 +103,7 @@ const CommandBar = ({
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
                                     <span style={result.isBlock && result.color ? {color: result.color} : {}}>
-                                        {message.slice(0, message.toLowerCase().indexOf(highlight.toLowerCase()))}
-                                        <strong>{message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()), message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}</strong>
-                                        {message.slice(message.toLowerCase().indexOf(highlight.toLowerCase()) + highlight.length)}
+                                        {highlight(message, q)}
                                     </span>
                                     {result.keybind && !result.keybind.disabled && (
                                         <div className={styles.keybindContainer}>
