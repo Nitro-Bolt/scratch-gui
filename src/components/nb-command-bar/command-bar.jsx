@@ -105,7 +105,7 @@ const CommandBar = ({
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
-                            const message = result.isBlock ? result.message : intl.formatMessage(result.message);
+                            const message = result.isBlock ? result.message : intl.formatMessage(result.message, result.values);
                             const q = (query.startsWith('>') ? query.slice(1) : query).trimStart();
                             return (
                                 <button

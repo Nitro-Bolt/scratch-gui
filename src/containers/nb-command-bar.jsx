@@ -132,6 +132,14 @@ const messages = defineMessages({
         defaultMessage: 'Switch to Variables Tab',
         id: 'nb.commandBar.tabVariables'
     },
+    focusSprite: {
+        defaultMessage: 'Switch to {name}',
+        id: 'nb.commandBar.focusSprite'
+    },
+    focusStage: {
+        defaultMessage: 'Switch to Stage',
+        id: 'nb.commandBar.focusStage'
+    },
 });
 
 class CommandBar extends React.Component {
@@ -306,7 +314,20 @@ class CommandBar extends React.Component {
                 onClick: this.props.onOpenVariablesTab,
                 keybind: this.props.preferences['keybind-tab-variables'] ?? defaultKeybinds['tab-variables']
             },
+            {
+                message: messages.focusStage,
+                onClick: () => this.props.vm.setEditingTarget(this.props.stage.id)
+            },
         ];
+        for (const sprite of Object.values(this.props.sprites)) {
+            cmds.push({
+                message: messages.focusSprite,
+                onClick: () => this.props.vm.setEditingTarget(sprite.id),
+                values: {
+                    name: sprite.name
+                }
+            });
+        }
         if (isScratchDesktop()) {
             cmds.push({
                 message: messages.openSourceControl,
@@ -315,7 +336,7 @@ class CommandBar extends React.Component {
             });
         }
 
-        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));
+        return cmds.sort((a, b) => this.props.intl.formatMessage(a.message, a.values) > this.props.intl.formatMessage(b.message, b.values));
     }
     getResults(query) {
         const wordSearch = (message, query) => {
@@ -342,7 +363,7 @@ class CommandBar extends React.Component {
         if (search.startsWith('>')) {
             const s = search.slice(1);
             return cmds.filter(cmd => {
-                const message = this.props.intl.formatMessage(cmd?.message);
+                const message = this.props.intl.formatMessage(cmd?.message, cmd?.values);
                 return wordSearch(message, s);
             });
         }
@@ -485,6 +506,8 @@ class CommandBar extends React.Component {
 
 const mapStateToProps = state => ({
     preferences: state.scratchGui.preferences,
+    sprites: state.scratchGui.targets.sprites,
+    stage: state.scratchGui.targets.stage,
     turboMode: state.scratchGui.vmStatus.turbo,
     vm: state.scratchGui.vm
 });
