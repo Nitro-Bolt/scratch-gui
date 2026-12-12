@@ -1,10 +1,17 @@
 import React from 'react';
-import { injectIntl } from 'react-intl';
+import { defineMessages, injectIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
 import styles from './command-bar.css';
 import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds';
+
+const messages = defineMessages({
+    hint: {
+        defaultMessage: 'Search workspace or run commands',
+        id: 'nb.commandBar.hint'
+    }
+})
 
 const Key = ({
     value
@@ -53,6 +60,7 @@ const CommandBar = ({
                     onBlur={onClose}
                     ref={inputRef}
                     value={query}
+                    placeholder={intl.formatMessage(messages.hint)}
                 />
                 {results.length > 0 && <>
                     <hr />
