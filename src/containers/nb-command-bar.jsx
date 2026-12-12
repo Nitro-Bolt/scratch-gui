@@ -146,10 +146,13 @@ class CommandBar extends React.Component {
         const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
         const blocks = [...topBlocks];
         for (const topBlock of topBlocks) {
-            let children = topBlock.getDescendants?.();
+            const children = topBlock.getDescendants?.();
             if (children) {
                 for (const block of children) {
-                    if (['data_variable', 'data_listcontents', 'data_tablecontents'].includes(block.type)) {
+                    if ([
+                        'data_variable', 'data_listcontents',
+                        'data_tablecontents', 'procedures_call'
+                    ].includes(block.type) && !blocks.includes(block)) {
                         blocks.push(block);
                     }
                 }
