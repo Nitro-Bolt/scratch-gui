@@ -9,7 +9,7 @@
     max-width: 34.5rem;
 }
 
-.container-container:has(.results-container) {
+.container-container:has(.input:focus) {
     z-index: 1000;
 }
 
