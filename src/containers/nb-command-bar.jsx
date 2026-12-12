@@ -301,7 +301,9 @@ class CommandBar extends React.Component {
                         const block = blockGroups.get(label).blocks[this.state.carouselIndex];
                         window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
                         block.setGlowBlock(true);
-                        setTimeout(() => block.setGlowBlock(false), 1000);
+                        setTimeout(() => block.setGlowBlock(false), 200);
+                        setTimeout(() => block.setGlowBlock(true), 400);
+                        setTimeout(() => block.setGlowBlock(false), 600);
                     },
                     disableClose: true,
                     isBlock: true,
