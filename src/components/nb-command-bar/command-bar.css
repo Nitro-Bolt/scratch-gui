@@ -75,6 +75,7 @@ hr {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    white-space: pre-wrap;
 }
 
 .result:hover:not(:disabled), .result.focused {

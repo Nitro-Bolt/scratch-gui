@@ -273,16 +273,33 @@ class CommandBar extends React.Component {
         return cmds.sort((a, b) => this.props.intl.formatMessage(a.message) > this.props.intl.formatMessage(b.message));
     }
     getResults(query) {
+        const wordSearch = (message, query) => {
+            message = message.toLowerCase();
+            if (message.includes(query)) return true;
+
+            const queryWords = query.trim().toLowerCase().split(/\s+/);
+            const messageWords = message.split(/\s+/);
+
+            let i = 0;
+            for (const word of messageWords) {
+                if (word.startsWith(queryWords[i])) {
+                    i++;
+                }
+            }
+
+            return i === queryWords.length;
+        }
+
         const cmds = this.getCommands();
         const blocks = this.getBlocks();
-        const search = query.trimStart().toLowerCase();
+        const search = query.trim().toLowerCase();
 
-        if (search.startsWith(">")) {
-            return cmds.filter(cmd =>
-                this.props.intl.formatMessage(cmd?.message)
-                    .toLowerCase()
-                    .includes(search.slice(1))
-            );
+        if (search.startsWith('>')) {
+            const s = search.slice(1);
+            return cmds.filter(cmd => {
+                const message = this.props.intl.formatMessage(cmd?.message);
+                return wordSearch(message, s);
+            });
         }
 
         const blockGroups = new Map();
@@ -290,7 +307,7 @@ class CommandBar extends React.Component {
             if (!b.id || !b.type) continue;
 
             const label = window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b);
-            if (!label.toLowerCase().includes(search)) continue;
+            if (!wordSearch(label, query)) continue;
 
             if (!blockGroups.has(label)) {
                 const blocks = [];

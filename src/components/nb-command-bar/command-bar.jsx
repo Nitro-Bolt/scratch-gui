@@ -55,15 +55,32 @@ const CommandBar = ({
     );
 
     const highlight = (message, q) => {
-        const index = q ? message.toLowerCase().indexOf(q.toLowerCase()) : -1;
-        if (index === -1) return message;
-        return (
-            <>
-                {message.slice(0, index)}
-                <strong>{message.slice(index, index + q.length)}</strong>
-                {message.slice(index + q.length)}
-            </>
-        );
+        const words = [];
+
+        const highlightWord = (message, q) => {
+            const index = message.toLowerCase().indexOf(q.toLowerCase());
+            return (
+                <span>
+                    {message.slice(0, index)}
+                    <strong>{message.slice(index, index + q.length)}</strong>
+                    {message.slice(index + q.length) + " "}
+                </span>
+            );
+        }
+
+        const messageWords = message.split(/\s+/);
+        const searchWords = q.trim().split(/\s+/);
+        let i = 0;
+        for (const word of messageWords) {
+            if (word.toLowerCase().includes(searchWords[i]?.toLowerCase())) {
+                words.push(highlightWord(word, searchWords[i]));
+                i++;
+            } else {
+                words.push(<span>{word + " "}</span>);
+            }
+        }
+
+        return words;
     };
 
     return (
@@ -89,7 +106,7 @@ const CommandBar = ({
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
                             const message = result.isBlock ? result.message : intl.formatMessage(result.message);
-                            const q = (query.startsWith(">") ? query.slice(1) : query).trimStart();
+                            const q = (query.startsWith('>') ? query.slice(1) : query).trimStart();
                             return (
                                 <button
                                     className={classNames(styles.result, {
