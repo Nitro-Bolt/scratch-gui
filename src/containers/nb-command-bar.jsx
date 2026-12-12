@@ -281,7 +281,10 @@ class CommandBar extends React.Component {
                 const blocks = [];
                 blockGroups.set(label, {
                     message: label,
-                    onClick: () => console.log(blocks),
+                    onClick: (selected) => {
+                        this.setState({ selected });
+                        this.handleCarousel(false);
+                    },
                     disableClose: true,
                     isBlock: true,
                     blocks,
@@ -327,9 +330,19 @@ class CommandBar extends React.Component {
         });
     }
     handleCarousel(backwards) {
-        this.setState({
-            carouselIndex: this.state.carouselIndex + (backwards ? -1 : 1)
-        });
+        if (!backwards && this.state.carouselIndex + 1 >= this.state.results[this.state.selected].blocks.length) {
+            this.setState({
+                carouselIndex: 0
+            });
+        } else if (backwards && this.state.carouselIndex <= 0) {
+            this.setState({
+                carouselIndex: this.state.results[this.state.selected].blocks.length - 1
+            });
+        } else {
+            this.setState({
+                carouselIndex: this.state.carouselIndex + (backwards ? -1 : 1)
+            });
+        }
     }
     handleKeyDown(event) {
         if (event.ctrlKey || event.shiftKey || event.altKey) return;

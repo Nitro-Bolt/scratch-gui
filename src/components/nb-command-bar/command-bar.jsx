@@ -1,10 +1,11 @@
 import React from 'react';
 import { defineMessages, FormattedMessage, injectIntl } from 'react-intl';
-
 import classNames from 'classnames';
 
+import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds.js';
+
+import caretIcon from './caret.svg';
 import styles from './command-bar.css';
-import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds';
 
 const messages = defineMessages({
     hint: {
@@ -95,7 +96,7 @@ const CommandBar = ({
                                     })}
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => {
-                                        result.onClick();
+                                        result.onClick(i);
                                         if (!result.disableClose) {
                                             onClose();
                                         }
@@ -115,6 +116,21 @@ const CommandBar = ({
                                                 .replace('ENTER', 'Enter')
                                                 .replace('TAB', 'Tab')
                                                 .replace(' ', 'Space')} />
+                                        </div>
+                                    )}
+                                    {result.isBlock && selected === i && result.blocks.length > 1 && (
+                                        <div className={styles.keybindContainer}>
+                                            <img
+                                                className={styles.carouselLeftCaret}
+                                                src={caretIcon}
+                                            />
+                                            <div className={styles.carousel}>
+                                                {carouselIndex + 1}
+                                            </div>
+                                            <img
+                                                className={styles.carouselRightCaret}
+                                                src={caretIcon}
+                                            />
                                         </div>
                                     )}
                                 </button>
