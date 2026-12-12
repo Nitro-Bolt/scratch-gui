@@ -387,10 +387,10 @@ class CommandBar extends React.Component {
         } else if (event.key === "ArrowDown") {
             event.preventDefault();
             this.handleSelectDown();
-        } else if (event.key === "ArrowLeft") {
+        } else if (event.key === "ArrowLeft" && this.state.results[this.state.selected].blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(true);
-        } else if (event.key === "ArrowRight") {
+        } else if (event.key === "ArrowRight" && this.state.results[this.state.selected].blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(false);
         } else if (event.key === "Enter") {
