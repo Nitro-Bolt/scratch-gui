@@ -26,6 +26,7 @@ const CommandBar = ({
     onQuery,
     isExpanded,
     results,
+    carouselIndex,
     selected,
     selectedRef,
     inputRef,

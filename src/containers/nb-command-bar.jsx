@@ -122,6 +122,7 @@ class CommandBar extends React.Component {
             'handleSelectUp',
             'handleSelectDown',
             'handleKeyDown',
+            'handleCarousel',
             'handleClose',
             'getResults',
             'inputRef'
@@ -131,12 +132,13 @@ class CommandBar extends React.Component {
             results: [],
             selected: 0,
             inputElement: null,
-            isExpanded: false
+            isExpanded: false,
+            carouselIndex: 0
         };
     }
     getCommands () {
         const blocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
-        
+
         const cmds = [
             {
                 message: messages.openBackdropLibrary,
@@ -308,17 +310,25 @@ class CommandBar extends React.Component {
             query,
             results: this.getResults(query),
             selected: 0,
-            isExpanded: true
+            isExpanded: true,
+            carouselIndex: 0
         });
     }
     handleSelectUp() {
         this.setState({
-            selected: this.state.selected > 0 ? this.state.selected - 1 : this.state.results.length - 1
+            selected: this.state.selected > 0 ? this.state.selected - 1 : this.state.results.length - 1,
+            carouselIndex: 0
         });
     }
     handleSelectDown() {
         this.setState({
-            selected: this.state.selected < this.state.results.length - 1 ? this.state.selected + 1 : 0
+            selected: this.state.selected < this.state.results.length - 1 ? this.state.selected + 1 : 0,
+            carouselIndex: 0
+        });
+    }
+    handleCarousel(backwards) {
+        this.setState({
+            carouselIndex: this.state.carouselIndex + (backwards ? -1 : 1)
         });
     }
     handleKeyDown(event) {
@@ -329,6 +339,12 @@ class CommandBar extends React.Component {
         } else if (event.key === "ArrowDown") {
             event.preventDefault();
             this.handleSelectDown();
+        } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            this.handleCarousel(true);
+        } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            this.handleCarousel(false);
         } else if (event.key === "Enter") {
             const item = this.getResults(this.state.query)[this.state.selected];
             item?.onClick();
@@ -359,6 +375,7 @@ class CommandBar extends React.Component {
                 query={this.state.query}
                 onQuery={this.handleQuery}
                 results={this.state.results}
+                carouselIndex={this.state.carouselIndex}
                 onKeyDown={this.handleKeyDown}
                 selected={this.state.selected}
                 selectedRef={this.selectedRef}
