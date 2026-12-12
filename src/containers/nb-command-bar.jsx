@@ -104,6 +104,14 @@ const messages = defineMessages({
         defaultMessage: 'Open Custom Accent Manager',
         id: 'nb.commandBar.openCustomAccents'
     },
+    openDocs: {
+        defaultMessage: 'Open Documentation',
+        id: 'nb.commandBar.openDocs'
+    },
+    openPackager: {
+        defaultMessage: 'Package Project',
+        id: 'nb.commandBar.openPackager'
+    },
 });
 
 class CommandBar extends React.Component {
@@ -220,6 +228,15 @@ class CommandBar extends React.Component {
             {
                 message: messages.openCustomAccents,
                 onClick: this.props.onOpenCustomAccents
+            },
+            {
+                message: messages.openDocs,
+                onClick: () => window.open('https://docs.nitrobolt.org'),
+            },
+            {
+                message: messages.openPackager,
+                onClick: () => window.open('https://packager.nitrobolt.org/?import_from='.concat(location.protocol, '//', location.host)),
+                keybind: this.props.preferences['keybind-package-project'] ?? defaultKeybinds['package-project']
             },
         ];
         if (isScratchDesktop()) {

@@ -52,7 +52,10 @@ const CommandBar = ({
     );
     return (
         <div className={styles.containerContainer}>
-            <div className={styles.container}>
+            <div
+                className={styles.container}
+                onMouseDown={(e) => e.preventDefault()}
+            >
                 <input
                     className={styles.input}
                     type="text"
@@ -60,6 +63,7 @@ const CommandBar = ({
                     onKeyDown={onKeyDown}
                     onFocus={() => onQuery('')}
                     onBlur={onClose}
+                    onMouseDown={() => inputElement?.focus()}
                     ref={inputRef}
                     value={query}
                     placeholder={intl.formatMessage(messages.hint)}
