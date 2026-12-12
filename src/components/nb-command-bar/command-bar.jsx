@@ -60,7 +60,7 @@ const CommandBar = ({
         const highlightWord = (message, q) => {
             const index = message.toLowerCase().indexOf(q.toLowerCase());
             return (
-                <span>
+                <span key={Math.random()}>
                     {message.slice(0, index)}
                     <strong>{message.slice(index, index + q.length)}</strong>
                     {message.slice(index + q.length) + " "}
@@ -76,7 +76,7 @@ const CommandBar = ({
                 words.push(highlightWord(word, searchWords[i]));
                 i++;
             } else {
-                words.push(<span>{word + " "}</span>);
+                words.push(<span key={Math.random()}>{word + " "}</span>);
             }
         }
 
