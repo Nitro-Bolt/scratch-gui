@@ -17,128 +17,152 @@ const messages = defineMessages({
     },
 
     openBackdropLibrary: {
-        defaultMessage: 'Add Backdrop: Library',
-        id: 'nb.commandBar.openBackdropLibrary'
+        defaultMessage: 'Add Backdrop from Library',
+        id: 'nb.commands.openBackdropLibrary'
     },
     openCostumeLibrary: {
-        defaultMessage: 'Add Costume: Library',
-        id: 'nb.commandBar.openCostumeLibrary'
+        defaultMessage: 'Add Costume from Library',
+        id: 'nb.commands.openCostumeLibrary'
     },
     openDebugger: {
         defaultMessage: 'Open Debugger',
-        id: 'nb.commandBar.openDebugger'
+        id: 'nb.commands.openDebugger'
     },
     openExtensionLibrary: {
         defaultMessage: 'Add Extension',
-        id: 'nb.commandBar.openExtensionLibrary'
+        id: 'nb.commands.openExtensionLibrary'
     },
     openSoundLibrary: {
-        defaultMessage: 'Add Sound: Library',
-        id: 'nb.commandBar.openSoundLibrary'
+        defaultMessage: 'Add Sound from Library',
+        id: 'nb.commands.openSoundLibrary'
     },
     openSpriteLibrary: {
-        defaultMessage: 'Add Sprite: Library',
-        id: 'nb.commandBar.openSprite'
+        defaultMessage: 'Add Sprite from Library',
+        id: 'nb.commands.openSpriteLibrary'
     },
     openEditorSettings: {
         defaultMessage: 'Open Editor Settings',
-        id: 'nb.commandBar.openEditorSettings'
+        id: 'nb.commands.openEditorSettings'
     },
     editorSettingsGeneral: {
         defaultMessage: 'Editor Settings: General',
-        id: 'nb.commandBar.editorSettingsGeneral'
+        id: 'nb.commands.editorSettingsGeneral'
     },
     editorSettingsSecurity: {
         defaultMessage: 'Editor Settings: Security',
-        id: 'nb.commandBar.editorSettingsSecurity'
+        id: 'nb.commands.editorSettingsSecurity'
     },
     editorSettingsAddons: {
         defaultMessage: 'Editor Settings: Addons',
-        id: 'nb.commandBar.editorSettingsAddons'
+        id: 'nb.commands.editorSettingsAddons'
     },
     editorSettingsDisplay: {
         defaultMessage: 'Editor Settings: Display',
-        id: 'nb.commandBar.editorSettingsDisplay'
+        id: 'nb.commands.editorSettingsDisplay'
     },
     editorSettingsCode: {
         defaultMessage: 'Editor Settings: Code',
-        id: 'nb.commandBar.editorSettingsCode'
+        id: 'nb.commands.editorSettingsCode'
     },
     editorSettingsPaint: {
         defaultMessage: 'Editor Settings: Paint',
-        id: 'nb.commandBar.editorSettingsPaint'
+        id: 'nb.commands.editorSettingsPaint'
     },
     editorSettingsSound: {
         defaultMessage: 'Editor Settings: Sound',
-        id: 'nb.commandBar.editorSettingsSound'
+        id: 'nb.commands.editorSettingsSound'
     },
     editorSettingsKeymap: {
         defaultMessage: 'Editor Settings: Keymap',
-        id: 'nb.commandBar.editorSettingsKeymap'
+        id: 'nb.commands.editorSettingsKeymap'
     },
     openExtensionManager: {
         defaultMessage: 'Open Extension Manager',
-        id: 'nb.commandBar.openExtensionManager'
+        id: 'nb.commands.openExtensionManager'
     },
     openProjectSettings: {
         defaultMessage: 'Open Project Settings',
-        id: 'nb.commandBar.openProjectSettings'
+        id: 'nb.commands.openProjectSettings'
     },
     openSourceControl: {
         defaultMessage: 'Open Source Control',
-        id: 'nb.commandBar.openSourceControl'
+        id: 'nb.commands.openSourceControl'
     },
     reloadWindow: {
         defaultMessage: 'Reload Window',
-        id: 'nb.commandBar.reloadWindow'
+        id: 'nb.commands.reloadWindow'
     },
     toggleTurboMode: {
-        defaultMessage: 'Toggle Turbo Mode',
-        id: 'nb.commandBar.toggleTurboMode'
+        defaultMessage: 'Runtime: Toggle Turbo Mode',
+        id: 'nb.commands.toggleTurboMode'
     },
     openRestorePoints: {
         defaultMessage: 'Open Restore Points',
-        id: 'nb.commandBar.openRestorePoints'
+        id: 'nb.commands.openRestorePoints'
     },
     openCustomAccents: {
         defaultMessage: 'Open Custom Accent Manager',
-        id: 'nb.commandBar.openCustomAccents'
+        id: 'nb.commands.openCustomAccents'
     },
     openDocs: {
         defaultMessage: 'Open Documentation',
-        id: 'nb.commandBar.openDocs'
+        id: 'nb.commands.openDocs'
     },
     openPackager: {
         defaultMessage: 'Package Project',
-        id: 'nb.commandBar.openPackager'
+        id: 'nb.commands.openPackager'
     },
     tabCode: {
-        defaultMessage: 'Switch to Code Tab',
-        id: 'nb.commandBar.tabCode'
+        defaultMessage: 'View: Code Tab',
+        id: 'nb.commands.tabCode'
     },
     tabCostumes: {
-        defaultMessage: 'Switch to Costumes/Backdrops Tab',
-        id: 'nb.commandBar.tabCostumes'
+        defaultMessage: 'View: Costumes/Backdrops Tab',
+        id: 'nb.commands.tabCostumes'
     },
     tabSounds: {
-        defaultMessage: 'Switch to Sounds Tab',
-        id: 'nb.commandBar.tabSounds'
+        defaultMessage: 'View: Sounds Tab',
+        id: 'nb.commands.tabSounds'
     },
     tabAssets: {
-        defaultMessage: 'Switch to Assets Tab',
-        id: 'nb.commandBar.tabAssets'
+        defaultMessage: 'View: Assets Tab',
+        id: 'nb.commands.tabAssets'
     },
     tabVariables: {
-        defaultMessage: 'Switch to Variables Tab',
-        id: 'nb.commandBar.tabVariables'
+        defaultMessage: 'View: Variables Tab',
+        id: 'nb.commands.tabVariables'
     },
     focusSprite: {
-        defaultMessage: 'Switch to {name}',
-        id: 'nb.commandBar.focusSprite'
+        defaultMessage: 'Sprites: Switch to {name}',
+        id: 'nb.commands.focusSprite'
     },
     focusStage: {
-        defaultMessage: 'Switch to Stage',
-        id: 'nb.commandBar.focusStage'
+        defaultMessage: 'Sprites: Switch to Stage',
+        id: 'nb.commands.focusStage'
+    },
+    hideSprite: {
+        defaultMessage: 'Sprites: Hide {name}',
+        id: 'nb.commands.hideSprite'
+    },
+    showSprite: {
+        defaultMessage: 'Sprites: Show {name}',
+        id: 'nb.commands.showSprite'
+    },
+    startProject: {
+        defaultMessage: 'Runtime: Start Project',
+        id: 'nb.commands.startProject'
+    },
+    pauseProject: {
+        defaultMessage: 'Runtime: Pause Project',
+        id: 'nb.commands.pauseProject'
+    },
+    resumeProject: {
+        defaultMessage: 'Runtime: Resume Project',
+        id: 'nb.commands.resumeProject'
+    },
+    stopProject: {
+        defaultMessage: 'Runtime: Stop Project',
+        id: 'nb.commands.stopProject'
     },
 });
 
@@ -318,11 +342,45 @@ class CommandBar extends React.Component {
                 message: messages.focusStage,
                 onClick: () => this.props.vm.setEditingTarget(this.props.stage.id)
             },
+            {
+                message: messages.startProject,
+                onClick: () => this.props.vm.runtime.greenFlag(),
+                keybind: this.props.preferences['keybind-start-project'] ?? defaultKeybinds['start-project']
+            },
+            {
+                message: messages.pauseProject,
+                onClick: () => this.props.vm.runtime.pause(),
+                keybind: this.props.preferences['keybind-pause-project'] ?? defaultKeybinds['pause-project']
+            },
+            {
+                message: messages.resumeProject,
+                onClick: () => this.props.vm.runtime.resume(),
+                keybind: this.props.preferences['keybind-pause-project'] ?? defaultKeybinds['pause-project']
+            },
+            {
+                message: messages.stopProject,
+                onClick: () => this.props.vm.runtime.stopAll(),
+                keybind: this.props.preferences['keybind-stop-project'] ?? defaultKeybinds['stop-project']
+            },
         ];
         for (const sprite of Object.values(this.props.sprites)) {
             cmds.push({
                 message: messages.focusSprite,
                 onClick: () => this.props.vm.setEditingTarget(sprite.id),
+                values: {
+                    name: sprite.name
+                }
+            });
+            cmds.push({
+                message: messages.hideSprite,
+                onClick: () => this.props.vm.postSpriteInfo({ visible: false }),
+                values: {
+                    name: sprite.name
+                }
+            });
+            cmds.push({
+                message: messages.showSprite,
+                onClick: () => this.props.vm.postSpriteInfo({ visible: true }),
                 values: {
                     name: sprite.name
                 }
