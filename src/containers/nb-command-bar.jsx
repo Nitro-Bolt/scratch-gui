@@ -143,17 +143,23 @@ class CommandBar extends React.Component {
         }
     }
     getBlocks () {
-        const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
-        const blocks = [...topBlocks];
-        for (const topBlock of topBlocks) {
-            const children = topBlock.getDescendants?.();
-            if (children) {
-                for (const block of children) {
-                    if (
-                        !blocks.includes(block) &&
-                        (block.type.startsWith('data_') || block.type === 'procedures_call')
-                    ) {
-                        blocks.push(block);
+        let blocks = [];
+        if (this.props.preferences['find-all-blocks']) {
+            const allBlocks = window.ScratchBlocks.getMainWorkspace().getAllBlocks();
+            blocks = [...allBlocks.filter(b => !b.isShadow())];
+        } else {
+            const topBlocks = window.ScratchBlocks.getMainWorkspace().getTopBlocks();
+            blocks = topBlocks;
+            for (const topBlock of topBlocks) {
+                const children = topBlock.getDescendants?.();
+                if (children) {
+                    for (const block of children) {
+                        if (
+                            !blocks.includes(block) &&
+                            (block.type.startsWith('data_') || block.type === 'procedures_call')
+                        ) {
+                            blocks.push(block);
+                        }
                     }
                 }
             }
@@ -316,7 +322,7 @@ class CommandBar extends React.Component {
         for (const b of blocks) {
             if (!b.id || !b.type) continue;
 
-            const label = window.ScratchBlocks.ContextMenu.blockTypeToPretty(b.type, b);
+            const label = b.toString(50, '...', true, false);
             if (!label.toLowerCase().includes(search)) continue;
 
             if (!blockGroups.has(label)) {

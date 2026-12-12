@@ -1010,6 +1010,18 @@ const EditorSettingsModal = props => {
                     // eslint-disable-next-line react/jsx-no-bind
                     onChange={e => props.onSetPreference('disable-compiler', e.target.checked)}
                 />
+                <BooleanSetting
+                    value={!!props.preferences['find-all-blocks']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.findAllBlocks"
+                        defaultMessage="Search bar finds all blocks"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.findAllBlocksHelp"
+                        defaultMessage="Makes the search bar look for every block in the workspace rather than just hats and data blocks."
+                    />}
+                    onChange={e => props.onSetPreference('find-all-blocks', e.target.checked)}
+                />
                 <Section
                     title={<FormattedMessage
                         id="nb.editorSettings.toolbox"
