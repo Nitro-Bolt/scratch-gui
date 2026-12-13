@@ -14,7 +14,8 @@ const BlocksComponent = props => {
     return (
         <Box
             className={classNames(styles.blocks, {
-                [styles.dragOver]: dragOver
+                [styles.dragOver]: dragOver,
+                [styles.hasFlyourBlur]: flyoutBlur > 0
             })}
             {...componentProps}
             style={{
