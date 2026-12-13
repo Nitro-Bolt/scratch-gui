@@ -66,6 +66,8 @@ class CommandBar extends React.Component {
             isExpanded: false,
             carouselIndex: 0
         };
+    }
+    componentDidMount () {
         window.addEventListener('command://searchWorkspace', () => {
             this.state.inputElement.focus();
             this.handleQuery('');
