@@ -406,7 +406,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     defaultKeybind: null
                 },
                 'openExtensionManager': {
-                    category: null,
+                    category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         alt: true,
@@ -523,7 +523,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     }
                 },
                 'peekAtWorkspace': {
-                    category: 'code',
+                    category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: ' '
@@ -571,7 +571,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     }
                 },
                 'openCommandPalette': {
-                    category: null,
+                    category: 'view',
                     defaultKeybind: {
                         shift: true,
                         key: '>'
