@@ -19,6 +19,8 @@ import { openBackdropLibrary,
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
 import { manualUpdateProject } from '../reducers/project-state.js';
+import isScratchDesktop from './isScratchDesktop.js';
+import { openGitBranchMenu } from '../reducers/menus.js';
 
 /**
  * @typedef {Object} Keybind
@@ -33,6 +35,14 @@ export const commandMessages = defineMessages({
     codeCategory: {
         defaultMessage: 'Code',
         id: 'nb.commands.category.code'
+    },
+    helpCategory: {
+        defaultMessage: 'Help',
+        id: 'nb.commands.category.help'
+    },
+    gitCategory: {
+        defaultMessage: 'Git',
+        id: 'nb.commands.category.git'
     },
     runtimeCategory: {
         defaultMessage: 'Runtime',
@@ -136,7 +146,7 @@ export const commandMessages = defineMessages({
         id: 'nb.commands.openCustomAccents'
     },
     openDocs: {
-        defaultMessage: 'Open Documentation',
+        defaultMessage: 'Documentation',
         id: 'nb.commands.openDocs'
     },
     openPackager: {
@@ -235,6 +245,30 @@ export const commandMessages = defineMessages({
         defaultMessage: 'Save Project',
         id: 'nb.commands.saveProject'
     },
+    sendFeedback: {
+        defaultMessage: 'Send Feedback',
+        id: 'nb.commands.sendFeedback'
+    },
+    openPrivacy: {
+        defaultMessage: 'Privacy Statement',
+        id: 'nb.commands.openPrivacy'
+    },
+    openCredits: {
+        defaultMessage: 'Credits',
+        id: 'nb.commands.openCredits'
+    },
+    getDesktop: {
+        defaultMessage: 'Download NitroBolt Desktop',
+        id: 'nb.commands.getDesktop'
+    },
+    initGitProject: {
+        defaultMessage: 'Initialize Git',
+        id: 'nb.commands.initGitProject'
+    },
+    switchGitBranch: {
+        defaultMessage: 'Switch Branch',
+        id: 'nb.commands.switchGitBranch'
+    },
 });
 
 /**
@@ -324,23 +358,6 @@ const NBCommandManagerHOC = function (WrappedComponent) {
             ]);
         }
 
-        getCategories () {
-            return {
-                code: {
-                    name: commandMessages.codeCategory
-                },
-                runtime: {
-                    name: commandMessages.runtimeCategory
-                },
-                sprites: {
-                    name: commandMessages.spritesCategory
-                },
-                view: {
-                    name: commandMessages.viewCategory
-                }
-            };
-        }
-
         getCommands () {
             const commands = {
                 'openBackdropLibrary': {
@@ -426,10 +443,6 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     category: 'view',
                     defaultKeybind: null
                 },
-                'openSourceControl': {
-                    category: 'view',
-                    defaultKeybind: null
-                },
                 'reloadWindow': {
                     category: null,
                     defaultKeybind: {
@@ -440,12 +453,16 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     category: 'runtime',
                     defaultKeybind: null
                 },
+                'openRestorePoints': {
+                    category: 'view',
+                    defaultKeybind: null
+                },
                 'openCustomAccents': {
                     category: 'view',
                     defaultKeybind: null
                 },
                 'openDocs': {
-                    category: null,
+                    category: 'help',
                     defaultKeybind: {
                         key: 'F1'
                     }
@@ -600,10 +617,44 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 's'
                     }
                 },
+                'sendFeedback': {
+                    category: 'help',
+                    defaultKeybind: null
+                },
+                'openPrivacy': {
+                    category: 'help',
+                    defaultKeybind: null
+                },
+                'openCredits': {
+                    category: 'help',
+                    defaultKeybind: null
+                },
             };
             for (const commandId of Object.keys(commands)) {
                 const keybind = this.props.preferences[`keybind-${commandId}`];
                 if (keybind && !keybind.disabled) commands[commandId].defaultKeybind = keybind;
+            }
+            if (isScratchDesktop()) {
+                commands['openSourceControl'] = {
+                    category: 'view',
+                    defaultKeybind: null
+                };
+                if (this.props.gitProjectPath) {
+                    commands['switchGitBranch'] = {
+                        category: 'git',
+                        defaultKeybind: null
+                    };
+                } else {
+                    commands['initGitProject'] = {
+                        category: 'git',
+                        defaultKeybind: null
+                    };
+                }
+            } else {
+                commands['getDesktop'] = {
+                    category: 'help',
+                    defaultKeybind: null
+                };
             }
             return commands;
         }
@@ -615,6 +666,11 @@ const NBCommandManagerHOC = function (WrappedComponent) {
 
                 openDocs={() => window.open("https://docs.nitrobolt.org")}
                 newWindow={() => window.open("https://nitrobolt.org")}
+                sendFeedback={() => window.open("https://scratch.mit.edu/users/CubesterYT/#comments")}
+                // TODO: make this open the privacy window on desktop
+                openPrivacy={() => window.open("https://nitrobolt.org/privacy")}
+                openCredits={() => window.open("https://nitrobolt.org/credits")}
+                getDesktop={() => window.open("https://desktop.nitrobolt.org")}
                 reloadWindow={() => location.reload()}
                 toggleTurboMode={() => this.props.vm.setTurboMode(!this.props.turboMode)}
                 startProject={() => this.props.vm.runtime.greenFlag()}
@@ -713,6 +769,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
     }
 
     const mapStateToProps = (state) => ({
+        gitProjectPath: state.scratchGui.tw.gitProjectPath,
         preferences: state.scratchGui.preferences,
         turboMode: state.scratchGui.vmStatus.turbo,
         vm: state.scratchGui.vm
@@ -752,6 +809,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         openSourceControl: () => dispatch(openGitModal()),
         openRestorePoints: () => dispatch(openRestorePointModal()),
         openCustomAccents: () => dispatch(openCustomAccentModal()),
+        onClickGitBranch: () => dispatch(openGitBranchMenu()),
         peekAtWorkspace: () => dispatch(togglePeekAtWorkspace()),
         saveProject: () => dispatch(manualUpdateProject()),
     });

@@ -117,6 +117,7 @@ const AccentThemeMenu = ({
     onClickCustomAccent,
     onChangeTheme,
     onOpen,
+    keybind,
     theme
 }) => {
     if (!localStorage.getItem('nb:custom-accents')) localStorage.setItem('nb:custom-accents', '[]');
@@ -196,6 +197,7 @@ const AccentThemeMenu = ({
                     <MenuItem
                         className={styles.menuSection}
                         onClick={onClickCustomAccent}
+                        keybind={keybind}
                     >
                         <div
                             className={styles.option}
