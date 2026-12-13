@@ -88,7 +88,7 @@ const CommandBar = ({
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
-                            const message = result.isBlock ? result.message : intl.formatMessage(result.message, result.values);
+                            const message = result.isThing ? result.message : intl.formatMessage(result.message, result.values);
                             const q = (query.startsWith('>') ? query.slice(1) : query).trimStart();
                             return (
                                 <button
@@ -105,7 +105,7 @@ const CommandBar = ({
                                     key={i}
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
-                                    <span style={result.isBlock && result.color ? {color: result.color} : {}}>
+                                    <span style={result.color ? {color: result.color} : {}}>
                                         {highlight(
                                             result.category ?
                                                 intl.formatMessage(messages.categoryScaffold, {
@@ -127,7 +127,7 @@ const CommandBar = ({
                                                 .replace(' ', 'Space')} />
                                         </div>
                                     )}
-                                    {result.isBlock && selected === i && result.blocks?.length > 1 && (
+                                    {result.isThing && selected === i && result.blocks?.length > 1 && (
                                         <div className={styles.keybindContainer}>
                                             <img
                                                 className={styles.carouselLeftCaret}

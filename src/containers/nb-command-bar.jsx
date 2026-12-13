@@ -64,7 +64,7 @@ class CommandBar extends React.Component {
     }
     componentDidUpdate (_, prevState) {
         const selected = this.state.results[this.state.selected];
-        if (prevState.carouselIndex !== this.state.carouselIndex && selected?.isBlock) {
+        if (prevState.carouselIndex !== this.state.carouselIndex && selected?.isThing) {
             selected.onClick();
         }
     }
@@ -178,10 +178,36 @@ class CommandBar extends React.Component {
             }
 
             return i === queryWords.length;
-        }
+        };
+
+        const groupBlocks = (blocks) => {
+            const blockGroups = new Map();
+            for (const b of blocks) {
+                if (!b.id || !b.type) continue;
+
+                const label = b.toString(50, '...', true, false);
+
+                if (!blockGroups.has(label)) {
+                    blockGroups.set(label, {
+                        message: label,
+                        onClick: selected => {
+                            if (selected) this.setState({selected});
+                            const block = blockGroups.get(label).blocks[this.state.carouselIndex];
+                            window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
+                            this.glowBlock(block);
+                        },
+                        disableClose: true,
+                        isThing: true,
+                        blocks: [],
+                        color: b?.colour_
+                    });
+                }
+                blockGroups.get(label).blocks.push(b);
+            }
+            return blockGroups;
+        };
 
         const cmds = this.getCommands();
-        const blocks = this.getBlocks();
         const search = query.trim().toLowerCase();
 
         if (search.startsWith('>')) {
@@ -193,51 +219,44 @@ class CommandBar extends React.Component {
                         this.props.intl.formatMessage(messages.categoryScaffold, {
                             category: this.props.intl.formatMessage(commandMessages[`${cmd.category}Category`]),
                             command: message
-                        })
-                        : message,
+                        }) : message,
                     s);
             });
         }
 
-        const blockGroups = new Map();
-        for (const b of blocks) {
-            if (!b.id || !b.type) continue;
-
-            const label = b.toString(50, '...', true, false);
-            if (!wordSearch(label.toLowerCase(), search)) continue;
-
-            if (!blockGroups.has(label)) {
-                const blocks = [];
-                blockGroups.set(label, {
-                    message: label,
-                    onClick: (selected) => {
-                        if (selected) this.setState({ selected });
-                        const block = blockGroups.get(label).blocks[this.state.carouselIndex];
-                        window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
-                        this.glowBlock(block);
-                    },
-                    disableClose: true,
-                    isBlock: true,
-                    blocks,
-                    color: b?.colour_
-                });
-            }
-            blockGroups.get(label).blocks.push(b);
-        }
-
-        if (search !== '') return [...blockGroups.values()];
-
-        return [
-            {
+        const theJuice = [];
+        if (search === '') {
+            theJuice.push({
                 message: messages.showCommands,
                 onClick: () => this.handleQuery('>'),
                 keybind: {
                     key: '>'
                 },
                 disableClose: true
-            },
-            ...blockGroups.values()
-        ];
+            });
+        }
+
+        // 0 = blocks, 1 = costumes, 2 = sounds, 3 = assets, 4 = variables
+        const target = this.props.vm.runtime.getEditingTarget();
+        switch (this.props.activeTabIndex || 0) {
+        case (1):
+            theJuice.push(...target.getCostumes().map((c, i) => ({
+                message: c.name,
+                onClick: () => {
+                    target.setCostume(i);
+                    this.props.vm.emitTargetsUpdate();
+                },
+                disableClose: true,
+                isThing: true
+            })));
+            break;
+        default:
+            theJuice.push(...groupBlocks(this.getBlocks()).values());
+            break;
+        }
+        console.log(theJuice)
+
+        return theJuice;
     }
     handleQuery(query) {
         this.setState({
@@ -339,7 +358,8 @@ const mapStateToProps = state => ({
     sprites: state.scratchGui.targets.sprites,
     stage: state.scratchGui.targets.stage,
     turboMode: state.scratchGui.vmStatus.turbo,
-    vm: state.scratchGui.vm
+    vm: state.scratchGui.vm,
+    activeTabIndex: state.scratchGui.editorTab.activeTabIndex
 });
 
 const mapDispatchToProps = dispatch => ({
