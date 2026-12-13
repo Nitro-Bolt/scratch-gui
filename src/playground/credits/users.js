@@ -57,7 +57,7 @@ const team = [
     },
     {
         userID: '129226914',
-        username: 'raynepaws',
+        username: 'rayneissleepy',
         github: true
     }
 ].map(fromHardcoded);

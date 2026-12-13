@@ -23,8 +23,8 @@ const manifest = {
       "link": "https://scratch.mit.edu/users/RedGuy7/"
     },
     {
-      "name": "raynepaws",
-      "link": "https://github.com/raynepaws"
+      "name": "rayneissleepy",
+      "link": "https://github.com/rayneissleepy"
     }
   ]
 };
