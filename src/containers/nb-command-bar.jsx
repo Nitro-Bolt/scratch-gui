@@ -6,7 +6,7 @@ import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 import {connect} from 'react-redux';
 import { openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
-import { activateTab } from '../reducers/editor-tab.js';
+import {activateTab, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX} from '../reducers/editor-tab.js';
 import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
@@ -29,7 +29,7 @@ const messages = defineMessages({
     showSprite: {
         defaultMessage: 'Show {name}',
         id: 'nb.commands.showSprite'
-    },
+    }
 });
 
 class CommandBar extends React.Component {
@@ -227,22 +227,32 @@ class CommandBar extends React.Component {
         // 0 = blocks, 1 = costumes, 2 = sounds, 3 = assets, 4 = variables
         const target = this.props.vm.runtime.getEditingTarget();
         switch (this.props.activeTabIndex || 0) {
-        case (1):
+        case (COSTUMES_TAB_INDEX):
             theJuice.push(...target.getCostumes().map((c, i) => ({
                 message: c.name,
-                onClick: () => {
-                    target.setCostume(i);
-                    this.props.vm.emitTargetsUpdate();
-                },
-                disableClose: true,
-                isThing: true
+                onClick: () => window.dispatchEvent(new CustomEvent('nb-select-costume', {detail: i})),
+                disableClose: true
+            })));
+            break;
+        case (SOUNDS_TAB_INDEX):
+            theJuice.push(...target.getSounds().map((s, i) => ({
+                message: s.name,
+                onClick: () => window.dispatchEvent(new CustomEvent('nb-select-sound', {detail: i})),
+                disableClose: true
+            })));
+            break;
+        case (ASSETS_TAB_INDEX):
+            theJuice.push(...target.getAssets().map((a, i) => ({
+                message: a.dataFormat ? `${a.name}.${a.dataFormat}` : a.name,
+                onClick: () => window.dispatchEvent(new CustomEvent('nb-select-asset', {detail: i})),
+                disableClose: true
             })));
             break;
         default:
             theJuice.push(...groupBlocks(this.getBlocks()).values());
             break;
         }
-        
+
         return theJuice.filter(item => wordSearch(item.message, search));
     }
     handleQuery(query) {
