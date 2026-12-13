@@ -1069,7 +1069,10 @@ class MenuBar extends React.Component {
                                 )}
                                 <MenuSection>
                                     <TurboMode>{(toggleTurboMode, {turboMode}) => (
-                                        <MenuItem onClick={toggleTurboMode}>
+                                        <MenuItem
+                                            onClick={toggleTurboMode}
+                                            keybind={commands['toggleTurboMode'].defaultKeybind}
+                                        >
                                             {turboMode ? (
                                                 <FormattedMessage
                                                     defaultMessage="Turn off Turbo Mode"
