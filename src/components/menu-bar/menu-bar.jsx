@@ -263,6 +263,7 @@ class MenuBar extends React.Component {
         this.refreshGitMenu();
 
         window.addEventListener('command://newProject', this.handleClickNew);
+        window.addEventListener('command://openPackager', this.handleClickPackager);
     }
     componentDidUpdate (prevProps) {
         if (prevProps.gitProjectPath !== this.props.gitProjectPath) {
