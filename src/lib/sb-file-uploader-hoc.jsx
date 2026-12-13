@@ -63,6 +63,9 @@ const SBFileUploaderHOC = function (WrappedComponent) {
             // tw: We have multiple instances of this HOC alive at a time. This flag fixes issues that arise from that.
             this.expectingFileUploadFinish = false;
         }
+        componentDidMount () {
+            window.addEventListener('command://openProject', this.handleStartSelectingFileUpload);
+        }
         componentDidUpdate (prevProps) {
             if (this.props.isLoadingUpload && !prevProps.isLoadingUpload && this.expectingFileUploadFinish) {
                 this.handleFinishedLoadingUpload(); // cue step 5 below

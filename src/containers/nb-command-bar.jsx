@@ -8,6 +8,7 @@ import { openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEdi
 import { openDebugger } from '../reducers/debugger.js';
 import {activateTab, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX} from '../reducers/editor-tab.js';
 import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
+import downloadBlob from '../lib/download-blob.js';
 
 const messages = defineMessages({
     showCommands: {
@@ -23,12 +24,24 @@ const messages = defineMessages({
         id: 'nb.commands.focusSprite'
     },
     hideSprite: {
-        defaultMessage: 'Hide {name}',
+        defaultMessage: '{name}: Hide',
         id: 'nb.commands.hideSprite'
     },
     showSprite: {
-        defaultMessage: 'Show {name}',
+        defaultMessage: '{name}: Show',
         id: 'nb.commands.showSprite'
+    },
+    duplicateSprite: {
+        defaultMessage: '{name}: Duplicate',
+        id: 'nb.commands.duplicateSprite'
+    },
+    exportSprite: {
+        defaultMessage: '{name}: Export',
+        id: 'nb.commands.exportSprite'
+    },
+    deleteSprite: {
+        defaultMessage: '{name}: Delete',
+        id: 'nb.commands.deleteSprite'
     }
 });
 
@@ -71,7 +84,7 @@ class CommandBar extends React.Component {
     format (descriptor, values) {
         return this.props.intl.formatMessage(descriptor, values);
     }
-    
+
     scaffold (category, descriptor, values) {
         const command = this.format(descriptor, values);
         if (!category) return command;
@@ -80,7 +93,7 @@ class CommandBar extends React.Component {
             command
         });
     }
-    
+
     getBlocks () {
         let blocks = [];
         if (this.props.preferences['find-all-blocks']) {
@@ -122,18 +135,34 @@ class CommandBar extends React.Component {
         }
         for (const sprite of Object.values(this.props.sprites)) {
             const values = {name: sprite.name};
-            commands.push({
-                message: this.scaffold('sprites', messages.focusSprite, values),
-                onClick: () => this.props.vm.setEditingTarget(sprite.id)
-            });
-            commands.push({
-                message: this.scaffold('sprites', messages.hideSprite, values),
-                onClick: () => this.props.vm.postSpriteInfo({visible: false})
-            });
-            commands.push({
-                message: this.scaffold('sprites', messages.showSprite, values),
-                onClick: () => this.props.vm.postSpriteInfo({visible: true})
-            });
+            commands.push(...[
+                {
+                    message: this.scaffold('sprites', messages.focusSprite, values),
+                    onClick: () => this.props.vm.setEditingTarget(sprite.id)
+                },
+                {
+                    message: this.scaffold('sprites', messages.hideSprite, values),
+                    onClick: () => this.props.vm.postSpriteInfo({visible: false})
+                },
+                {
+                    message: this.scaffold('sprites', messages.showSprite, values),
+                    onClick: () => this.props.vm.postSpriteInfo({visible: true})
+                },
+                {
+                    message: this.scaffold('sprites', messages.duplicateSprite, values),
+                    onClick: () => this.props.vm.duplicateSprite(sprite.id)
+                },
+                {
+                    message: this.scaffold('sprites', messages.exportSprite, values),
+                    onClick: () => this.props.vm.exportSprite(sprite.id).then(content => {
+                        downloadBlob(`${sprite.name}.sprite3`, content);
+                    })
+                },
+                {
+                    message: this.scaffold('sprites', messages.deleteSprite, values),
+                    onClick: () => this.props.vm.deleteSprite(sprite.id)
+                },
+            ]);
         }
         return commands.sort((a, b) => a.message.localeCompare(b.message));
     }

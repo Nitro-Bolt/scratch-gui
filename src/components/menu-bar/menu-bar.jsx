@@ -602,6 +602,7 @@ class MenuBar extends React.Component {
         };
     }
     render () {
+        const commands = this.props.getCommands();
         const saveNowMessage = (
             <FormattedMessage
                 defaultMessage="Save now"
@@ -752,14 +753,14 @@ class MenuBar extends React.Component {
                                     <MenuItem
                                         isRtl={this.props.isRtl}
                                         onClick={this.handleClickNew}
-                                        keybind={this.props.preferences['keybind-new-project'] ?? defaultKeybinds['new-project']}
+                                        keybind={commands['newProject'].defaultKeybind}
                                     >
                                         {newProjectMessage}
                                     </MenuItem>
                                     <MenuItem
                                         isRtl={this.props.isRtl}
                                         onClick={this.handleClickNewWindow}
-                                        keybind={this.props.preferences['keybind-new-window'] ?? defaultKeybinds['new-window']}
+                                        keybind={commands['newWindow'].defaultKeybind}
                                     >
                                         <FormattedMessage
                                             defaultMessage="New window"

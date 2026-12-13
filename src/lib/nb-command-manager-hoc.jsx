@@ -18,6 +18,7 @@ import { openBackdropLibrary,
 } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
+import { manualUpdateProject } from '../reducers/project-state.js';
 
 /**
  * @typedef {Object} Keybind
@@ -225,6 +226,14 @@ export const commandMessages = defineMessages({
     openCommandPalette: {
         defaultMessage: 'Open Command Palette',
         id: 'nb.commands.openCommandPalette'
+    },
+    openProject: {
+        defaultMessage: 'Open Project',
+        id: 'nb.commands.openProject'
+    },
+    saveProject: {
+        defaultMessage: 'Save Project',
+        id: 'nb.commands.saveProject'
     },
 });
 
@@ -577,6 +586,20 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: '>'
                     }
                 },
+                'openProject': {
+                    category: null,
+                    defaultKeybind: {
+                        ctrl: true,
+                        key: 'o'
+                    }
+                },
+                'saveProject': {
+                    category: null,
+                    defaultKeybind: {
+                        ctrl: true,
+                        key: 's'
+                    }
+                },
             };
             for (const commandId of Object.keys(commands)) {
                 const keybind = this.props.preferences[`keybind-${commandId}`];
@@ -591,7 +614,6 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 getCommands={this.getCommands}
 
                 openDocs={() => window.open("https://docs.nitrobolt.org")}
-                openPackager={() => window.open('https://packager.nitrobolt.org/?import_from='.concat(location.protocol, '//', location.host))}
                 newWindow={() => window.open("https://nitrobolt.org")}
                 reloadWindow={() => location.reload()}
                 toggleTurboMode={() => this.props.vm.setTurboMode(!this.props.turboMode)}
@@ -731,6 +753,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         openRestorePoints: () => dispatch(openRestorePointModal()),
         openCustomAccents: () => dispatch(openCustomAccentModal()),
         peekAtWorkspace: () => dispatch(togglePeekAtWorkspace()),
+        saveProject: () => dispatch(manualUpdateProject()),
     });
 
     return connect(

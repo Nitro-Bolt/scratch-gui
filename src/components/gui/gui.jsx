@@ -377,6 +377,7 @@ const GUIComponent = props => {
                     className={styles.menuBarPosition}
                     enableCommunity={enableCommunity}
                     feedbackVisible={feedbackVisible}
+                    getCommands={getCommands}
                     isShared={isShared}
                     isTotallyNormal={isTotallyNormal}
                     logo={logo}
