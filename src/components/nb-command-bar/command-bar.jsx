@@ -28,6 +28,7 @@ const CommandBar = ({
     onClose,
     onKeyDown,
     onQuery,
+    onCarousel,
     isExpanded,
     results,
     carouselIndex,
@@ -88,7 +89,6 @@ const CommandBar = ({
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
-                            const message = result.isThing ? result.message : intl.formatMessage(result.message, result.values);
                             const q = (query.startsWith('>') ? query.slice(1) : query).trimStart();
                             return (
                                 <button
@@ -106,15 +106,7 @@ const CommandBar = ({
                                     ref={selected === i ? selectedRef : () => {}}
                                 >
                                     <span style={result.color ? {color: result.color} : {}}>
-                                        {highlight(
-                                            result.category ?
-                                                intl.formatMessage(messages.categoryScaffold, {
-                                                    category: intl.formatMessage(commandMessages[`${result.category}Category`]),
-                                                    command: message
-                                                })
-                                                : message,
-                                                q
-                                        )}
+                                        {highlight(result.message, q)}
                                     </span>
                                     {result.keybind && !result.keybind.disabled && (
                                         <div className={styles.keybindContainer}>

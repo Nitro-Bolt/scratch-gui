@@ -68,6 +68,19 @@ class CommandBar extends React.Component {
             selected.onClick();
         }
     }
+    format (descriptor, values) {
+        return this.props.intl.formatMessage(descriptor, values);
+    }
+    
+    scaffold (category, descriptor, values) {
+        const command = this.format(descriptor, values);
+        if (!category) return command;
+        return this.format(messages.categoryScaffold, {
+            category: this.format(commandMessages[`${category}Category`]),
+            command
+        });
+    }
+    
     getBlocks () {
         let blocks = [];
         if (this.props.preferences['find-all-blocks']) {
@@ -97,46 +110,32 @@ class CommandBar extends React.Component {
         const commands = [];
         for (const commandId of Object.keys(fetchedCommands)) {
             const command = fetchedCommands[commandId];
-            if (commandMessages[commandId]) {
-                commands.push({
-                    message: commandMessages[commandId],
-                    category: command.category,
-                    onClick: () => dispatchEvent(new Event(`command://${commandId}`)),
-                    disableClose: ['searchWorkspace', 'openCommandPalette'].includes(commandId),
-                    keybind: this.props.preferences[`keybind-${commandId}`] ?? command.defaultKeybind
-                });
-            } else {
-                console.warn(commandId, 'does not have message, skipping');
+            if (!commandMessages[commandId]) {
+                continue;
             }
+            commands.push({
+                message: this.scaffold(command.category, commandMessages[commandId]),
+                onClick: () => dispatchEvent(new Event(`command://${commandId}`)),
+                disableClose: ['searchWorkspace', 'openCommandPalette'].includes(commandId),
+                keybind: this.props.preferences[`keybind-${commandId}`] ?? command.defaultKeybind
+            });
         }
         for (const sprite of Object.values(this.props.sprites)) {
+            const values = {name: sprite.name};
             commands.push({
-                message: messages.focusSprite,
-                category: 'sprites',
-                onClick: () => this.props.vm.setEditingTarget(sprite.id),
-                values: {
-                    name: sprite.name
-                }
+                message: this.scaffold('sprites', messages.focusSprite, values),
+                onClick: () => this.props.vm.setEditingTarget(sprite.id)
             });
             commands.push({
-                message: messages.hideSprite,
-                category: 'sprites',
-                onClick: () => this.props.vm.postSpriteInfo({ visible: false }),
-                values: {
-                    name: sprite.name
-                }
+                message: this.scaffold('sprites', messages.hideSprite, values),
+                onClick: () => this.props.vm.postSpriteInfo({visible: false})
             });
             commands.push({
-                message: messages.showSprite,
-                category: 'sprites',
-                onClick: () => this.props.vm.postSpriteInfo({ visible: true }),
-                values: {
-                    name: sprite.name
-                }
+                message: this.scaffold('sprites', messages.showSprite, values),
+                onClick: () => this.props.vm.postSpriteInfo({visible: true})
             });
         }
-
-        return commands.sort((a, b) => this.props.intl.formatMessage(a.message, a.values) > this.props.intl.formatMessage(b.message, b.values));
+        return commands.sort((a, b) => a.message.localeCompare(b.message));
     }
     stopGlow () {
         if (this.glowTimers) {
@@ -183,8 +182,6 @@ class CommandBar extends React.Component {
         const groupBlocks = (blocks) => {
             const blockGroups = new Map();
             for (const b of blocks) {
-                if (!b.id || !b.type) continue;
-
                 const label = b.toString(50, '...', true, false);
 
                 if (!blockGroups.has(label)) {
@@ -212,22 +209,13 @@ class CommandBar extends React.Component {
 
         if (search.startsWith('>')) {
             const s = search.slice(1);
-            return cmds.filter(cmd => {
-                const message = this.props.intl.formatMessage(cmd?.message, cmd?.values);
-                return wordSearch(
-                    cmd.category ?
-                        this.props.intl.formatMessage(messages.categoryScaffold, {
-                            category: this.props.intl.formatMessage(commandMessages[`${cmd.category}Category`]),
-                            command: message
-                        }) : message,
-                    s);
-            });
+            return cmds.filter(cmd => wordSearch(cmd.message, s));
         }
 
         const theJuice = [];
         if (search === '') {
             theJuice.push({
-                message: messages.showCommands,
+                message: this.format(messages.showCommands),
                 onClick: () => this.handleQuery('>'),
                 keybind: {
                     key: '>'
@@ -254,9 +242,8 @@ class CommandBar extends React.Component {
             theJuice.push(...groupBlocks(this.getBlocks()).values());
             break;
         }
-        console.log(theJuice)
-
-        return theJuice;
+        
+        return theJuice.filter(item => wordSearch(item.message, search));
     }
     handleQuery(query) {
         this.setState({
