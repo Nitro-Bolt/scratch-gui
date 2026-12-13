@@ -75,6 +75,11 @@ const nbContributors = [
         userId: '89888985',
         username: 'NishiOwO',
         github: true
+    },
+    {
+        userId: '225273460',
+        username: 'Snorfield',
+        github: true
     }
 ].map(fromHardcoded);
 
