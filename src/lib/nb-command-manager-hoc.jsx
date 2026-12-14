@@ -13,6 +13,7 @@ import { openBackdropLibrary,
     openRestorePointModal,
     openSettingsModal,
     openSoundLibrary,
+    openSoundRecorder,
     openSpriteLibrary,
     togglePeekAtWorkspace
 } from '../reducers/modals.js';
@@ -58,11 +59,11 @@ export const commandMessages = defineMessages({
     },
 
     openBackdropLibrary: {
-        defaultMessage: 'Add Backdrop from Library',
+        defaultMessage: 'Add Backdrop: Library',
         id: 'nb.commands.openBackdropLibrary'
     },
     openCostumeLibrary: {
-        defaultMessage: 'Add Costume from Library',
+        defaultMessage: 'Add Costume: Library',
         id: 'nb.commands.openCostumeLibrary'
     },
     openDebugger: {
@@ -74,11 +75,11 @@ export const commandMessages = defineMessages({
         id: 'nb.commands.openExtensionLibrary'
     },
     openSoundLibrary: {
-        defaultMessage: 'Add Sound from Library',
+        defaultMessage: 'Add Sound: Library',
         id: 'nb.commands.openSoundLibrary'
     },
     openSpriteLibrary: {
-        defaultMessage: 'Add Sprite from Library',
+        defaultMessage: 'Add Sprite: Library',
         id: 'nb.commands.openSpriteLibrary'
     },
     openEditorSettings: {
@@ -268,6 +269,10 @@ export const commandMessages = defineMessages({
     switchGitBranch: {
         defaultMessage: 'Switch Branch',
         id: 'nb.commands.switchGitBranch'
+    },
+    recordSound: {
+        defaultMessage: 'Add Sound: Record',
+        id: 'nb.commands.recordSound'
     },
 });
 
@@ -629,6 +634,10 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     category: 'help',
                     defaultKeybind: null
                 },
+                'recordSound': {
+                    category: 'sprites',
+                    defaultKeybind: null
+                },
             };
             for (const commandId of Object.keys(commands)) {
                 const keybind = this.props.preferences[`keybind-${commandId}`];
@@ -812,6 +821,10 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         onClickGitBranch: () => dispatch(openGitBranchMenu()),
         peekAtWorkspace: () => dispatch(togglePeekAtWorkspace()),
         saveProject: () => dispatch(manualUpdateProject()),
+        recordSound: () => {
+            dispatch(activateTab(2));
+            dispatch(openSoundRecorder());
+        },
     });
 
     return connect(
