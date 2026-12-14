@@ -604,8 +604,9 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 'openCommandPalette': {
                     category: 'view',
                     defaultKeybind: {
+                        ctrl: true,
                         shift: true,
-                        key: '>'
+                        key: 'm'
                     }
                 },
                 'openProject': {
