@@ -9,6 +9,7 @@ import { openDebugger } from '../reducers/debugger.js';
 import {activateTab, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX} from '../reducers/editor-tab.js';
 import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
 import downloadBlob from '../lib/download-blob.js';
+import {loadBlockColors} from '../lib/block-color-persistence.js';
 
 const messages = defineMessages({
     showCommands: {
@@ -256,27 +257,31 @@ class CommandBar extends React.Component {
         }
 
         // 0 = blocks, 1 = costumes, 2 = sounds, 3 = assets, 4 = variables
+        const blockColors = loadBlockColors();
         const target = this.props.vm.runtime.getEditingTarget();
         switch (this.props.activeTabIndex || 0) {
         case (COSTUMES_TAB_INDEX):
             theJuice.push(...target.getCostumes().map((c, i) => ({
                 message: c.name,
                 onClick: () => window.dispatchEvent(new CustomEvent('nb-select-costume', {detail: i})),
-                disableClose: true
+                disableClose: true,
+                color: blockColors?.looks
             })));
             break;
         case (SOUNDS_TAB_INDEX):
             theJuice.push(...target.getSounds().map((s, i) => ({
                 message: s.name,
                 onClick: () => window.dispatchEvent(new CustomEvent('nb-select-sound', {detail: i})),
-                disableClose: true
+                disableClose: true,
+                color: blockColors?.sounds
             })));
             break;
         case (ASSETS_TAB_INDEX):
             theJuice.push(...target.getAssets().map((a, i) => ({
                 message: a.dataFormat ? `${a.name}.${a.dataFormat}` : a.name,
                 onClick: () => window.dispatchEvent(new CustomEvent('nb-select-asset', {detail: i})),
-                disableClose: true
+                disableClose: true,
+                color: blockColors?.assets
             })));
             break;
         default:
