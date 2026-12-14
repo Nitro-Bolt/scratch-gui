@@ -187,8 +187,10 @@
 
         var splash = document.querySelector('.spash-waiting-for-js');
         splash.setAttribute('data-theme', theme);
-        splash.style.color = accent;
         splash.hidden = false;
+
+        var splashSpinner = document.querySelector('.splash-spinner');
+        splashSpinner.style.color = accent;
 
         var splashErrorTitle = document.querySelector('.splash-error-title');
         var splashError = document.querySelector('.splash-errors');
