@@ -1,13 +1,21 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
 import {defineMessages, injectIntl} from 'react-intl';
 import CommandBarComponent from '../components/nb-command-bar/command-bar.jsx';
 
 import {connect} from 'react-redux';
-import { openBackdropLibrary, openCostumeLibrary, openCustomAccentModal, openEditorSettingsModal, openExtensionLibrary, openExtensionManagerModal, openGitModal, openRestorePointModal, openSettingsModal, openSoundLibrary, openSpriteLibrary } from '../reducers/modals.js';
-import { openDebugger } from '../reducers/debugger.js';
+import {
+    openBackdropLibrary, openCostumeLibrary,
+    openCustomAccentModal, openEditorSettingsModal,
+    openExtensionLibrary, openExtensionManagerModal,
+    openGitModal, openRestorePointModal,
+    openSettingsModal, openSoundLibrary,
+    openSpriteLibrary
+} from '../reducers/modals.js';
+import {openDebugger} from '../reducers/debugger.js';
 import {activateTab, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX} from '../reducers/editor-tab.js';
-import { commandMessages } from '../lib/nb-command-manager-hoc.jsx';
+import {commandMessages} from '../lib/nb-command-manager-hoc.jsx';
 import downloadBlob from '../lib/download-blob.js';
 import {BLOCK_COLOR_CATEGORIES, loadBlockColors} from '../lib/block-color-persistence.js';
 
@@ -164,7 +172,7 @@ class CommandBar extends React.Component {
                 {
                     message: this.scaffold('sprites', messages.deleteSprite, values),
                     onClick: () => this.props.vm.deleteSprite(sprite.id)
-                },
+                }
             ]);
         }
         return commands.sort((a, b) => a.message.localeCompare(b.message));
@@ -193,12 +201,13 @@ class CommandBar extends React.Component {
             }, 600)
         ];
     }
-    getResults(query) {
-        const wordSearch = (message, query) => {
+    getResults (query) {
+        const wordSearch = (message, query_) => {
             message = message.toLowerCase();
-            if (message.includes(query)) return true;
+            if (message.includes(query_)) return true;
 
-            const queryWords = query.trim().toLowerCase().split(/\s+/);
+            const queryWords = query_.trim().toLowerCase()
+                .split(/\s+/);
             const messageWords = message.split(/\s+/);
 
             let i = 0;
@@ -211,7 +220,7 @@ class CommandBar extends React.Component {
             return i === queryWords.length;
         };
 
-        const groupBlocks = (blocks) => {
+        const groupBlocks = blocks => {
             const blockGroups = new Map();
             for (const b of blocks) {
                 const label = b.toString(50, '...', true, false);
@@ -294,7 +303,7 @@ class CommandBar extends React.Component {
 
         return theJuice.filter(item => wordSearch(item.message, search));
     }
-    handleQuery(query) {
+    handleQuery (query) {
         this.setState({
             query,
             results: this.getResults(query),
@@ -303,19 +312,19 @@ class CommandBar extends React.Component {
             carouselIndex: 0
         });
     }
-    handleSelectUp() {
+    handleSelectUp () {
         this.setState({
             selected: this.state.selected > 0 ? this.state.selected - 1 : this.state.results.length - 1,
             carouselIndex: 0
         });
     }
-    handleSelectDown() {
+    handleSelectDown () {
         this.setState({
             selected: this.state.selected < this.state.results.length - 1 ? this.state.selected + 1 : 0,
             carouselIndex: 0
         });
     }
-    handleCarousel(backwards) {
+    handleCarousel (backwards) {
         if (!backwards && this.state.carouselIndex + 1 >= this.state.results[this.state.selected].blocks?.length) {
             this.setState({
                 carouselIndex: 0
@@ -330,29 +339,29 @@ class CommandBar extends React.Component {
             });
         }
     }
-    handleKeyDown(event) {
+    handleKeyDown (event) {
         if (event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (event.key === "ArrowUp") {
+        if (event.key === 'ArrowUp') {
             event.preventDefault();
             this.handleSelectUp();
-        } else if (event.key === "ArrowDown") {
+        } else if (event.key === 'ArrowDown') {
             event.preventDefault();
             this.handleSelectDown();
-        } else if (event.key === "ArrowLeft" && this.state.results[this.state.selected].blocks?.length > 1) {
+        } else if (event.key === 'ArrowLeft' && this.state.results[this.state.selected].blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(true);
-        } else if (event.key === "ArrowRight" && this.state.results[this.state.selected].blocks?.length > 1) {
+        } else if (event.key === 'ArrowRight' && this.state.results[this.state.selected].blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(false);
-        } else if (event.key === "Enter") {
+        } else if (event.key === 'Enter') {
             const item = this.getResults(this.state.query)[this.state.selected];
             item?.onClick();
             if (!item.disableClose) this.handleClose();
-        } else if (event.key === "Escape") {
+        } else if (event.key === 'Escape') {
             this.handleClose();
         }
     }
-    handleClose() {
+    handleClose () {
         this.setState({
             query: '',
             results: [],
@@ -360,10 +369,10 @@ class CommandBar extends React.Component {
         });
         this.state.inputElement?.blur();
     }
-    selectedRef(ref) {
+    selectedRef (ref) {
         ref?.scrollIntoView(false);
     }
-    inputRef(ref) {
+    inputRef (ref) {
         this.setState({
             inputElement: ref
         });
@@ -388,6 +397,26 @@ class CommandBar extends React.Component {
         );
     }
 }
+
+CommandBar.propTypes = {
+    intl: PropTypes.shape({
+        formatMessage: PropTypes.func.isRequired
+    }).isRequired,
+    preferences: PropTypes.object.isRequired,
+    getCommands: PropTypes.func.isRequired,
+    sprites: PropTypes.array.isRequired,
+    vm: PropTypes.shape({
+        setEditingTarget: PropTypes.func.isRequired,
+        postSpriteInfo: PropTypes.func.isRequired,
+        duplicateSprite: PropTypes.func.isRequired,
+        exportSprite: PropTypes.func.isRequired,
+        deleteSprite: PropTypes.func.isRequired,
+        runtime: PropTypes.shape({
+            getEditingTarget: PropTypes.func.isRequired
+        }).isRequired
+    }).isRequired,
+    activeTabIndex: PropTypes.number.isRequired
+};
 
 const mapStateToProps = state => ({
     preferences: state.scratchGui.preferences,
@@ -432,7 +461,7 @@ const mapDispatchToProps = dispatch => ({
     onOpenProjectSettings: () => dispatch(openSettingsModal()),
     onOpenGit: () => dispatch(openGitModal()),
     onOpenRestorePoints: () => dispatch(openRestorePointModal()),
-    onOpenCustomAccents: () => dispatch(openCustomAccentModal()),
+    onOpenCustomAccents: () => dispatch(openCustomAccentModal())
 });
 
 export default injectIntl(connect(mapStateToProps, mapDispatchToProps)(CommandBar));

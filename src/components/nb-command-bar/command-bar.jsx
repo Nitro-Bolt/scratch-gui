@@ -1,10 +1,11 @@
+/* eslint-disable react/jsx-no-bind */
 import React from 'react';
-import { defineMessages, FormattedMessage, injectIntl } from 'react-intl';
+import PropTypes from 'prop-types';
+import {defineMessages, FormattedMessage, injectIntl} from 'react-intl';
 import classNames from 'classnames';
 
 import caretIcon from './caret.svg';
 import styles from './command-bar.css';
-import { commandMessages } from '../../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
     hint: {
@@ -15,13 +16,16 @@ const messages = defineMessages({
         defaultMessage: '{category}: {command}',
         id: 'nb.commandBar.categoryScaffold'
     }
-})
+});
 
 const Key = ({
     value
 }) => (
     <div className={styles.key}>{value}</div>
 );
+Key.propTypes = {
+    value: PropTypes.string.isRequired
+};
 
 const CommandBar = ({
     query,
@@ -41,16 +45,16 @@ const CommandBar = ({
     const highlight = (message, q) => {
         const words = [];
 
-        const highlightWord = (message, q) => {
-            const index = message.toLowerCase().indexOf(q.toLowerCase());
+        const highlightWord = (msg, que) => {
+            const index = msg.toLowerCase().indexOf(que.toLowerCase());
             return (
                 <span key={Math.random()}>
-                    {message.slice(0, index)}
-                    <strong>{message.slice(index, index + q.length)}</strong>
-                    {message.slice(index + q.length) + " "}
+                    {msg.slice(0, index)}
+                    <strong>{msg.slice(index, index + que.length)}</strong>
+                    {`${msg.slice(index + que.length)} `}
                 </span>
             );
-        }
+        };
 
         const messageWords = message.split(/\s+/);
         const searchWords = q.trim().split(/\s+/);
@@ -60,7 +64,7 @@ const CommandBar = ({
                 words.push(highlightWord(word, searchWords[i]));
                 i++;
             } else {
-                words.push(<span key={Math.random()}>{word + " "}</span>);
+                words.push(<span key={Math.random()}>{`${word} `}</span>);
             }
         }
 
@@ -71,12 +75,12 @@ const CommandBar = ({
         <div className={styles.containerContainer}>
             <div
                 className={styles.container}
-                onMouseDown={(e) => e.preventDefault()}
+                onMouseDown={e => e.preventDefault()}
             >
                 <input
                     className={styles.input}
                     type="text"
-                    onChange={(e) => onQuery(e.currentTarget.value)}
+                    onChange={e => onQuery(e.currentTarget.value)}
                     onKeyDown={onKeyDown}
                     onFocus={() => onQuery('')}
                     onBlur={onClose}
@@ -95,7 +99,7 @@ const CommandBar = ({
                                     className={classNames(styles.result, {
                                         [styles.focused]: selected === i
                                     })}
-                                    onMouseDown={(e) => e.preventDefault()}
+                                    onMouseDown={e => e.preventDefault()}
                                     onClick={() => {
                                         result.onClick(i);
                                         if (!result.disableClose) {
@@ -113,10 +117,12 @@ const CommandBar = ({
                                             {result.keybind.ctrl && <Key value="Ctrl" />}
                                             {result.keybind.alt && <Key value="Alt" />}
                                             {result.keybind.shift && <Key value="Shift" />}
-                                            <Key value={result.keybind.key.toUpperCase()
-                                                .replace('ENTER', 'Enter')
-                                                .replace('TAB', 'Tab')
-                                                .replace(' ', 'Space')} />
+                                            <Key
+                                                value={result.keybind.key.toUpperCase()
+                                                    .replace('ENTER', 'Enter')
+                                                    .replace('TAB', 'Tab')
+                                                    .replace(' ', 'Space')}
+                                            />
                                         </div>
                                     )}
                                     {result.isThing && selected === i && result.blocks?.length > 1 && (
@@ -157,6 +163,22 @@ const CommandBar = ({
             </div>
         </div>
     );
-}
+};
+CommandBar.propTypes = {
+    query: PropTypes.string.isRequired,
+    onClose: PropTypes.func.isRequired,
+    onKeyDown: PropTypes.func.isRequired,
+    onQuery: PropTypes.func.isRequired,
+    onCarousel: PropTypes.func.isRequired,
+    isExpanded: PropTypes.bool.isRequired,
+    results: PropTypes.array.isRequired,
+    carouselIndex: PropTypes.number.isRequired,
+    // I give up
+    selected: PropTypes.any.isRequired,
+    selectedRef: PropTypes.any.isRequired,
+    inputRef: PropTypes.any.isRequired,
+    inputElement: PropTypes.any.isRequired,
+    intl: PropTypes.any.isRequired
+};
 
 export default injectIntl(CommandBar);
