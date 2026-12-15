@@ -213,13 +213,21 @@
 
 .topic-item {
     display: flex;
-    gap: 8px;
+    width: 100%;
     align-items: center;
-    padding: 8px;
-    padding-left: 12px;
-    font-size: 1rem;
-    line-height: 1.5rem;
+    border: 0;
+    padding: .65rem 1rem;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
     cursor: pointer;
+    outline: none;
+    font-size: .95rem;
+}
+
+.topic-item:is(:hover, :focus-visible) {
+    background-color: $looks-light-transparent;
 }
 
 .topic-item.active {

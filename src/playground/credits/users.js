@@ -40,12 +40,14 @@ const team = [
         github: true
     },
     {
-        userID: '161761456',
-        username: 'lordcat__'
+        userID: '171042544',
+        username: 'LordCat0',
+        github: true
     },
     {
-        userID: '138703180',
-        username: 'ddededodediamante'
+        userID: '111385835',
+        username: 'ddededodediamante',
+        github: true
     },
     {
         userID: '54392956',
@@ -57,7 +59,7 @@ const team = [
     },
     {
         userID: '129226914',
-        username: 'raynepaws',
+        username: 'rayneissleepy',
         github: true
     }
 ].map(fromHardcoded);
@@ -74,6 +76,11 @@ const nbContributors = [
     {
         userId: '89888985',
         username: 'NishiOwO',
+        github: true
+    },
+    {
+        userId: '225273460',
+        username: 'Snorfield',
         github: true
     }
 ].map(fromHardcoded);
