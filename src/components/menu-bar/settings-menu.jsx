@@ -25,7 +25,6 @@ import { defaultKeybinds } from '../../lib/nb-keybinds.js';
 const SettingsMenu = ({
     canChangeLanguage,
     canChangeTheme,
-    commands,
     isRtl,
     onClickDesktopSettings,
     onClickSettings,
@@ -69,7 +68,7 @@ const SettingsMenu = ({
                     <React.Fragment>
                         <TWGuiThemeMenu />
                         <TWBlocksThemeMenu onClickSettings={onClickSettings} />
-                        <TWAccentThemeMenu keybind={commands['openCustomAccents'].defaultKeybind} />
+                        <TWAccentThemeMenu />
                     </React.Fragment>
                 )}
                 {onClickDesktopSettings && <TWDesktopSettings onClick={onClickDesktopSettings} />}

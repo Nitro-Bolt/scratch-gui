@@ -350,6 +350,12 @@ class Tab extends EventTargetShim {
                 from: () => [q("[class^='stop-all_stop-all']")],
                 until: () => []
             },
+            afterSoundTab: {
+                element: () => q("[class^='react-tabs_react-tabs__tab-list']"),
+                from: () => [q("[class^='react-tabs_react-tabs__tab-list']").children[2]],
+                // Element used in find-bar addon
+                until: () => [q('.sa-find-bar')]
+            },
             assetContextMenuAfterExport: {
                 element: () => scope,
                 from: () => Array.prototype.filter.call(

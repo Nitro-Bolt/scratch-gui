@@ -14,6 +14,7 @@ import {
     sortBackpackItems
 } from '../../lib/backpack-view-utils';
 import styles from './backpack.css';
+import {defaultKeybinds, registerKeybind} from '../../lib/nb-keybinds.js';
 
 // TODO make sprite selector item not require onClick
 const noop = () => {};
@@ -243,6 +244,10 @@ const Backpack = ({
         }
         setFolderDropTarget(isCenter ? folderId : edgeFolderId, destinationId, insertAfter);
     };
+    registerKeybind(
+        preferences['keybind-open-backpack'] ?? defaultKeybinds['open-backpack'],
+        onToggle
+    );
     const toggleFolder = folderId => {
         const opening = isFolderClosed(folderId);
         onFolderToggle(folderId, opening);

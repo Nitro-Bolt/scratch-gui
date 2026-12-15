@@ -86,7 +86,6 @@ class CostumeTab extends React.Component {
             'handleReplacementCostumeUpload',
             'handleExportCostume',
             'handleExportBitmapCostume',
-            'handleExternalSelect',
             'handleMoveToTop',
             'handleMoveToBottom',
             'handleNewCostume',
@@ -112,9 +111,6 @@ class CostumeTab extends React.Component {
         } else {
             this.state = {selectedCostumeIndex: 0};
         }
-    }
-    componentDidMount () {
-        window.addEventListener('nb-select-costume', this.handleExternalSelect);
     }
     componentWillReceiveProps (nextProps) {
         const {
@@ -143,12 +139,6 @@ class CostumeTab extends React.Component {
             // If switching editing targets, update the costume index
             this.setState({selectedCostumeIndex: target.currentCostume});
         }
-    }
-    componentWillUnmount () {
-        window.removeEventListener('nb-select-costume', this.handleExternalSelect);
-    }
-    handleExternalSelect (e) {
-        this.handleSelectCostume(e.detail);
     }
     handleSelectCostume (costumeIndex) {
         this.props.vm.editingTarget.setCostume(costumeIndex);

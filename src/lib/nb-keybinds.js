@@ -2,11 +2,10 @@
 
 /**
  * @typedef {Object} Keybind
- * @property {string?} key
+ * @property {string} key
  * @property {boolean?} ctrl
  * @property {boolean?} alt
  * @property {boolean?} shift
- * @property {boolean?} disabled
  */
 
 import {useCallback, useEffect} from 'react';
@@ -31,7 +30,6 @@ export const defaultKeybinds = {
     'open-git-project': {ctrl: true, shift: true, key: 'o'},
     'open-project-settings': {disabled: true},
     'open-source-control': {disabled: true},
-    'open-command-bar': {ctrl: true, shift: true, key: 'm'},
     'new-project': {ctrl: true, shift: true, key: 'n'},
     'new-window': {ctrl: true, alt: true, key: 'n'},
     'package-project': {ctrl: true, key: 'Enter'},

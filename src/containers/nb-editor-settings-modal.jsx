@@ -24,7 +24,6 @@ class NBEditorSettingsModal extends React.Component {
         return (
             <EditorSettingsModalComponent
                 onClose={this.handleClose}
-                getCommands={this.props.getCommands}
                 isRtl={this.props.isRtl}
             />
         );
