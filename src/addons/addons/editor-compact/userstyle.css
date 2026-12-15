@@ -289,9 +289,6 @@ button[class*="action-menu_more-button"] {
   display: none;
 }
 
-.sa-find-bar {
-  align-self: center;
-}
 .sa-find-wrapper {
   height: 20px;
 }

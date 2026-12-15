@@ -122,7 +122,6 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {isScratchDesktop, notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
-import { defaultKeybinds, registerKeybind } from '../../lib/nb-keybinds.js';
 
 const ariaMessages = defineMessages({
     tutorials: {
@@ -224,21 +223,6 @@ MenuItemLink.propTypes = {
     href: PropTypes.string.isRequired
 };
 
-const MenuBarKeybindWrapper = props => {
-    registerKeybind(props.preferences['keybind-new-project'] ?? defaultKeybinds['new-project'], props.onClickNew);
-    registerKeybind(props.preferences['keybind-new-window'] ?? defaultKeybinds['new-window'], props.onClickNewWindow);
-    registerKeybind(props.preferences['keybind-save'] ?? defaultKeybinds['save'], props.onClickSave);
-    registerKeybind(props.preferences['keybind-open-project'] ?? defaultKeybinds['open-project'], props.onStartSelectingFileUpload);
-    registerKeybind(
-        props.gitAvailable ?
-            (props.preferences['keybind-open-git-project'] ?? defaultKeybinds['open-git-project']) :
-            {disabled: true},
-        props.onStartSelectingGitProject
-    );
-
-    return props.children;
-}
-
 class MenuBar extends React.Component {
     constructor (props) {
         super(props);
@@ -276,6 +260,9 @@ class MenuBar extends React.Component {
         this.mounted = true;
         document.addEventListener('keydown', this.handleKeyPress);
         this.refreshGitMenu();
+
+        window.addEventListener('command://newProject', this.handleClickNew);
+        window.addEventListener('command://openPackager', this.handleClickPackager);
     }
     componentDidUpdate (prevProps) {
         if (prevProps.gitProjectPath !== this.props.gitProjectPath) {
@@ -615,6 +602,7 @@ class MenuBar extends React.Component {
         };
     }
     render () {
+        const commands = this.props.getCommands();
         const saveNowMessage = (
             <FormattedMessage
                 defaultMessage="Save now"
@@ -722,6 +710,7 @@ class MenuBar extends React.Component {
                         {(this.props.canChangeTheme || this.props.canChangeLanguage) && (<SettingsMenu
                             canChangeLanguage={this.props.canChangeLanguage}
                             canChangeTheme={this.props.canChangeTheme}
+                            commands={commands}
                             isRtl={this.props.isRtl}
                             onClickDesktopSettings={
                                 this.props.onClickDesktopSettings &&
@@ -765,14 +754,14 @@ class MenuBar extends React.Component {
                                     <MenuItem
                                         isRtl={this.props.isRtl}
                                         onClick={this.handleClickNew}
-                                        keybind={this.props.preferences['keybind-new-project'] ?? defaultKeybinds['new-project']}
+                                        keybind={commands['newProject'].defaultKeybind}
                                     >
                                         {newProjectMessage}
                                     </MenuItem>
                                     <MenuItem
                                         isRtl={this.props.isRtl}
                                         onClick={this.handleClickNewWindow}
-                                        keybind={this.props.preferences['keybind-new-window'] ?? defaultKeybinds['new-window']}
+                                        keybind={commands['newWindow'].defaultKeybind}
                                     >
                                         <FormattedMessage
                                             defaultMessage="New window"
@@ -803,15 +792,13 @@ class MenuBar extends React.Component {
                                     <MenuSection>
                                         <MenuItem
                                             onClick={this.props.onStartSelectingFileUpload}
-                                            keybind={this.props.preferences['keybind-open-project'] ?? defaultKeybinds['open-project']}
+                                            keybind={commands['openProject'].defaultKeybind}
                                         >
                                             {this.props.intl.formatMessage(sharedMessages.loadFromComputerTitle)}
                                         </MenuItem>
                                         {this.props.onStartSelectingGitProject && (
                                             <MenuItem
                                                 disabled={this.state.gitAvailable !== true}
-                                                keybind={this.props.preferences['keybind-open-git-project'] ??
-                                                    defaultKeybinds['open-git-project']}
                                                 onClick={this.props.onStartSelectingGitProject}
                                             >
                                                 <FormattedMessage
@@ -832,7 +819,7 @@ class MenuBar extends React.Component {
                                                                 // eslint-disable-next-line max-len
                                                                 <MenuItem
                                                                     onClick={this.getSaveToComputerHandler(extended.saveToLastFile)}
-                                                                    keybind={this.props.preferences['keybind-save'] ?? defaultKeybinds['save']}
+                                                                    keybind={commands['saveProject'].defaultKeybind}
                                                                 >
                                                                     <FormattedMessage
                                                                         defaultMessage="Save to {file}"
@@ -859,7 +846,7 @@ class MenuBar extends React.Component {
                                                     {notScratchDesktop() && (
                                                         <MenuItem
                                                             onClick={this.getSaveToComputerHandler(downloadProject)}
-                                                            keybind={this.props.preferences['keybind-save'] ?? defaultKeybinds['save']}
+                                                            keybind={commands['saveProject'].defaultKeybind}
                                                         >
                                                             {extended.available ? (
                                                                 <FormattedMessage
@@ -885,7 +872,7 @@ class MenuBar extends React.Component {
                                         <MenuSection>
                                             <MenuItem
                                                 onClick={this.handleClickPackager}
-                                                keybind={this.props.preferences['keybind-package-project'] ?? defaultKeybinds['package-project']}
+                                                keybind={commands['openPackager'].defaultKeybind}
                                             >
                                                 <FormattedMessage
                                                     defaultMessage="Package project"
@@ -897,7 +884,10 @@ class MenuBar extends React.Component {
                                         </MenuSection>
                                     )}
                                     <MenuSection>
-                                        <MenuItem onClick={this.handleClickRestorePoints}>
+                                        <MenuItem
+                                            onClick={this.handleClickRestorePoints}
+                                            keybind={commands['openRestorePoints'].defaultKeybind}
+                                        >
                                             <FormattedMessage
                                                 defaultMessage="Restore points"
                                                 description="Menu bar item to manage restore points"
@@ -1079,7 +1069,10 @@ class MenuBar extends React.Component {
                                 )}
                                 <MenuSection>
                                     <TurboMode>{(toggleTurboMode, {turboMode}) => (
-                                        <MenuItem onClick={toggleTurboMode}>
+                                        <MenuItem
+                                            onClick={toggleTurboMode}
+                                            keybind={commands['toggleTurboMode'].defaultKeybind}
+                                        >
                                             {turboMode ? (
                                                 <FormattedMessage
                                                     defaultMessage="Turn off Turbo Mode"
@@ -1128,7 +1121,7 @@ class MenuBar extends React.Component {
                                 <MenuSection>
                                     <MenuItem
                                         onClick={this.props.onClickExtensionManagerModal}
-                                        keybind={this.props.preferences['keybind-open-extension-manager'] ?? defaultKeybinds['open-extension-manager']}
+                                        keybind={commands['openExtensionManager'].defaultKeybind}
                                     >
                                         <FormattedMessage
                                             defaultMessage="Extension Manager"
@@ -1138,7 +1131,7 @@ class MenuBar extends React.Component {
                                     </MenuItem>
                                     <MenuItem
                                         onClick={this.props.onClickSettingsModal}
-                                        keybind={this.props.preferences['keybind-open-project-settings'] ?? defaultKeybinds['open-project-settings']}
+                                        keybind={commands['openProjectSettings'].defaultKeybind}
                                     >
                                         <FormattedMessage
                                             defaultMessage="Project Settings"
@@ -1332,20 +1325,10 @@ class MenuBar extends React.Component {
         );
 
         return (
-            <MenuBarKeybindWrapper
-                onClickNew={this.handleClickNew}
-                onClickNewWindow={this.handleClickNewWindow}
-                onClickSave={this.props.handleSaveProject}
-                gitAvailable={this.state.gitAvailable === true}
-                onStartSelectingFileUpload={this.props.onStartSelectingFileUpload}
-                onStartSelectingGitProject={this.props.onStartSelectingGitProject}
-                preferences={this.props.preferences}
-            >
-                <React.Fragment>
-                    {menuBar}
-                    <TWNews />
-                </React.Fragment>
-            </MenuBarKeybindWrapper>
+            <React.Fragment>
+                {menuBar}
+                <TWNews />
+            </React.Fragment>
         );
     }
 }

@@ -24,8 +24,6 @@ import debuggerIcon from './icon--debugger.svg';
 import styles from './stage-header.css';
 
 import FullscreenAPI from '../../lib/tw-fullscreen-api';
-import {defaultKeybinds, keybindTooltip, registerKeybind} from '../../lib/nb-keybinds.js';
-import { KeybindClass } from '../nb-editor-settings-modal/key-input.jsx';
 
 const messages = defineMessages({
     largeStageSizeMessage: {
@@ -100,11 +98,6 @@ const StageHeaderComponent = function (props) {
 
     const stageDimensions = getStageDimensions(stageSize, customStageSize, isFullScreen || isEmbedded, isPlayerOnly);
 
-    registerKeybind(
-        preferences['keybind-project-full-screen'] ?? defaultKeybinds['project-full-screen'],
-        () => (isFullScreen ? onSetStageUnFullScreen() : onSetStageFullScreen())
-    );
-
     if (isFullScreen || isEmbedded) {
         const settingsButton = isEmbedded && enableSettingsButton ? (
             <div className={classNames(styles.settingsButton, styles.unselectWrapper)}>
@@ -134,10 +127,7 @@ const StageHeaderComponent = function (props) {
                         className={styles.stageButtonIcon}
                         draggable={false}
                         src={unFullScreenIcon}
-                        title={keybindTooltip(
-                            props.intl.formatMessage(messages.fullscreenControl),
-                            preferences["keybind-project-full-screen"] ?? defaultKeybinds["project-full-screen"]
-                        )}
+                        title={props.intl.formatMessage(messages.fullscreenControl)}
                     />
                 </Button>
             </div>
@@ -152,10 +142,7 @@ const StageHeaderComponent = function (props) {
                         className={styles.stageButtonIcon}
                         draggable={false}
                         src={fullScreenIcon}
-                        title={keybindTooltip(
-                            props.intl.formatMessage(messages.fullscreenControl),
-                            preferences["keybind-project-full-screen"] ?? defaultKeybinds["project-full-screen"]
-                        )}
+                        title={props.intl.formatMessage(messages.fullscreenControl)}
                     />
                 </Button>
             </div>
@@ -195,10 +182,7 @@ const StageHeaderComponent = function (props) {
                                 iconClassName: classNames(styles.stageButtonIcon, preferences['stage-left'] ?
                                     styles.stageLeft : null),
                                 isSelected: stageSize === 0,
-                                title: keybindTooltip(
-                                    props.intl.formatMessage(messages.hiddenStageSizeMessage),
-                                    stageSize === 0 ? null : preferences['keybind-hide-stage']
-                                )
+                                title: props.intl.formatMessage(messages.hiddenStageSizeMessage)
                             },
                             {
                                 handleClick: () => setStageSize(270),
@@ -214,10 +198,7 @@ const StageHeaderComponent = function (props) {
                                 iconClassName: classNames(styles.stageButtonIcon, preferences['stage-left'] ?
                                     styles.stageLeft : null),
                                 isSelected: stageSize > 430,
-                                title: keybindTooltip(
-                                    props.intl.formatMessage(messages.fullStageSizeMessage),
-                                    stageSize === 0 ? preferences['keybind-hide-stage'] : null
-                                )
+                                title: props.intl.formatMessage(messages.fullStageSizeMessage)
                             }
                         ]}
                     />
@@ -252,10 +233,7 @@ const StageHeaderComponent = function (props) {
                                 <Button
                                     className={classNames(styles.stageButton, styles.debuggerButton)}
                                     onClick={onOpenDebugger}
-                                    title={keybindTooltip(
-                                        props.intl.formatMessage(messages.openDebuggerMessage),
-                                        preferences["keybind-open-debugger"] ?? defaultKeybinds["open-debugger"]
-                                    )}
+                                    title={props.intl.formatMessage(messages.openDebuggerMessage)}
                                     tabIndex={0}
                                 >
                                     <img
@@ -281,10 +259,7 @@ const StageHeaderComponent = function (props) {
                                     className={styles.stageButtonIcon}
                                     draggable={false}
                                     src={fullScreenIcon}
-                                    title={keybindTooltip(
-                                        props.intl.formatMessage(messages.fullscreenControl),
-                                        preferences["keybind-project-full-screen"] ?? defaultKeybinds["project-full-screen"]
-                                    )}
+                                    title={props.intl.formatMessage(messages.fullscreenControl)}
                                 />
                             </Button>
                         </div>
