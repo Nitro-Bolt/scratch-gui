@@ -9,6 +9,7 @@ import SpriteInfo from '../../containers/sprite-info.jsx';
 import SpriteList from './sprite-list.jsx';
 import ActionMenu from '../action-menu/action-menu.jsx';
 import {isRtl} from 'scratch-l10n';
+import {defaultKeybinds, registerKeybind} from '../../lib/nb-keybinds.js';
 
 import styles from './sprite-selector.css';
 
@@ -81,6 +82,17 @@ const SpriteSelectorComponent = function (props) {
         selectedSprite = {};
         spriteInfoDisabled = true;
     }
+    registerKeybind(
+        preferences['keybind-toggle-sprite-visibility'] ?? defaultKeybinds['toggle-sprite-visibility'], () => {
+            if (!spriteInfoDisabled) onChangeSpriteVisibility(!selectedSprite.visible);
+        }
+    );
+    registerKeybind(
+        preferences['keybind-change-sprite-name'] ?? defaultKeybinds['change-sprite-name'],
+        () => {
+            document.querySelector('[class*="sprite-info_sprite-input_"]').focus();
+        }
+    );
     const handleToggleSpriteProperties = () => {
         setSpritePropertiesCollapsed(collapsed => !collapsed);
     };

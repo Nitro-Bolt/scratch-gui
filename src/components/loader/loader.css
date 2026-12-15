@@ -12,10 +12,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $ui-primary;
+    background-color: $menu-bar-background;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     text-align: center;
-    color: $text-primary;
+    color: white;
 }
 
 .fullscreen {
@@ -36,10 +36,6 @@
     position: relative;
     height: 30%;
     margin-top: -4px;
-}
-
-.block-animation.light img {
-    filter: brightness(0);
 }
 
 .top-block {

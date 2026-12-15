@@ -2,6 +2,7 @@
 
 const addons = [
     'cat-blocks',
+    'find-bar',
     'middle-click-popup',
     'jump-to-def',
     'editor-searchable-dropdowns',

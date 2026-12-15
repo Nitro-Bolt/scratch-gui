@@ -55,7 +55,6 @@ class SoundTab extends React.Component {
             'handleReplaceSound',
             'handleReplacementSoundUpload',
             'handleExportSound',
-            'handleExternalSelect',
             'handleMoveToTop',
             'handleMoveToBottom',
             'handleNewSound',
@@ -69,10 +68,6 @@ class SoundTab extends React.Component {
             'setReplacementFileInput'
         ]);
         this.state = {selectedSoundIndex: 0};
-    }
-
-    componentDidMount () {
-        window.addEventListener('nb-select-sound', this.handleExternalSelect);
     }
 
     componentWillReceiveProps (nextProps) {
@@ -93,14 +88,6 @@ class SoundTab extends React.Component {
         } else if (this.state.selectedSoundIndex > target.sounds.length - 1) {
             this.setState({selectedSoundIndex: Math.max(target.sounds.length - 1, 0)});
         }
-    }
-
-    componentWillUnmount () {
-        window.removeEventListener('nb-select-sound', this.handleExternalSelect);
-    }
-    
-    handleExternalSelect (e) {
-        this.handleSelectSound(e.detail);
     }
 
     handleSelectSound (soundIndex) {

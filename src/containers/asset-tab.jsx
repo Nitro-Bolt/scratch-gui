@@ -56,7 +56,6 @@ class AssetTab extends React.Component {
             'handleReplaceAsset',
             'handleReplacementAssetUpload',
             'handleExportAsset',
-            'handleExternalSelect',
             'handleMoveToTop',
             'handleMoveToBottom',
             'handleNewAsset',
@@ -70,10 +69,6 @@ class AssetTab extends React.Component {
             'setReplacementFileInput'
         ]);
         this.state = {selectedAssetIndex: 0};
-    }
-
-    componentDidMount () {
-        window.addEventListener('nb-select-asset', this.handleExternalSelect);
     }
 
     componentWillReceiveProps (nextProps) {
@@ -92,14 +87,6 @@ class AssetTab extends React.Component {
         } else if (this.state.selectedAssetIndex > target.assets.length - 1) {
             this.setState({selectedAssetIndex: Math.max(target.assets.length - 1, 0)});
         }
-    }
-
-    componentWillUnmount () {
-        window.removeEventListener('nb-select-asset', this.handleExternalSelect);
-    }
-    
-    handleExternalSelect (e) {
-        this.handleSelectAsset(e.detail);
     }
 
     getAssetIcon (assetObject) {

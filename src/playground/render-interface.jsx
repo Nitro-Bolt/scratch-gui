@@ -44,7 +44,6 @@ import runAddons from '../addons/entry';
 import {APP_NAME} from '../lib/brand.js';
 
 import styles from './interface.css';
-import NBCommandManagerHOC from '../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
     defaultTitle: {
@@ -208,7 +207,6 @@ class Interface extends React.Component {
             intl,
             hasCloudVariables,
             description,
-            getCommands,
             isFullScreen,
             isLoading,
             isPlayerOnly,
@@ -235,7 +233,6 @@ class Interface extends React.Component {
                             canManageFiles
                             canChangeTheme
                             enableSeeInside
-                            getCommands={getCommands}
                         />
                     </div>
                 ) : null}
@@ -250,7 +247,6 @@ class Interface extends React.Component {
                         onUpdateProjectTitle={this.handleUpdateProjectTitle}
                         backpackHost="_local_"
                         backpackVisible
-                        getCommands={getCommands}
                         {...props}
                     />
                     {isHomepage ? (
@@ -341,8 +337,7 @@ const WrappedInterface = compose(
     ErrorBoundaryHOC('TW Interface'),
     TWProjectMetaFetcherHOC,
     TWStateManagerHOC,
-    TWPackagerIntegrationHOC,
-    NBCommandManagerHOC
+    TWPackagerIntegrationHOC
 )(ConnectedInterface);
 
 export default WrappedInterface;

@@ -5,14 +5,14 @@
 .debugger-container-overlay {
     position: fixed;
     pointer-events: none;
-    z-index: 99;
+    z-index: 10001;
 }
 
 .debugger-container {
     position: fixed;
     display: flex;
     flex-direction: column;
-    z-index: 99;
+    z-index: 999;
     width: 36rem;
     height: 25rem;
     border-radius: 5px;

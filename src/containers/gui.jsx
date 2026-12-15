@@ -31,8 +31,7 @@ import {
     openEditorSettingsModal,
     openSettingsModal,
     openGitModal,
-    openExtensionManagerModal,
-    togglePeekAtWorkspace
+    openExtensionManagerModal, togglePeekAtWorkspace
 } from '../reducers/modals';
 
 import FontLoaderHOC from '../lib/font-loader-hoc.jsx';

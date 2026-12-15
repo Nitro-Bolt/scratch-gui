@@ -9,7 +9,6 @@ import {getIsLoadingWithId} from '../../reducers/project-state';
 import topBlock from './top-block.svg';
 import middleBlock from './middle-block.svg';
 import bottomBlock from './bottom-block.svg';
-import { GUI_DARK } from '../../lib/themes';
 
 const mainMessages = {
     'gui.loader.headline': (
@@ -114,9 +113,7 @@ class LoaderComponent extends React.Component {
                 })}
             >
                 <div className={styles.container}>
-                    <div className={classNames(styles.blockAnimation, {
-                        [styles.light]: this.props.theme !== GUI_DARK
-                    })}>
+                    <div className={styles.blockAnimation}>
                         <img
                             className={styles.topBlock}
                             src={topBlock}
@@ -179,7 +176,6 @@ LoaderComponent.defaultProps = {
 
 const mapStateToProps = state => ({
     isRemote: getIsLoadingWithId(state.scratchGui.projectState.loadingState),
-    theme: state.scratchGui.theme.theme.gui,
     vm: state.scratchGui.vm
 });
 
