@@ -222,7 +222,9 @@ class CommandBar extends React.Component {
                         onClick: selected => {
                             if (selected) this.setState({selected});
                             const block = blockGroups.get(label).blocks[this.state.carouselIndex];
-                            window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id);
+                            if (window?.ScratchBlocks?.getMainWorkspace) {
+                                window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id, 0, 50);
+                            }
                             this.glowBlock(block);
                         },
                         disableClose: true,
