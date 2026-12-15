@@ -982,31 +982,57 @@ const EditorSettingsModal = props => {
         {
             title: messages.commandBar,
             content: <Box>
-                <Setting
-                    primary={(
-                        <div className={classNames(styles.label, styles.customStageSize)}>
+                <Section
+                    title={<FormattedMessage
+                        id="nb.editorSettings.commandBarSearch"
+                        defaultMessage="Search"
+                    />}
+                >
+                    <BooleanSetting
+                        value={!!props.preferences['find-all-blocks']}
+                        label={<FormattedMessage
+                            id="nb.editorSettings.findAllBlocks"
+                            defaultMessage="Search bar finds all blocks"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.editorSettings.findAllBlocksHelp"
+                            defaultMessage="Makes the search bar look for every block in the workspace rather than just hats and data blocks."
+                        />}
+                        onChange={e => props.onSetPreference('find-all-blocks', e.target.checked)}
+                    />
+                </Section>
+                <Section
+                    title={<FormattedMessage
+                        id="nb.editorSettings.commandBarCommands"
+                        defaultMessage="Commands"
+                    />}
+                >
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Command prefix:"
+                                    id="nb.editorSettings.commandPrefix"
+                                />
+                                <BufferedInput
+                                    value={String(props.preferences['command-prefix'])}
+                                    // eslint-disable-next-line react/jsx-no-bind
+                                    onSubmit={value => {
+                                        props.onSetPreference('command-prefix', String(value).trim());
+                                    }}
+                                    type="text"
+                                    spellCheck="false"
+                                />
+                            </div>
+                        )}
+                        help={
                             <FormattedMessage
-                                defaultMessage="Command prefix:"
-                                id="nb.editorSettings.commandPrefix"
+                                id="nb.editorSettings.commandPrefixHelp"
+                                defaultMessage="The prefix used to show and run commands from the command bar."
                             />
-                            <BufferedInput
-                                value={String(props.preferences['command-prefix'])}
-                                // eslint-disable-next-line react/jsx-no-bind
-                                onSubmit={value => {
-                                    props.onSetPreference('command-prefix', String(value).trim());
-                                }}
-                                type="text"
-                                spellCheck="false"
-                            />
-                        </div>
-                    )}
-                    help={
-                        <FormattedMessage
-                            id="nb.editorSettings.commandPrefixHelp"
-                            defaultMessage="The prefix used to show and run commands from the command bar."
-                        />
-                    }
-                />
+                        }
+                    />
+                </Section>
             </Box>
         },
         {
@@ -1048,18 +1074,6 @@ const EditorSettingsModal = props => {
                     />}
                     // eslint-disable-next-line react/jsx-no-bind
                     onChange={e => props.onSetPreference('disable-compiler', e.target.checked)}
-                />
-                <BooleanSetting
-                    value={!!props.preferences['find-all-blocks']}
-                    label={<FormattedMessage
-                        id="nb.editorSettings.findAllBlocks"
-                        defaultMessage="Search bar finds all blocks"
-                    />}
-                    help={<FormattedMessage
-                        id="nb.editorSettings.findAllBlocksHelp"
-                        defaultMessage="Makes the search bar look for every block in the workspace rather than just hats and data blocks."
-                    />}
-                    onChange={e => props.onSetPreference('find-all-blocks', e.target.checked)}
                 />
                 <Section
                     title={<FormattedMessage
