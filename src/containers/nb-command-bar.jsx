@@ -14,7 +14,10 @@ import {
     openSpriteLibrary
 } from '../reducers/modals.js';
 import {openDebugger} from '../reducers/debugger.js';
-import {activateTab, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX} from '../reducers/editor-tab.js';
+import {
+    activateTab,
+    BLOCKS_TAB_INDEX, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX
+} from '../reducers/editor-tab.js';
 import {commandMessages} from '../lib/nb-command-manager-hoc.jsx';
 import downloadBlob from '../lib/download-blob.js';
 import {BLOCK_COLOR_CATEGORIES, loadBlockColors} from '../lib/block-color-persistence.js';
@@ -272,6 +275,9 @@ class CommandBar extends React.Component {
         const getCategoryColor = c => blockColors[c] || BLOCK_COLOR_CATEGORIES.find(i => i.colorId === c)?.default;
         
         switch (this.props.activeTabIndex || 0) {
+        case (BLOCKS_TAB_INDEX):
+            theJuice.push(...groupBlocks(this.getBlocks()).values());
+            break;
         case (COSTUMES_TAB_INDEX):
             theJuice.push(...target.getCostumes().map((c, i) => ({
                 message: c.name,
@@ -295,9 +301,6 @@ class CommandBar extends React.Component {
                 disableClose: true,
                 color: getCategoryColor('assets')
             })));
-            break;
-        default:
-            theJuice.push(...groupBlocks(this.getBlocks()).values());
             break;
         }
 
