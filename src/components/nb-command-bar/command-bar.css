@@ -47,7 +47,7 @@
     height: 2rem;
 }
 
-hr {
+.rule {
     margin: 0 auto;
     width: calc(100% - 1rem);
     height: 1px;

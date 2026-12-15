@@ -91,7 +91,7 @@ const CommandBar = ({
                     placeholder={intl.formatMessage(messages.hint)}
                 />
                 {isExpanded && <>
-                    <hr />
+                    <hr className={styles.rule} />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
                             const q = (query.startsWith(commandPrefix) ? query.slice(commandPrefix.length) : query).trimStart();
