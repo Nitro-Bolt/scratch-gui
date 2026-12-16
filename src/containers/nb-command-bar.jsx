@@ -413,7 +413,6 @@ class CommandBar extends React.Component {
                 inputRef={this.inputRef}
                 onClose={this.handleClose}
                 isExpanded={this.state.isExpanded}
-                keybind={this.props.preferences['keybind-open-command-bar']}
             />
         );
     }
