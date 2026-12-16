@@ -68,6 +68,10 @@ const messages = defineMessages({
         id: 'nb.editorSettings.displaySection',
         defaultMessage: 'Display'
     },
+    commandBar: {
+        id: 'nb.editorSettings.commandBar',
+        defaultMessage: 'Command Bar'
+    },
     code: {
         id: 'nb.editorSettings.codeSection',
         defaultMessage: 'Code'
@@ -973,6 +977,36 @@ const EditorSettingsModal = props => {
                         </div>
                     </CollapsibleSetting>
                 </Section>
+            </Box>
+        },
+        {
+            title: messages.commandBar,
+            content: <Box>
+                <Setting
+                    primary={(
+                        <div className={classNames(styles.label, styles.customStageSize)}>
+                            <FormattedMessage
+                                defaultMessage="Command prefix:"
+                                id="nb.editorSettings.commandPrefix"
+                            />
+                            <BufferedInput
+                                value={String(props.preferences['command-prefix'])}
+                                // eslint-disable-next-line react/jsx-no-bind
+                                onSubmit={value => {
+                                    props.onSetPreference('command-prefix', String(value).trim());
+                                }}
+                                type="text"
+                                spellCheck="false"
+                            />
+                        </div>
+                    )}
+                    help={
+                        <FormattedMessage
+                            id="nb.editorSettings.commandPrefixHelp"
+                            defaultMessage="The prefix used to show and run commands from the command bar."
+                        />
+                    }
+                />
             </Box>
         },
         {

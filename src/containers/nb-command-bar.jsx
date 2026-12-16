@@ -86,7 +86,7 @@ class CommandBar extends React.Component {
         });
         window.addEventListener('command://openCommandPalette', () => {
             this.state.inputElement.focus();
-            this.handleQuery('>');
+            this.handleQuery(this.props.preferences['command-prefix']);
         });
     }
     componentDidUpdate (_, prevState) {
@@ -252,9 +252,10 @@ class CommandBar extends React.Component {
 
         const cmds = this.getCommands();
         const search = query.trim().toLowerCase();
+        const prefix = this.props.preferences['command-prefix'];
 
-        if (search.startsWith('>')) {
-            const s = search.slice(1);
+        if (search.startsWith(prefix.toLowerCase())) {
+            const s = search.slice(prefix.length);
             return cmds.filter(cmd => wordSearch(cmd.message, s));
         }
 
@@ -262,9 +263,9 @@ class CommandBar extends React.Component {
         if (search === '') {
             theJuice.push({
                 message: this.format(messages.showCommands),
-                onClick: () => this.handleQuery('>'),
+                onClick: () => this.handleQuery(prefix),
                 keybind: {
-                    key: '>'
+                    key: prefix
                 },
                 disableClose: true
             });
@@ -392,6 +393,7 @@ class CommandBar extends React.Component {
         return (
             <CommandBarComponent
                 query={this.state.query}
+                commandPrefix={this.props.preferences['command-prefix']}
                 onQuery={this.handleQuery}
                 results={this.state.results}
                 carouselIndex={this.state.carouselIndex}

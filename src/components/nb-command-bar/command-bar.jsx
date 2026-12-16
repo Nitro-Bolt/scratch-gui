@@ -29,6 +29,7 @@ Key.propTypes = {
 
 const CommandBar = ({
     query,
+    commandPrefix,
     onClose,
     onKeyDown,
     onQuery,
@@ -93,7 +94,7 @@ const CommandBar = ({
                     <hr />
                     <div className={styles.resultsContainer}>
                         {results.map((result, i) => {
-                            const q = (query.startsWith('>') ? query.slice(1) : query).trimStart();
+                            const q = (query.startsWith(commandPrefix) ? query.slice(commandPrefix.length) : query).trimStart();
                             return (
                                 <button
                                     className={classNames(styles.result, {
@@ -117,12 +118,12 @@ const CommandBar = ({
                                             {result.keybind.ctrl && <Key value="Ctrl" />}
                                             {result.keybind.alt && <Key value="Alt" />}
                                             {result.keybind.shift && <Key value="Shift" />}
-                                            <Key
-                                                value={result.keybind.key.toUpperCase()
+                                            <Key value={result.keybind.key.length > 1 ?
+                                                result.keybind.key
+                                                : result.keybind.key.toUpperCase()
                                                     .replace('ENTER', 'Enter')
                                                     .replace('TAB', 'Tab')
-                                                    .replace(' ', 'Space')}
-                                            />
+                                                    .replace(' ', 'Space')} />
                                         </div>
                                     )}
                                     {result.isThing && selected === i && result.blocks?.length > 1 && (

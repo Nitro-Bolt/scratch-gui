@@ -197,6 +197,7 @@ const GUIComponent = props => {
     }), []);
 
     if (typeof props.preferences['modal-open-animation'] === "undefined") props.onSetPreference('modal-open-animation', true);
+    if (typeof props.preferences['command-prefix'] === "undefined") props.onSetPreference('command-prefix', '>');
 
 
     const tabClassNames = {
