@@ -272,6 +272,8 @@ class MenuBar extends React.Component {
     componentWillUnmount () {
         this.mounted = false;
         document.removeEventListener('keydown', this.handleKeyPress);
+        window.removeEventListener('command://newProject', this.handleClickNew);
+        window.removeEventListener('command://openPackager', this.handleClickPackager);
     }
     async refreshGitMenu (fetchRemotes = false, clearBranches = false) {
         if (typeof window === 'undefined' || !window.Git) return;

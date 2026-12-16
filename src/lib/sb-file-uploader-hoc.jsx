@@ -72,6 +72,7 @@ const SBFileUploaderHOC = function (WrappedComponent) {
             }
         }
         componentWillUnmount () {
+            window.removeEventListener('command://openProject', this.handleStartSelectingFileUpload);
             this.removeFileObjects();
         }
         // step 1: this is where the upload process begins

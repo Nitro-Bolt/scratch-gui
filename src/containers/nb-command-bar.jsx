@@ -61,6 +61,8 @@ class CommandBar extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
+            'handleSearchWorkspace',
+            'handleOpenCommandPalette',
             'handleQuery',
             'handleSelectUp',
             'handleSelectDown',
@@ -80,14 +82,12 @@ class CommandBar extends React.Component {
         };
     }
     componentDidMount () {
-        window.addEventListener('command://searchWorkspace', () => {
-            this.state.inputElement.focus();
-            this.handleQuery('');
-        });
-        window.addEventListener('command://openCommandPalette', () => {
-            this.state.inputElement.focus();
-            this.handleQuery(this.props.preferences['command-prefix']);
-        });
+        window.addEventListener('command://searchWorkspace', this.handleSearchWorkspace);
+        window.addEventListener('command://openCommandPalette', this.handleOpenCommandPalette);
+    }
+    componentWillUnmount () {
+        window.removeEventListener('command://searchWorkspace', this.handleSearchWorkspace);
+        window.removeEventListener('command://openCommandPalette', this.handleOpenCommandPalette);
     }
     componentDidUpdate (_, prevState) {
         const selected = this.state.results[this.state.selected];
@@ -306,6 +306,14 @@ class CommandBar extends React.Component {
         }
 
         return theJuice.filter(item => wordSearch(item.message, search));
+    }
+    handleSearchWorkspace () {
+        this.state.inputElement.focus();
+        this.handleQuery('');
+    }
+    handleOpenCommandPalette () {
+        this.state.inputElement.focus();
+        this.handleQuery(this.props.preferences['command-prefix']);
     }
     handleQuery (query) {
         this.setState({
