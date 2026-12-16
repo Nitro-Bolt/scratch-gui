@@ -16,7 +16,8 @@ import {
 import {openDebugger} from '../reducers/debugger.js';
 import {
     activateTab,
-    BLOCKS_TAB_INDEX, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX
+    BLOCKS_TAB_INDEX, ASSETS_TAB_INDEX, COSTUMES_TAB_INDEX, SOUNDS_TAB_INDEX,
+    VARIABLES_TAB_INDEX
 } from '../reducers/editor-tab.js';
 import {commandMessages} from '../lib/nb-command-manager-hoc.jsx';
 import downloadBlob from '../lib/download-blob.js';
@@ -131,6 +132,13 @@ class CommandBar extends React.Component {
             }
         }
         return blocks.sort((a, b) => a.type.localeCompare(b.type));
+    }
+    getVariables () {
+        const workspace = window.ScratchBlocks.getMainWorkspace();
+        const variables = workspace.getVariablesOfType('');
+        const lists = workspace.getVariablesOfType('list');
+        const tables = workspace.getVariablesOfType('table');
+        return [...variables, ...lists, ...tables];
     }
     getCommands () {
         const fetchedCommands = this.props.getCommands();
@@ -303,6 +311,16 @@ class CommandBar extends React.Component {
                 color: getCategoryColor('assets')
             })));
             break;
+        case (VARIABLES_TAB_INDEX):
+            theJuice.push(...this.getVariables().map((v) => ({
+                message: v.name,
+                onClick: () => window.dispatchEvent(new CustomEvent('nb-select-variable', {detail: v.id_})),
+                color: getCategoryColor(
+                    v.type === 'list' ? 'data_lists'
+                        : v.type === 'table' ? 'data_tables'
+                            : 'data'
+                )
+            })))
         }
 
         return theJuice.filter(item => wordSearch(item.message, search));

@@ -99,7 +99,11 @@ const Variables = ({
             break;
         case 'list':
             final.push(
-                <div key={id} className={classNames(styles.variableItem, styles.listItem)}>
+                <div
+                    key={id}
+                    id={id}
+                    className={classNames(styles.variableItem, styles.listItem)}
+                >
                     <input
                         value={name}
                         onChange={handleOnNameChange}
@@ -121,7 +125,11 @@ const Variables = ({
             break;
         case 'table':
             final.push(
-                <div key={id} className={classNames(styles.variableItem, styles.listItem)}>
+                <div
+                    key={id}
+                    id={id}
+                    className={classNames(styles.variableItem, styles.listItem)}
+                >
                     <input
                         value={name}
                         onChange={handleOnNameChange}
@@ -146,6 +154,7 @@ const Variables = ({
                 <div
                     className={styles.variableItem}
                     key={id}
+                    id={id}
                 >
                     <input
                         value={name}
@@ -221,6 +230,11 @@ const getSelectedClone = (clones, selectedClone, setSelectedClone) => {
 const VariableTab = props => {
     const [selectedClone, setSelectedClone] = React.useState(0);
     const selectedCloneObject = getSelectedClone(props.clones, selectedClone, setSelectedClone);
+
+    window.addEventListener('nb-select-variable', ({ detail }) => {
+        // Ugly solution to focus the variable selected from the search bar
+        document.querySelector(`[id="${detail.replace('\\', '\\\\').replace('\"', '\\\"')}"] > :is(input:last-child, textarea)`)?.focus();
+    })
 
     return (
         <div className={styles.wrapper}>
