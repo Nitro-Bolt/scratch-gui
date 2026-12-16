@@ -286,6 +286,14 @@ export const commandMessages = defineMessages({
         defaultMessage: 'Add Sprite: Upload',
         id: 'nb.commands.uploadSprite'
     },
+    undo: {
+        defaultMessage: 'Undo',
+        id: 'nb.commands.undo'
+    },
+    redo: {
+        defaultMessage: 'Redo',
+        id: 'nb.commands.redo'
+    },
 });
 
 /**

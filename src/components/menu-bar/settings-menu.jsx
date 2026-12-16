@@ -76,7 +76,7 @@ const SettingsMenu = ({
             </MenuSection>
             <MenuSection>
                 <MenuItem
-                    keybind={preferences['keybind-open-editor-settings'] ?? defaultKeybinds['open-editor-settings']}
+                    keybind={commands['openEditorSettings'].defaultKeybind}
                     onClick={onClickSettings}
                 >
                     <div
