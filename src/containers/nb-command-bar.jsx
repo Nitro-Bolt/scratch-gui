@@ -273,7 +273,7 @@ class CommandBar extends React.Component {
         const target = this.props.vm.runtime.getEditingTarget();
         const blockColors = loadBlockColors();
         const getCategoryColor = c => blockColors[c] || BLOCK_COLOR_CATEGORIES.find(i => i.colorId === c)?.default;
-        
+
         switch (this.props.activeTabIndex || 0) {
         case (BLOCKS_TAB_INDEX):
             theJuice.push(...groupBlocks(this.getBlocks()).values());
@@ -342,7 +342,15 @@ class CommandBar extends React.Component {
             });
         }
     }
-    handleKeyDown (event) {
+    handleKeyDown(event) {
+        if (event.key === "Tab") {
+            event.preventDefault();
+            if (event.shiftKey) {
+                this.handleSelectUp();
+            } else {
+                this.handleSelectDown();
+            }
+        }
         if (event.ctrlKey || event.shiftKey || event.altKey) return;
         if (event.key === 'ArrowUp') {
             event.preventDefault();
