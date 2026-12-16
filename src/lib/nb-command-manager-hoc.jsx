@@ -102,6 +102,10 @@ export const commandMessages = defineMessages({
         defaultMessage: 'Editor Settings: Display',
         id: 'nb.commands.editorSettingsDisplay'
     },
+    editorSettingsCommandBar: {
+        defaultMessage: 'Editor Settings: Command Bar',
+        id: 'nb.commands.editorSettingsCommandBar'
+    },
     editorSettingsCode: {
         defaultMessage: 'Editor Settings: Code',
         id: 'nb.commands.editorSettingsCode'
@@ -437,6 +441,10 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     defaultKeybind: null
                 },
                 editorSettingsDisplay: {
+                    category: null,
+                    defaultKeybind: null
+                },
+                editorSettingsCommandBar: {
                     category: null,
                     defaultKeybind: null
                 },
@@ -837,10 +845,11 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         editorSettingsSecurity: () => dispatch(openEditorSettingsModal(1)),
         editorSettingsAddons: () => dispatch(openEditorSettingsModal(2)),
         editorSettingsDisplay: () => dispatch(openEditorSettingsModal(3)),
-        editorSettingsCode: () => dispatch(openEditorSettingsModal(4)),
-        editorSettingsPaint: () => dispatch(openEditorSettingsModal(5)),
-        editorSettingsSound: () => dispatch(openEditorSettingsModal(6)),
-        editorSettingsKeymap: () => dispatch(openEditorSettingsModal(7)),
+        editorSettingsCommandBar: () => dispatch(openEditorSettingsModal(4)),
+        editorSettingsCode: () => dispatch(openEditorSettingsModal(5)),
+        editorSettingsPaint: () => dispatch(openEditorSettingsModal(6)),
+        editorSettingsSound: () => dispatch(openEditorSettingsModal(7)),
+        editorSettingsKeymap: () => dispatch(openEditorSettingsModal(8)),
         openCodeTab: () => dispatch(activateTab(0)),
         openCostumesTab: () => dispatch(activateTab(1)),
         openSoundsTab: () => dispatch(activateTab(2)),

@@ -164,7 +164,7 @@ const mapDispatchToProps = dispatch => ({
         persistTheme(theme);
     },
     onClickSettings: () => {
-        dispatch(openEditorSettingsModal(4));
+        dispatch(openEditorSettingsModal(5));
         dispatch(closeSettingsMenu());
     },
     onOpenMenu: () => dispatch(openBlocksThemeMenu())
