@@ -377,15 +377,15 @@ const NBCommandManagerHOC = function (WrappedComponent) {
 
         getCommands () {
             const commands = {
-                'openBackdropLibrary': {
+                openBackdropLibrary: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'openCostumeLibrary': {
+                openCostumeLibrary: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'openDebugger': {
+                openDebugger: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
@@ -393,7 +393,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'd'
                     }
                 },
-                'openExtensionLibrary': {
+                openExtensionLibrary: {
                     category: 'sprites',
                     defaultKeybind: {
                         ctrl: true,
@@ -401,54 +401,54 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'e'
                     }
                 },
-                'openSoundLibrary': {
+                openSoundLibrary: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'openSpriteLibrary': {
+                openSpriteLibrary: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'openEditorSettings': {
+                openEditorSettings: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: ','
                     }
                 },
-                'editorSettingsGeneral': {
+                editorSettingsGeneral: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsSecurity': {
+                editorSettingsSecurity: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsAddons': {
+                editorSettingsAddons: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsDisplay': {
+                editorSettingsDisplay: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsCode': {
+                editorSettingsCode: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsPaint': {
+                editorSettingsPaint: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsSound': {
+                editorSettingsSound: {
                     category: null,
                     defaultKeybind: null
                 },
-                'editorSettingsKeymap': {
+                editorSettingsKeymap: {
                     category: null,
                     defaultKeybind: null
                 },
-                'openExtensionManager': {
+                openExtensionManager: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
@@ -456,100 +456,100 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'e'
                     }
                 },
-                'openProjectSettings': {
+                openProjectSettings: {
                     category: 'view',
                     defaultKeybind: null
                 },
-                'reloadWindow': {
+                reloadWindow: {
                     category: null,
                     defaultKeybind: {
                         key: 'F5'
                     }
                 },
-                'toggleTurboMode': {
+                toggleTurboMode: {
                     category: 'runtime',
                     defaultKeybind: null
                 },
-                'openRestorePoints': {
+                openRestorePoints: {
                     category: 'view',
                     defaultKeybind: null
                 },
-                'openCustomAccents': {
+                openCustomAccents: {
                     category: 'view',
                     defaultKeybind: null
                 },
-                'openDocs': {
+                openDocs: {
                     category: 'help',
                     defaultKeybind: {
                         key: 'F1'
                     }
                 },
-                'openPackager': {
+                openPackager: {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
                         key: 'Enter'
                     }
                 },
-                'openCodeTab': {
+                openCodeTab: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: '1'
                     }
                 },
-                'openCostumesTab': {
+                openCostumesTab: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: '2'
                     }
                 },
-                'openSoundsTab': {
+                openSoundsTab: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: '3'
                     }
                 },
-                'openAssetsTab': {
+                openAssetsTab: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: '4'
                     }
                 },
-                'openVariablesTab': {
+                openVariablesTab: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: '5'
                     }
                 },
-                'startProject': {
+                startProject: {
                     category: 'runtime',
                     defaultKeybind: null
                 },
-                'pauseProject': {
+                pauseProject: {
                     category: 'runtime',
                     defaultKeybind: null
                 },
-                'resumeProject': {
+                resumeProject: {
                     category: 'runtime',
                     defaultKeybind: null
                 },
-                'stopProject': {
+                stopProject: {
                     category: 'runtime',
                     defaultKeybind: null
                 },
-                'hideStage': {
+                hideStage: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: 'b'
                     }
                 },
-                'newProject': {
+                newProject: {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
@@ -557,7 +557,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'n'
                     }
                 },
-                'newWindow': {
+                newWindow: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
@@ -565,55 +565,55 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'n'
                     }
                 },
-                'peekAtWorkspace': {
+                peekAtWorkspace: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
                         key: ' '
                     }
                 },
-                'blocklyZoomIn': {
+                blocklyZoomIn: {
                     category: 'code',
                     defaultKeybind: {
                         ctrl: true,
                         key: '='
                     }
                 },
-                'blocklyZoomOut': {
+                blocklyZoomOut: {
                     category: 'code',
                     defaultKeybind: {
                         ctrl: true,
                         key: '-'
                     }
                 },
-                'blocklyCreateComment': {
+                blocklyCreateComment: {
                     category: 'code',
                     defaultKeybind: {
                         ctrl: true,
                         key: '/'
                     }
                 },
-                'blocklyCreateGroup': {
+                blocklyCreateGroup: {
                     category: 'code',
                     defaultKeybind: {
                         ctrl: true,
                         key: 'g'
                     }
                 },
-                'projectFullScreen': {
+                projectFullScreen: {
                     category: 'view',
                     defaultKeybind: {
                         key: 'F11'
                     }
                 },
-                'searchWorkspace': {
+                searchWorkspace: {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
                         key: 'f'
                     }
                 },
-                'openCommandPalette': {
+                openCommandPalette: {
                     category: 'view',
                     defaultKeybind: {
                         ctrl: true,
@@ -621,45 +621,45 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         key: 'm'
                     }
                 },
-                'openProject': {
+                openProject: {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
                         key: 'o'
                     }
                 },
-                'saveProject': {
+                saveProject: {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
                         key: 's'
                     }
                 },
-                'sendFeedback': {
+                sendFeedback: {
                     category: 'help',
                     defaultKeybind: null
                 },
-                'openPrivacy': {
+                openPrivacy: {
                     category: 'help',
                     defaultKeybind: null
                 },
-                'openCredits': {
+                openCredits: {
                     category: 'help',
                     defaultKeybind: null
                 },
-                'recordSound': {
+                recordSound: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'paintSprite': {
+                paintSprite: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'surpriseSprite': {
+                surpriseSprite: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
-                'uploadSprite': {
+                uploadSprite: {
                     category: 'sprites',
                     defaultKeybind: null
                 },
