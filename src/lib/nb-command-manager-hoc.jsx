@@ -274,6 +274,18 @@ export const commandMessages = defineMessages({
         defaultMessage: 'Add Sound: Record',
         id: 'nb.commands.recordSound'
     },
+    paintSprite: {
+        defaultMessage: 'Add Sprite: Paint',
+        id: 'nb.commands.paintSprite'
+    },
+    surpriseSprite: {
+        defaultMessage: 'Add Sprite: Surprise',
+        id: 'nb.commands.surpriseSprite'
+    },
+    uploadSprite: {
+        defaultMessage: 'Add Sprite: Upload',
+        id: 'nb.commands.uploadSprite'
+    },
 });
 
 /**
@@ -636,6 +648,18 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     defaultKeybind: null
                 },
                 'recordSound': {
+                    category: 'sprites',
+                    defaultKeybind: null
+                },
+                'paintSprite': {
+                    category: 'sprites',
+                    defaultKeybind: null
+                },
+                'surpriseSprite': {
+                    category: 'sprites',
+                    defaultKeybind: null
+                },
+                'uploadSprite': {
                     category: 'sprites',
                     defaultKeybind: null
                 },
