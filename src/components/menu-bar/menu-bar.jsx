@@ -258,10 +258,10 @@ class MenuBar extends React.Component {
     }
     componentDidMount () {
         this.mounted = true;
-        document.addEventListener('keydown', this.handleKeyPress);
         this.refreshGitMenu();
 
         window.addEventListener('command://newProject', this.handleClickNew);
+        window.addEventListener('command://saveProject', this.handleClickSave);
         window.addEventListener('command://openPackager', this.handleClickPackager);
     }
     componentDidUpdate (prevProps) {
@@ -271,8 +271,8 @@ class MenuBar extends React.Component {
     }
     componentWillUnmount () {
         this.mounted = false;
-        document.removeEventListener('keydown', this.handleKeyPress);
         window.removeEventListener('command://newProject', this.handleClickNew);
+        window.removeEventListener('command://saveProject', this.handleClickSave);
         window.removeEventListener('command://openPackager', this.handleClickPackager);
     }
     async refreshGitMenu (fetchRemotes = false, clearBranches = false) {

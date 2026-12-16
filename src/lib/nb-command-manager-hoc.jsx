@@ -853,7 +853,6 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         openCustomAccents: () => dispatch(openCustomAccentModal()),
         onClickGitBranch: () => dispatch(openGitBranchMenu()),
         peekAtWorkspace: () => dispatch(togglePeekAtWorkspace()),
-        saveProject: () => dispatch(manualUpdateProject()),
         recordSound: () => {
             dispatch(activateTab(2));
             dispatch(openSoundRecorder());
