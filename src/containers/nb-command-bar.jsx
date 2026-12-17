@@ -155,7 +155,7 @@ class CommandBar extends React.Component {
                 keybind: this.props.preferences[`keybind-${commandId}`] ?? command.defaultKeybind
             });
         }
-        for (const sprite of [...Object.values(this.props.sprites), this.props.stage]) {
+        for (const sprite of Object.values(this.props.sprites)) {
             const values = {name: sprite.name};
             commands.push(...[
                 {
