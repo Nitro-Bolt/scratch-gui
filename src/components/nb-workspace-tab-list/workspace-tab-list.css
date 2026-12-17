@@ -50,6 +50,7 @@
     color: $text-primary;
     width: calc($space * 30);
     height: calc($space * 35);
+    padding-bottom: calc($space * 3.5);
     box-shadow: 0 calc($space / 2) $space #0000003b;
 }
 
@@ -149,6 +150,17 @@
     line-height: 0;
     height: calc($space * 2.5);
     transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.new-button::before {
+    content: "";
+    width: calc(100% + 2px);
+    height: $space;
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: -1px;
+    background-image: linear-gradient(transparent, $ui-white);
+    pointer-events: none;
 }
 
 .new-button:hover,
