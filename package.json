@@ -142,9 +142,6 @@
       "core-js",
       "es5-ext",
       "scratch-l10n"
-    ],
-    "overrides": {
-      "scratch-vm": "link:../scratch-vm"
-    }
+    ]
   }
 }
