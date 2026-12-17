@@ -66,6 +66,11 @@
     box-shadow: -1px -1px 0 $ui-black-transparent;
 }
 
+[dir="rtl"] .list-container::before {
+    right: unset;
+    left: calc($space * 2.5);
+}
+
 [dir="rtl"] .list-container {
     right: unset;
     left: $space;
