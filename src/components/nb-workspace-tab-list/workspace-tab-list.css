@@ -22,6 +22,10 @@
     font-size: calc($space * 1.6);
 }
 
+.popout:hover {
+    background-color: $ui-secondary;
+}
+
 [dir="rtl"] .popout {
     right: unset;
     left: $space;
@@ -38,7 +42,7 @@
 
 .list-container {
     position: absolute;
-    top: calc($space * 5);
+    top: calc($space * 5.5);
     right: $space;
     border: 1px solid $ui-black-transparent;
     border-radius: $space;
@@ -47,6 +51,18 @@
     width: calc($space * 30);
     height: calc($space * 35);
     box-shadow: 0 calc($space / 2) $space #0000003b;
+}
+
+.list-container::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    rotate: 45deg;
+    background: inherit;
+    position: absolute;
+    top: -5px;
+    right: calc($space * 2.5);
+    box-shadow: -1px -1px 0 $ui-black-transparent;
 }
 
 [dir="rtl"] .list-container {
@@ -130,6 +146,8 @@
     white-space: nowrap;
     user-select: none;
     cursor: pointer;
+    line-height: 0;
+    height: calc($space * 2.5);
     transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
