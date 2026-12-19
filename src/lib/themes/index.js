@@ -75,7 +75,6 @@ const BLOCKS_MAP = {
         useForStage: false
     },
     [BLOCKS_CUSTOM]: {
-        // to be filled by editor-theme3 addon
         blocksMediaFolder: 'blocks-media/default',
         blockSvgTheme: BLOCK_THEME_DEFAULT,
         colors: blocksThree.blockColors,
