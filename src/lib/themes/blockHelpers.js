@@ -43,6 +43,7 @@ const injectExtensionCategoryTheme = (dynamicBlockXML, theme) => {
         if (usesCustomColors) {
             if (theme.blocks === BLOCKS_CUSTOM) return extension;
             const converters = theme.getCustomExtensionColors();
+            if (!converters.categoryIconBackground) return extension;
             dom.documentElement.setAttribute('colour', converters.categoryIconBackground(primaryColor));
             dom.documentElement.setAttribute('secondaryColour', converters.categoryIconBorder(primaryColor));
         } else {
@@ -102,6 +103,7 @@ const injectExtensionBlockTheme = (blockInfoJson, theme) => {
     if (!blockInfoJson.extensions?.includes('default_extension_colors')) {
         if (theme.blocks === BLOCKS_CUSTOM) return blockInfoJson;
         const converters = theme.getCustomExtensionColors();
+        if (!converters.primary) return blockInfoJson;
         return {
             ...blockInfoJson,
             colour: converters.primary(blockInfoJson.colour),

@@ -186,6 +186,7 @@ class Blocks extends React.Component {
         this.ScratchBlocks.Procedures.externalProcedureDefCallback = this.props.onActivateCustomProcedures;
         this.ScratchBlocks.ScratchMsgs.setLocale(this.props.locale);
         this.ScratchBlocks.LABEL_CONTRAST_THRESHOLD = this.getLabelContrastThreshold();
+        this.ScratchBlocks.BlockSvg.setTheme(this.props.theme.getBlockSvgTheme());
         const customColourConverters = this.props.theme.getCustomExtensionColors();
         this.ScratchBlocks.CustomBlockColourTransform = customColourConverters.primary ? primary => [
             customColourConverters.primary(primary),

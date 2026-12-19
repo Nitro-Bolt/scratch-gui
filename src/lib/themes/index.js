@@ -43,10 +43,16 @@ const BLOCKS_DARK = 'dark';
 const BLOCKS_HIGH_CONTRAST = 'high-contrast';
 const BLOCKS_CUSTOM = 'custom';
 const BLOCKS_DEFAULT = BLOCKS_THREE;
+
+const BLOCK_THEME_DEFAULT = 'Default';
+const BLOCK_THEME_DARK = 'Dark';
+const BLOCK_THEME_HIGH_CONTRAST = 'HighContrast';
+
 const defaultBlockColors = blocksThree.blockColors;
 const BLOCKS_MAP = {
     [BLOCKS_THREE]: {
         blocksMediaFolder: 'blocks-media/default',
+        blockSvgTheme: BLOCK_THEME_DEFAULT,
         colors: blocksThree.blockColors,
         extensions: blocksThree.extensions,
         customExtensionColors: {},
@@ -54,13 +60,15 @@ const BLOCKS_MAP = {
     },
     [BLOCKS_HIGH_CONTRAST]: {
         blocksMediaFolder: 'blocks-media/high-contrast',
+        blockSvgTheme: BLOCK_THEME_HIGH_CONTRAST,
         colors: defaultsDeep({}, blocksHighContrast.blockColors, defaultBlockColors),
         extensions: blocksHighContrast.extensions,
         customExtensionColors: blocksHighContrast.customExtensionColors,
-        useForStage: true
+        useForStage: false
     },
     [BLOCKS_DARK]: {
         blocksMediaFolder: 'blocks-media/default',
+        blockSvgTheme: BLOCK_THEME_DARK,
         colors: defaultsDeep({}, blocksDark.blockColors, defaultBlockColors),
         extensions: blocksDark.extensions,
         customExtensionColors: blocksDark.customExtensionColors,
@@ -69,6 +77,7 @@ const BLOCKS_MAP = {
     [BLOCKS_CUSTOM]: {
         // to be filled by editor-theme3 addon
         blocksMediaFolder: 'blocks-media/default',
+        blockSvgTheme: BLOCK_THEME_DEFAULT,
         colors: blocksThree.blockColors,
         extensions: {},
         customExtensionColors: {},
@@ -109,6 +118,10 @@ class Theme {
 
     getBlocksMediaFolder () {
         return BLOCKS_MAP[this.blocks].blocksMediaFolder;
+    }
+
+    getBlockSvgTheme () {
+        return BLOCKS_MAP[this.blocks].blockSvgTheme;
     }
 
     getGuiColors () {
