@@ -1,7 +1,6 @@
 import {
-    BLOCKS_MAP,
-    BLOCKS_CUSTOM,
-    defaultBlockColors
+    defaultBlockColors,
+    setCustomBlockColors
 } from './themes/index.js';
 
 export const BLOCK_COLORS_STORAGE_KEY = 'nb:blockColors';
@@ -74,8 +73,23 @@ export const buildBlockColorMap = overrides => {
     return colors;
 };
 
+export const buildCustomBlockColors = overrides => {
+    const colors = {};
+    for (const cat of BLOCK_COLOR_CATEGORIES) {
+        const primary = overrides[cat.colorId];
+        if (!primary) continue;
+        colors[cat.colorId] = {
+            primary,
+            secondary: multiplyColor(primary, 0.9),
+            tertiary: multiplyColor(primary, 0.8),
+            quaternary: multiplyColor(primary, 0.8)
+        };
+    }
+    return colors;
+};
+
 export const applyBlockColors = overrides => {
-    BLOCKS_MAP[BLOCKS_CUSTOM].colors = buildBlockColorMap(overrides);
+    setCustomBlockColors(buildCustomBlockColors(overrides));
 };
 
 applyBlockColors(loadBlockColors());

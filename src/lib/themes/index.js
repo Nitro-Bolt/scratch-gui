@@ -85,6 +85,11 @@ const BLOCKS_MAP = {
     }
 };
 
+let customBlockColors = {};
+const setCustomBlockColors = colors => {
+    customBlockColors = colors || {};
+};
+
 let themeObjectsCreated = 0;
 
 class Theme {
@@ -143,6 +148,7 @@ class Theme {
     getBlockColors () {
         return defaultsDeep(
             {},
+            customBlockColors,
             Object.hasOwn(this.accent, 'primaryColor') ?
                 ACCENT_MAP[ACCENT_CUSTOM].getBlockColors(
                     this.accent.primaryColor,
@@ -177,6 +183,7 @@ class Theme {
 export {
     Theme,
     defaultBlockColors,
+    setCustomBlockColors,
 
     ACCENT_ORANGE,
     ACCENT_RED,
