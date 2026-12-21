@@ -19,9 +19,9 @@ import { openBackdropLibrary,
 } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
-import { manualUpdateProject } from '../reducers/project-state.js';
 import isScratchDesktop from './isScratchDesktop.js';
 import { openGitBranchMenu } from '../reducers/menus.js';
+import { setFullScreen } from '../reducers/mode.js';
 
 /**
  * @typedef {Object} Keybind
@@ -866,6 +866,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
             dispatch(activateTab(2));
             dispatch(openSoundRecorder());
         },
+        projectFullScreen: () => dispatch(setFullScreen(true))
     });
 
     return connect(
