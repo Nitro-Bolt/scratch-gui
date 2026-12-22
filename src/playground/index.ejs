@@ -66,12 +66,13 @@
         justify-content: center;
         text-align: center;
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background-color: #e9f1fc;
       }
       .splash-screen[hidden] {
         display: none;
       }
       .splash-screen[data-theme="dark"] {
-        background-color: #333;
+        background-color: #111;
         color: white;
       }
       .splash-screen > * {
@@ -87,6 +88,9 @@
         border-color: currentColor transparent currentColor transparent;
         animation: splash-spinner 1.2s linear infinite;
       }
+      :has(> .splash-error-title:not([hidden])) .splash-spinner:after {
+        display: none;
+      }
       @keyframes splash-spinner {
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
@@ -98,7 +102,16 @@
         color: inherit;
       }
       .splash-errors {
+        white-space: pre-wrap;
         font-family: monospace;
+        font-size: 1.1em;
+        background-color: #1e1e1e;
+        padding: 0.5em;
+        border-radius: 0.5em;
+        border: 1px solid #ffffff26;
+        text-align: start;
+        max-height: 15rem;
+        overflow: auto;
       }
       .splash-error-list {
         white-space: pre-wrap;
@@ -174,15 +187,10 @@
 
         var splash = document.querySelector('.spash-waiting-for-js');
         splash.setAttribute('data-theme', theme);
-        if (theme !== 'dark') {
-          <% if (htmlWebpackPlugin.options.isEditor) { %>
-            splash.style.backgroundColor = accent;
-            splash.style.color = 'white';
-          <% } else { %>
-            splash.style.color = accent;
-          <% } %>
-        }
         splash.hidden = false;
+
+        var splashSpinner = document.querySelector('.splash-spinner');
+        splashSpinner.style.color = accent;
 
         var splashErrorTitle = document.querySelector('.splash-error-title');
         var splashError = document.querySelector('.splash-errors');

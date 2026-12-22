@@ -53,9 +53,15 @@ class TargetPane extends React.Component {
     }
     componentDidMount () {
         this.props.vm.addListener('BLOCK_DRAG_END', this.handleBlockDragEnd);
+        window.addEventListener('command://paintSprite', this.handlePaintSpriteClick);
+        window.addEventListener('command://surpriseSprite', this.handleSurpriseSpriteClick);
+        window.addEventListener('command://uploadSprite', this.handleFileUploadClick);
     }
     componentWillUnmount () {
         this.props.vm.removeListener('BLOCK_DRAG_END', this.handleBlockDragEnd);
+        window.removeEventListener('command://paintSprite', this.handlePaintSpriteClick);
+        window.removeEventListener('command://surpriseSprite', this.handleSurpriseSpriteClick);
+        window.removeEventListener('command://uploadSprite', this.handleFileUploadClick);
     }
     handleChangeSpriteDirection (direction) {
         this.props.vm.postSpriteInfo({direction});

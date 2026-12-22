@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
 import {FormattedMessage} from 'react-intl';
-import { defaultKeybinds } from '../../lib/nb-keybinds';
 import deleteIcon from './delete.svg';
 import resetIcon from './reset.svg';
 import styles from './key-input.css';
@@ -91,9 +90,11 @@ class KeyInput extends React.Component {
     }
 
     handleReset () {
-        const shortcut = new KeybindClass(defaultKeybinds[this.props.shortcutId]);
-        this.setState({shortcut});
-        this.props.onChange(shortcut);
+        this.props.onChange(null);
+        setTimeout(() => {
+            const shortcut = new KeybindClass(this.props.default ?? { disabled: true });
+            this.setState({shortcut});
+        }, 1);
     }
 
     handleBlur () {

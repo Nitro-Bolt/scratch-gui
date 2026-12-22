@@ -39,6 +39,7 @@ import dropdownCaret from '../dropdown-caret.svg';
 import FancyColorPicker from '../nb-fancy-color-picker/color-picker.jsx';
 import DeleteButton from '../delete-button/delete-button.jsx';
 import {BLOCK_SHAPE_PRESETS, getBlockShape} from '../../lib/nb-custom-block-shape';
+import { commandMessages } from '../../lib/nb-command-manager-hoc.jsx';
 
 const messages = defineMessages({
     title: {
@@ -66,6 +67,10 @@ const messages = defineMessages({
     display: {
         id: 'nb.editorSettings.displaySection',
         defaultMessage: 'Display'
+    },
+    commandBar: {
+        id: 'nb.editorSettings.commandBar',
+        defaultMessage: 'Command Bar'
     },
     code: {
         id: 'nb.editorSettings.codeSection',
@@ -100,8 +105,8 @@ const messages = defineMessages({
         defaultMessage: 'Toggle whether Bitmap file uploads in the paint editor are doubled or not, and change how it displays their sizes.'
     },
     keymap: {
-        id: 'nb.editorSettings.keymapSection',
-        defaultMessage: 'Keymap'
+        id: 'nb.editorSettings.keybindSection',
+        defaultMessage: 'Keybinds'
     },
     visibleTabs: {
         id: 'nb.editorSettings.visibleTabs',
@@ -437,7 +442,8 @@ const KeybindSetting = ({
     help,
     onSetPreference,
     preferences,
-    shortcutId
+    shortcutId,
+    commandShortcut
 }) => {
     return (
         <Box className={styles.keySetting}>
@@ -451,8 +457,9 @@ const KeybindSetting = ({
                 </>}
             </div>
             <KeyInput
-                onChange={shortcut => onSetPreference(`keybind-${shortcutId}`, !shortcut.disabled ? shortcut.toJSON() : {disabled: true})}
-                shortcut={preferences[`keybind-${shortcutId}`] ?? defaultKeybinds[shortcutId]}
+                onChange={shortcut => {console.log(shortcut);onSetPreference(`keybind-${shortcutId}`, shortcut ? shortcut.toJSON?.() ?? { disabled: true } : null)}}
+                shortcut={preferences[`keybind-${shortcutId}`] ?? commandShortcut ?? defaultKeybinds[shortcutId]}
+                default={commandShortcut ?? defaultKeybinds[shortcutId]}
                 shortcutId={shortcutId}
             />
         </Box>
@@ -541,6 +548,8 @@ const EditorSettingsModal = props => {
     const handleApplyBlockShapePreset = preset => {
         props.onSetPreference('block-shape', preset.values);
     };
+
+    const commands = props.getCommands();
 
     const sections = [
         {
@@ -961,6 +970,62 @@ const EditorSettingsModal = props => {
                         </button>
                         </div>
                     </CollapsibleSetting>
+                </Section>
+            </Box>
+        },
+        {
+            title: messages.commandBar,
+            content: <Box>
+                <Section
+                    title={<FormattedMessage
+                        id="nb.editorSettings.commandBarSearch"
+                        defaultMessage="Search"
+                    />}
+                >
+                    <BooleanSetting
+                        value={!!props.preferences['find-all-blocks']}
+                        label={<FormattedMessage
+                            id="nb.editorSettings.findAllBlocks"
+                            defaultMessage="Search bar finds all blocks"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.editorSettings.findAllBlocksHelp"
+                            defaultMessage="Makes the search bar look for every block in the workspace rather than just hats and data blocks."
+                        />}
+                        onChange={e => props.onSetPreference('find-all-blocks', e.target.checked)}
+                    />
+                </Section>
+                <Section
+                    title={<FormattedMessage
+                        id="nb.editorSettings.commandBarCommands"
+                        defaultMessage="Commands"
+                    />}
+                >
+                    <Setting
+                        primary={(
+                            <div className={classNames(styles.label, styles.customStageSize)}>
+                                <FormattedMessage
+                                    defaultMessage="Command prefix:"
+                                    id="nb.editorSettings.commandPrefix"
+                                />
+                                <BufferedInput
+                                    value={String(props.preferences['command-prefix'])}
+                                    // eslint-disable-next-line react/jsx-no-bind
+                                    onSubmit={value => {
+                                        props.onSetPreference('command-prefix', String(value).trim());
+                                    }}
+                                    type="text"
+                                    spellCheck="false"
+                                />
+                            </div>
+                        )}
+                        help={
+                            <FormattedMessage
+                                id="nb.editorSettings.commandPrefixHelp"
+                                defaultMessage="The prefix used to show and run commands from the command bar."
+                            />
+                        }
+                    />
                 </Section>
             </Box>
         },
@@ -1632,491 +1697,133 @@ const EditorSettingsModal = props => {
         {
             title: messages.keymap,
             content: <Box>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.popups"
-                        defaultMessage="Popups"
+                {Object.keys(commands).sort((a, b) => props.intl.formatMessage(commandMessages[a]) > props.intl.formatMessage(commandMessages[b])).map((commandId) => (
+                    <KeybindSetting
+                        name={props.intl.formatMessage(commandMessages[commandId])}
+                        onSetPreference={props.onSetPreference}
+                        preferences={props.preferences}
+                        shortcutId={commandId}
+                        commandShortcut={commands[commandId].defaultKeybind}
+                        key={commandId}
+                    />
+                ))}
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Select"
+                        id="nb.editorSettings.keymap.paintSelect"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open backpack"
-                            id="nb.editorSettings.keymap.openBackpack"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-backpack"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open debugger"
-                            id="nb.editorSettings.keymap.openDebugger"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-debugger"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open editor settings"
-                            id="nb.editorSettings.keymap.openEditorSettings"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-editor-settings"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open extension catalog"
-                            id="nb.editorSettings.keymap.openExtensions"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-extensions"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open extension manager"
-                            id="nb.editorSettings.keymap.openExtensionManager"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-extension-manager"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open source control"
-                            id="nb.editorSettings.keymap.openSourceControl"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-source-control"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open project settings"
-                            id="nb.editorSettings.keymap.openProjectSettings"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-project-settings"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Peek at workspace"
-                            id="nb.editorSettings.keymap.peekAtWorkspace"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="peek-at-workspace"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.file"
-                        defaultMessage="File"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-select"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Reshape"
+                        id="nb.editorSettings.keymap.paintReshape"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="New project"
-                            id="nb.editorSettings.keymap.newProject"
-                        />}
-                        help={notScratchDesktop() && <FormattedMessage
-                            defaultMessage="For security reasons, Ctrl+N cannot be used in browsers."
-                            id="nb.editorSettings.keymap.newProjectHelp"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="new-project"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="New window"
-                            id="nb.editorSettings.keymap.newWindow"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="new-window"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open project"
-                            id="nb.editorSettings.keymap.openProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-project"
-                    />
-                    {isScratchDesktop() && <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Open Git project"
-                            id="nb.editorSettings.keymap.openGitProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="open-git-project"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-reshape"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Brush"
+                        id="nb.editorSettings.keymap.paintBrush"
                     />}
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Save project"
-                            id="nb.editorSettings.keymap.save"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="save"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Package project"
-                            id="nb.editorSettings.keymap.packageProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="package-project"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.projectControls"
-                        defaultMessage="Project Controls"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-brush"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Pen"
+                        id="nb.editorSettings.keymap.paintPen"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Start project"
-                            id="nb.editorSettings.keymap.startProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="start-project"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Pause project"
-                            id="nb.editorSettings.keymap.pauseProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="pause-project"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Step through project"
-                            id="nb.editorSettings.keymap.stepProject"
-                        />}
-                        help={<FormattedMessage
-                            defaultMessage="Only available with the compiler disabled."
-                            id="nb.editorSettings.keymap.stepProjectHelp"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="step-project"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Stop project"
-                            id="nb.editorSettings.keymap.stopProject"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="stop-project"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Toggle project full screen"
-                            id="nb.editorSettings.keymap.projectFullScreen"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="project-full-screen"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.sprites"
-                        defaultMessage="Sprites"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-pen"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Eraser"
+                        id="nb.editorSettings.keymap.paintEraser"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Change sprite name"
-                            id="nb.editorSettings.keymap.changeSpriteName"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="change-sprite-name"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Toggle sprite visibility"
-                            id="nb.editorSettings.keymap.spriteVisibility"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="toggle-sprite-visibility"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.spritePane"
-                        defaultMessage="Sprite Pane"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-eraser"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Fill"
+                        id="nb.editorSettings.keymap.paintFill"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Toggle stage and sprite pane visibility"
-                            id="nb.editorSettings.keymap.stageAndSpritePaneVisibility"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="hide-stage"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.utils"
-                        defaultMessage="Utilities"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-fill"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Text"
+                        id="nb.editorSettings.keymap.paintText"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Undo"
-                            id="nb.editorSettings.keymap.undo"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="undo"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Redo"
-                            id="nb.editorSettings.keymap.redo"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="redo"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.tabs"
-                        defaultMessage="Tabs"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-text"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Line"
+                        id="nb.editorSettings.keymap.paintLine"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Code tab"
-                            id="nb.editorSettings.keymap.codeTab"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="tab-code"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Costumes tab"
-                            id="nb.editorSettings.keymap.costumesTab"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="tab-costumes"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Sounds tab"
-                            id="nb.editorSettings.keymap.soundsTab"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="tab-sounds"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Assets tab"
-                            id="nb.editorSettings.keymap.assetsTab"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="tab-assets"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Variables tab"
-                            id="nb.editorSettings.keymap.variablesTab"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="tab-variables"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.blockEditor"
-                        defaultMessage="Block Editor"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-line"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Oval"
+                        id="nb.editorSettings.keymap.paintOval"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Create comment"
-                            id="nb.editorSettings.keymap.createComment"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="create-comment"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Create group"
-                            id="nb.editorSettings.keymap.createGroup"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="create-group"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Zoom in"
-                            id="nb.editorSettings.keymap.blockZoomIn"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="block-zoom-in"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Zoom out"
-                            id="nb.editorSettings.keymap.blockZoomOut"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="block-zoom-out"
-                    />
-                </Section>
-                <Section
-                    title={<FormattedMessage
-                        id="nb.editorSettings.keymap.costumeEditor"
-                        defaultMessage="Paint"
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-oval"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Effect"
+                        id="nb.editorSettings.keymap.paintEffect"
                     />}
-                >
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Select"
-                            id="nb.editorSettings.keymap.paintSelect"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-select"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Reshape"
-                            id="nb.editorSettings.keymap.paintReshape"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-reshape"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Brush"
-                            id="nb.editorSettings.keymap.paintBrush"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-brush"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Pen"
-                            id="nb.editorSettings.keymap.paintPen"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-pen"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Eraser"
-                            id="nb.editorSettings.keymap.paintEraser"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-eraser"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Fill"
-                            id="nb.editorSettings.keymap.paintFill"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-fill"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Text"
-                            id="nb.editorSettings.keymap.paintText"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-text"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Line"
-                            id="nb.editorSettings.keymap.paintLine"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-line"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Oval"
-                            id="nb.editorSettings.keymap.paintOval"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-oval"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Effect"
-                            id="nb.editorSettings.keymap.paintEffect"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-effect"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Polygon/Rect"
-                            id="nb.editorSettings.keymap.paintPolygon"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-polygon"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Group"
-                            id="nb.editorSettings.keymap.paintGroup"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-group"
-                    />
-                    <KeybindSetting
-                        name={<FormattedMessage
-                            defaultMessage="Ungroup"
-                            id="nb.editorSettings.keymap.paintUngroup"
-                        />}
-                        onSetPreference={props.onSetPreference}
-                        preferences={props.preferences}
-                        shortcutId="paint-ungroup"
-                    />
-                </Section>
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-effect"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Polygon/Rect"
+                        id="nb.editorSettings.keymap.paintPolygon"
+                    />}
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-polygon"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Group"
+                        id="nb.editorSettings.keymap.paintGroup"
+                    />}
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-group"
+                />
+                <KeybindSetting
+                    name={<FormattedMessage
+                        defaultMessage="Ungroup"
+                        id="nb.editorSettings.keymap.paintUngroup"
+                    />}
+                    onSetPreference={props.onSetPreference}
+                    preferences={props.preferences}
+                    shortcutId="paint-ungroup"
+                />
             </Box>
         }
     ];

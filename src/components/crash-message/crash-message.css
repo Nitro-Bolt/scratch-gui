@@ -3,17 +3,20 @@
 @import "../../css/typography.css";
 
 .crash-wrapper {
-    background-color: $menu-bar-background;
-    width: 100%;
-    height: 100%;
+    background-color: $ui-primary;
+    width: 100vw;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 .body {
     width: 50%;
-    color: white;
     text-align: center;
+    background-color: $ui-secondary;
+    border: 1px solid $ui-black-transparent;
+    border-radius: 0.5rem;
+    padding: 1.5rem 2rem;
 }
 
 /* scratch-www was overriding the colors */
@@ -21,14 +24,18 @@
     color: inherit;
 }
 
+.body p:not(.header) {
+    margin: 1em 0;
+}
+
 .reloadButton {
-    border: 1px solid $motion-primary;
+    border: 1px solid $ui-black-transparent;
     border-radius: 0.25rem;
     padding: 0.5rem 2rem;
-    background: white;
-    color: $motion-primary;
+    background: $ui-tertiary;
     font-weight: bold;
     font-size: 0.875rem;
+    margin-top: 1em;
     cursor: pointer;
 }
 
@@ -39,4 +46,12 @@
 .error-message {
     white-space: pre-wrap;
     font-family: monospace;
+    font-size: 1.1em;
+    background-color: $ui-tertiary;
+    padding: 0.5em;
+    border-radius: 0.5em;
+    border: 1px solid $ui-black-transparent;
+    text-align: start;
+    max-height: 15rem;
+    overflow: auto;
 }

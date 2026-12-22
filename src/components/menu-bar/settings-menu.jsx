@@ -25,6 +25,7 @@ import { defaultKeybinds } from '../../lib/nb-keybinds.js';
 const SettingsMenu = ({
     canChangeLanguage,
     canChangeTheme,
+    commands,
     isRtl,
     onClickDesktopSettings,
     onClickSettings,
@@ -68,14 +69,14 @@ const SettingsMenu = ({
                     <React.Fragment>
                         <TWGuiThemeMenu />
                         <TWBlocksThemeMenu onClickSettings={onClickSettings} />
-                        <TWAccentThemeMenu />
+                        <TWAccentThemeMenu keybind={commands['openCustomAccents'].defaultKeybind} />
                     </React.Fragment>
                 )}
                 {onClickDesktopSettings && <TWDesktopSettings onClick={onClickDesktopSettings} />}
             </MenuSection>
             <MenuSection>
                 <MenuItem
-                    keybind={preferences['keybind-open-editor-settings'] ?? defaultKeybinds['open-editor-settings']}
+                    keybind={commands['openEditorSettings'].defaultKeybind}
                     onClick={onClickSettings}
                 >
                     <div

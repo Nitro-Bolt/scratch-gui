@@ -43,6 +43,7 @@ import NBGitProjectManager from '../../containers/nb-git-project-manager.jsx';
 import NBInspectBlockModal from '../../containers/nb-inspect-block-modal.jsx';
 import NBInspectThreadModal from '../../containers/nb-inspect-thread-modal.jsx';
 import NBEffectParamsModal from '../../containers/nb-effect-params-modal.jsx';
+import NBCommandBar from "../../containers/nb-command-bar.jsx"
 import TWRestorePointManager from '../../containers/tw-restore-point-manager.jsx';
 import TWFontsModal from '../../containers/tw-fonts-modal.jsx';
 import TWUnknownPlatformModal from '../../containers/tw-unknown-platform-modal.jsx';
@@ -60,8 +61,6 @@ import costumesIcon from '!../../lib/tw-recolor/build!./icon--costumes.svg';
 import soundsIcon from '!../../lib/tw-recolor/build!./icon--sounds.svg';
 import assetsIcon from '!../../lib/tw-recolor/build!./icon--assets.svg';
 import variablesIcon from '!../../lib/tw-recolor/build!./icon--variables.svg';
-
-import {defaultKeybinds, keybindTooltip, registerKeybind} from '../../lib/nb-keybinds.js';
 
 const messages = defineMessages({
     addExtension: {
@@ -117,6 +116,7 @@ const GUIComponent = props => {
         customStageSize,
         debuggerVisible,
         enableCommunity,
+        getCommands,
         intl,
         isCreating,
         isEmbedded,
@@ -197,6 +197,7 @@ const GUIComponent = props => {
     }), []);
 
     if (typeof props.preferences['modal-open-animation'] === "undefined") props.onSetPreference('modal-open-animation', true);
+    if (typeof props.preferences['command-prefix'] === "undefined") props.onSetPreference('command-prefix', '>');
 
 
     const tabClassNames = {
@@ -222,172 +223,10 @@ const GUIComponent = props => {
         };
     });
 
-    registerKeybind(
-        props.preferences['keybind-tab-code'] ?? defaultKeybinds['tab-code'],
-        () => props.onActivateTab(0)
-    );
-
-    registerKeybind(
-        props.preferences['keybind-tab-costumes'] ?? defaultKeybinds['tab-costumes'],
-        () => props.onActivateTab(1)
-    );
-
-    registerKeybind(
-        props.preferences['keybind-tab-sounds'] ?? defaultKeybinds['tab-sounds'],
-        () => props.onActivateTab(2)
-    );
-
-    registerKeybind(
-        props.preferences['keybind-tab-assets'] ?? defaultKeybinds['tab-assets'],
-        () => props.onActivateTab(3)
-    );
-
-    registerKeybind(
-        props.preferences['keybind-tab-variables'] ?? defaultKeybinds['tab-variables'],
-        () => props.onActivateTab(4)
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-debugger'] ?? defaultKeybinds['open-debugger'],
-        onOpenDebugger
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-editor-settings'] ?? defaultKeybinds['open-editor-settings'],
-        onEditorSettings
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-extensions'] ?? defaultKeybinds['open-extensions'],
-        onExtensionButtonClick
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-extension-manager'] ?? defaultKeybinds['open-extension-manager'],
-        props.onOpenExtensionManager
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-project-settings'] ?? defaultKeybinds['open-open-project-settings'],
-        props.onOpenProjectSettings
-    );
-
-    registerKeybind(
-        props.preferences['keybind-open-source-control'] ?? defaultKeybinds['open-source-control'],
-        props.onOpenGitModal
-    );
-
-    registerKeybind(
-        props.preferences['keybind-peek-at-workspace'] ?? defaultKeybinds['peek-at-workspace'],
-        props.onPeekAtWorkspace
-    );
-
-    registerKeybind(
-        props.preferences['keybind-create-comment'] ?? defaultKeybinds['create-comment'],
-        () => {
-        const ws = window.Blockly.getMainWorkspace();
-        const goog = window.Blockly.goog;
-        const Blockly = window.ScratchBlocks;
-        // Helper function to create and position a comment correctly based on the
-        // location of the mouse event.
-        var addWsComment = function() {
-            // Disable events while this comment is getting created
-            // so that we can fire a single create event for this comment
-            // at the end (instead of CommentCreate followed by CommentMove,
-            // which results in unexpected undo behavior).
-            var disabled = false;
-            if (Blockly.Events.isEnabled()) {
-            Blockly.Events.disable();
-            disabled = true;
-            }
-            var comment = new Blockly.WorkspaceCommentSvg(
-                ws, '', Blockly.WorkspaceCommentSvg.DEFAULT_SIZE,
-                Blockly.WorkspaceCommentSvg.DEFAULT_SIZE, false);
-
-            var injectionDiv = ws.getInjectionDiv();
-            // Bounding rect coordinates are in client coordinates, meaning that they
-            // are in pixels relative to the upper left corner of the visible browser
-            // window.  These coordinates change when you scroll the browser window.
-            var boundingRect = injectionDiv.getBoundingClientRect();
-
-            // The client coordinates offset by the injection div's upper left corner.
-            var clientOffsetPixels = new goog.math.Coordinate(
-                window.mouseCoords.x - boundingRect.left - (135 / 2), window.mouseCoords.y - boundingRect.top - (21 / 2));
-
-            // The offset in pixels between the main workspace's origin and the upper
-            // left corner of the injection div.
-            var mainOffsetPixels = ws.getOriginOffsetInPixels();
-
-            // The position of the new comment in pixels relative to the origin of the
-            // main workspace.
-            var finalOffsetPixels = goog.math.Coordinate.difference(clientOffsetPixels,
-                mainOffsetPixels);
-
-            // The position of the new comment in main workspace coordinates.
-            var finalOffsetMainWs = finalOffsetPixels.scale(1 / ws.scale);
-
-            var commentX = finalOffsetMainWs.x;
-            var commentY = finalOffsetMainWs.y;
-            comment.moveBy(commentX, commentY);
-            if (ws.rendered) {
-            comment.initSvg();
-            comment.render(false);
-            comment.select();
-            }
-            if (disabled) {
-            Blockly.Events.enable();
-            }
-            Blockly.WorkspaceComment.fireCreateEvent(comment);
-        };
-        addWsComment();
-    });
-
-    registerKeybind(
-        props.preferences['keybind-create-group'] ?? defaultKeybinds['create-group'],
-        () => {
-        const ws = window.Blockly.getMainWorkspace();
-        const goog = window.Blockly.goog;
-        const Blockly = window.ScratchBlocks;
-
-        let rect = ws.getInjectionDiv().getBoundingClientRect();
-        let point = new goog.math.Coordinate(
-            window.mouseCoords.x - rect.left - (240 / 2),
-            window.mouseCoords.y - rect.top - (21 / 2)
-        );
-        let position = goog.math.Coordinate.difference(
-            point, ws.getOriginOffsetInPixels()).scale(1 / ws.scale);
-        Blockly.Group.fromJSON(ws, {
-            title: 'Group',
-            x: position.x,
-            y: position.y,
-            width: 360,
-            height: 240
-        }, true);
-    });
-
-    registerKeybind(
-        props.preferences['keybind-block-zoom-in'] ?? defaultKeybinds['block-zoom-in'],
-        () => {
-            Blockly.getMainWorkspace().zoomCenter(1);
-        }
-    );
-
-    registerKeybind(
-        props.preferences['keybind-block-zoom-out'] ?? defaultKeybinds['block-zoom-out'],
-        () => {
-            Blockly.getMainWorkspace().zoomCenter(-1);
-        }
-    );
-
-    registerKeybind(props.preferences['keybind-package-project'] ?? defaultKeybinds['package-project'], onClickPackager);
-
     const [resizingStage, setResizingStage] = useState(false);
     const [stageSize, setStageSize] = useState(480);
 
-    registerKeybind(
-        props.preferences['keybind-hide-stage'] ?? defaultKeybinds['hide-stage'],
-        () => setStageSize(stageSize ? 0 : 480)
-    );
+    window.addEventListener('command://hideStage', () => setStageSize(stageSize ? 0 : 480));
 
     return (<MediaQuery minWidth={unconstrainedWidth}>{() => {
 
@@ -399,7 +238,7 @@ const GUIComponent = props => {
                 {settingsModalVisible && <TWSettingsModal />}
                 {customExtensionModalVisible && <TWCustomExtensionModal />}
                 {customAccentModalVisible && <NBCustomAccentModal />}
-                {editorSettingsModalVisible && <NBEditorSettingsModal />}
+                {editorSettingsModalVisible && <NBEditorSettingsModal getCommands={getCommands} />}
                 {extensionManagerModalVisible && <NBExtensionManagerModal />}
                 {inspectBlockModalVisible && <NBInspectBlockModal />}
                 {inspectThreadModalVisible && <NBInspectThreadModal />}
@@ -539,6 +378,7 @@ const GUIComponent = props => {
                     className={styles.menuBarPosition}
                     enableCommunity={enableCommunity}
                     feedbackVisible={feedbackVisible}
+                    getCommands={getCommands}
                     isShared={isShared}
                     isTotallyNormal={isTotallyNormal}
                     logo={logo}
@@ -674,6 +514,9 @@ const GUIComponent = props => {
                                             id="gui.gui.variablesTab"
                                         />
                                     </Tab>
+                                    <NBCommandBar
+                                        getCommands={getCommands}
+                                    />
                                 </TabList>
                                 <TabPanel
                                     className={tabClassNames.tabPanel}
@@ -697,10 +540,7 @@ const GUIComponent = props => {
                                     <Box className={styles.extensionButtonContainer}>
                                         <button
                                             className={styles.extensionButton}
-                                            title={keybindTooltip(
-                                                intl.formatMessage(messages.addExtension),
-                                                props.preferences['keybind-open-extensions'] ?? defaultKeybinds['open-extensions']
-                                            )}
+                                            title={intl.formatMessage(messages.addExtension)}
                                             onClick={onExtensionButtonClick}
                                         >
                                             <img
