@@ -26,7 +26,7 @@ import {generateRandomUsername} from '../../lib/tw-username.js';
 import KeyInput from './key-input.jsx';
 import {defaultKeybinds} from '../../lib/nb-keybinds.js';
 import {setTheme} from '../../reducers/theme.js';
-import {persistTheme, detectTheme} from '../../lib/themes/themePersistance.js';
+import {persistTheme} from '../../lib/themes/themePersistance.js';
 import {GUI_DARK, GUI_LIGHT, Theme, BLOCKS_CUSTOM} from '../../lib/themes/index.js';
 import {
     BLOCK_COLOR_CATEGORIES,
@@ -476,19 +476,14 @@ const EditorSettingsModal = props => {
     const latestBlockColors = useRef(blockColors);
     latestBlockColors.current = blockColors;
     const pendingBlockColors = useRef(null);
-
-    useEffect(() => {
-        if (props.theme.blocks !== BLOCKS_CUSTOM) {
-            setBlockColors({});
-            saveBlockColors({});
-            applyBlockColors({});
-            pendingBlockColors.current = null;
-        }
-    }, [props.theme.blocks]);
+    const latestTheme = useRef(props.theme);
+    latestTheme.current = props.theme;
 
     const commitBlockColors = next => {
         saveBlockColors(next);
-        props.onChangeTheme(props.theme.set('blocks', BLOCKS_CUSTOM));
+        applyBlockColors(next);
+        const theme = latestTheme.current;
+        props.onChangeTheme(theme.set('blocks', theme.blocks));
     };
 
     useEffect(() => () => {
@@ -525,10 +520,9 @@ const EditorSettingsModal = props => {
         setBlockColors({});
         saveBlockColors({});
         applyBlockColors({});
-        const defaultBlocks = detectTheme().blocks === BLOCKS_CUSTOM ?
-            'three' :
-            detectTheme().blocks;
-        props.onChangeTheme(props.theme.set('blocks', defaultBlocks));
+        pendingBlockColors.current = null;
+        const theme = latestTheme.current;
+        props.onChangeTheme(theme.set('blocks', theme.blocks === BLOCKS_CUSTOM ? 'three' : theme.blocks));
     };
 
     const handleResetCategoriesVisibility = () => {

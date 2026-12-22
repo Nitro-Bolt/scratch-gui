@@ -205,23 +205,12 @@ test('reset all addons', () => {
     assert.equal(fn.mock.calls[1].arguments[0].detail.value, false);
 });
 
-test('apply preset', () => {
-    const store = new SettingStore();
-    const fn = mock.fn();
-    store.addEventListener('setting-changed', fn);
-    store.setAddonSetting('editor-theme3', 'motion-color', '#abcdef');
-    store.applyAddonPreset('editor-theme3', 'original');
-    assert.ok(fn.mock.callCount() > 5);
-    assert.equal(store.getAddonSetting('editor-theme3', 'motion-color'), '#4a6cd4');
-    // TODO: test that settings not specified in the preset don't change
-});
-
 test('unknown preset throws', () => {
     const store = new SettingStore();
     const fn = mock.fn();
     store.addEventListener('setting-changed', fn);
     assert.throws(() => store.applyAddonPreset('alksdfjlksdf', 'jksdflkjsdf'));
-    assert.throws(() => store.applyAddonPreset('editor-theme3', 'jksdflkjsdf'));
+    assert.throws(() => store.applyAddonPreset('onion-skinning', 'jksdflkjsdf'));
     assert.equal(fn.mock.callCount(), 0);
 });
 
@@ -490,94 +479,94 @@ test('Settings migration 3 -> 4', () => {
 
 test('if', () => {
     const store = new SettingStore();
-    store.setAddonEnabled('onion-skinning', false);
-    store.setAddonSetting('editor-theme3', 'motion-color', '#000000');
-    store.setAddonSetting('editor-theme3', 'looks-color', '#FFFFFF');
+    store.setAddonEnabled('cat-blocks', false);
+    store.setAddonSetting('onion-skinning', 'beforeTint', '#000000');
+    store.setAddonSetting('onion-skinning', 'next', 5);
 
     // eslint-disable-next-line no-undefined
-    assert.equal(store.evaluateCondition('editor-theme3', undefined), true);
-    assert.equal(store.evaluateCondition('editor-theme3', null), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {}), true);
+    assert.equal(store.evaluateCondition('onion-skinning', undefined), true);
+    assert.equal(store.evaluateCondition('onion-skinning', null), true);
+    assert.equal(store.evaluateCondition('onion-skinning', {}), true);
 
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        addonEnabled: ['onion-skinning']
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        addonEnabled: ['cat-blocks']
     }), false);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        addonEnabled: 'onion-skinning'
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        addonEnabled: 'cat-blocks'
     }), false);
 
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {}
     }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'motion-color': '#000000'
+            beforeTint: '#000000'
         }
     }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'looks-color': '#FFFFFF'
+            next: 5
         }
     }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'looks-color': '#FFFFFE'
+            next: 4
         }
     }), false);
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'motion-color': '#000000',
-            'looks-color': '#FFFFFF'
+            beforeTint: '#000000',
+            next: 5
         }
     }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'motion-color': '#000001',
-            'looks-color': '#FFFFFF'
-        }
-    }), false);
-
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': ['#FFFFFF']
-        }
-    }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': ['#FFFFFE', '#FFFFFF']
-        }
-    }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': ['#FFFFFF', '#FFFFFE']
-        }
-    }), true);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': ['#FFFFFE']
-        }
-    }), false);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': ['#FFFFFE', '#FFFFFD']
-        }
-    }), false);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        settings: {
-            'looks-color': []
+            beforeTint: '#000001',
+            next: 5
         }
     }), false);
 
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        addonEnabled: ['onion-skinning'],
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'motion-color': '#000000'
+            next: [5]
+        }
+    }), true);
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        settings: {
+            next: [4, 5]
+        }
+    }), true);
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        settings: {
+            next: [5, 4]
+        }
+    }), true);
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        settings: {
+            next: [4]
         }
     }), false);
-    assert.equal(store.evaluateCondition('editor-theme3', {
-        addonEnabled: ['onion-skinning'],
+    assert.equal(store.evaluateCondition('onion-skinning', {
         settings: {
-            'motion-color': '#000001'
+            next: [4, 6]
+        }
+    }), false);
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        settings: {
+            next: []
+        }
+    }), false);
+
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        addonEnabled: ['cat-blocks'],
+        settings: {
+            beforeTint: '#000000'
+        }
+    }), false);
+    assert.equal(store.evaluateCondition('onion-skinning', {
+        addonEnabled: ['cat-blocks'],
+        settings: {
+            beforeTint: '#000001'
         }
     }), false);
 });

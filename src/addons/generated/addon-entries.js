@@ -31,7 +31,7 @@ export default {
   "zebra-striping": () => import(/* webpackChunkName: "addon-entry-zebra-striping" */ "../addons/zebra-striping/_runtime_entry.js"),
   "editor-compact": () => import(/* webpackChunkName: "addon-entry-editor-compact" */ "../addons/editor-compact/_runtime_entry.js"),
   "custom-menu-bar": () => import(/* webpackChunkName: "addon-entry-custom-menu-bar" */ "../addons/custom-menu-bar/_runtime_entry.js"),
-  "editor-theme3": () => import(/* webpackChunkName: "addon-entry-editor-theme3" */ "../addons/editor-theme3/_runtime_entry.js"),
+  //"editor-theme3": () => import(/* webpackChunkName: "addon-entry-editor-theme3" */ "../addons/editor-theme3/_runtime_entry.js"),
   "custom-block-text": () => import(/* webpackChunkName: "addon-entry-custom-block-text" */ "../addons/custom-block-text/_runtime_entry.js"),
   "editor-colored-context-menus": () => import(/* webpackChunkName: "addon-entry-editor-colored-context-menus" */ "../addons/editor-colored-context-menus/_runtime_entry.js"),
   "editor-buttons-reverse-order": () => import(/* webpackChunkName: "addon-entry-editor-buttons-reverse-order" */ "../addons/editor-buttons-reverse-order/_runtime_entry.js"),

@@ -30,7 +30,6 @@ const addons = [
     'zebra-striping',
     'editor-compact',
     'custom-menu-bar',
-    'editor-theme3',
     'custom-block-text',
     'editor-colored-context-menus',
     'editor-buttons-reverse-order',
