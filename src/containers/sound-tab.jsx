@@ -98,7 +98,7 @@ class SoundTab extends React.Component {
     componentWillUnmount () {
         window.removeEventListener('nb-select-sound', this.handleExternalSelect);
     }
-    
+
     handleExternalSelect (e) {
         this.handleSelectSound(e.detail);
     }
@@ -328,12 +328,22 @@ class SoundTab extends React.Component {
 
         const sprite = vm.editingTarget.sprite;
 
+        const formatTime = timeSeconds => {
+            const minutes = (Math.floor(timeSeconds / 60))
+                .toString()
+                .padStart(2, '0');
+            const seconds = (timeSeconds % 60)
+                .toFixed(2)
+                .padStart(5, '0');
+            return `${minutes}:${seconds}`;
+        };
+
         const sounds = sprite.sounds ? sprite.sounds.map(sound => (
             {
                 url: isRtl ? soundIconRtl : soundIcon,
                 name: sound.name,
                 folderId: sound.folderId || null,
-                details: (sound.sampleCount / sound.rate).toFixed(2),
+                details: formatTime(sound.sampleCount / sound.rate),
                 dragPayload: sound
             }
         )) : [];
