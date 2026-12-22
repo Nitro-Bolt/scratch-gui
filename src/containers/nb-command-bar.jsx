@@ -240,8 +240,12 @@ class CommandBar extends React.Component {
                     blockGroups.set(label, {
                         message: label,
                         onClick: selected => {
+                            const isNewGroup = this.state.results[this.state.selected]?.message !== label;
                             if (selected) this.setState({selected});
-                            const block = blockGroups.get(label).blocks[this.state.carouselIndex];
+                            if (isNewGroup) this.setState({carouselIndex: 0});
+                            const blocks = blockGroups.get(label).blocks;
+                            const index = isNewGroup ? 0 : this.state.carouselIndex;
+                            const block = blocks[index] ?? blocks[0];
                             if (window?.ScratchBlocks?.getMainWorkspace) {
                                 window.ScratchBlocks.getMainWorkspace().centerOnBlock(block.id, 0, 50);
                             }
