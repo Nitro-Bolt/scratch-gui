@@ -657,3 +657,20 @@ body:not(.sa-columns-enabled) [class*="gui_tab-panel"] [class*="gui_extension-bu
   padding: 0.25rem;
   font-size: 0.75rem;
 }
+[class*="command-bar_container-container_"] {
+    padding: 0.25rem 0;
+    margin: 0 0.5rem;
+}
+[class*="command-bar_input_"] {
+    height: 1.25rem;
+}
+[class*="command-bar_rule_"] {
+    margin: 0 0.25rem;
+    width: 34.5rem;
+}
+:has([class*="command-bar_rule_"]) > [class*="command-bar_input_"] {
+    height: 1.75rem;
+}
+[class*="command-bar_result_"] {
+    padding: 0.25rem 0.5rem;
+}
