@@ -5,6 +5,7 @@
     width: 1300px;
     max-width: calc(100vw - 4rem);
     height: 80vh;
+    display: flex;
 }
 
 .library-scroll-grid {
