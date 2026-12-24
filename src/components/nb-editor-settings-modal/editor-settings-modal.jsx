@@ -1205,17 +1205,17 @@ const EditorSettingsModal = props => {
                         onChange={e => props.onSetPreference('hide-extendable-arrow-separator', e.target.checked)}
                     />
                     <BooleanSetting
-                        value={!!props.preferences['disable-inspect-block']}
+                        value={!!props.preferences['enable-inspect-block']}
                         label={<FormattedMessage
-                            id="nb.editorSettings.disableInspectBlock"
-                            defaultMessage="Disable block inspector"
+                            id="nb.editorSettings.enableInspectBlock"
+                            defaultMessage="Enable block inspector"
                         />}
                         help={<FormattedMessage
-                            id="nb.editorSettings.disableInspectBlockHelp"
-                            defaultMessage="Removes the Inspect Block item from the right-click context menu on blocks."
+                            id="nb.editorSettings.enableInspectBlockHelp"
+                            defaultMessage="Adds an Inspect Block item to the right-click context menu on blocks."
                         />}
                         // eslint-disable-next-line react/jsx-no-bind
-                        onChange={e => props.onSetPreference('disable-inspect-block', e.target.checked)}
+                        onChange={e => props.onSetPreference('enable-inspect-block', e.target.checked)}
                     />
                     <CollapsibleSetting
                         label={<FormattedMessage

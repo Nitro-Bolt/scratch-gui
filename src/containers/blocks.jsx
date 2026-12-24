@@ -207,12 +207,12 @@ class Blocks extends React.Component {
                 grid: {
                     colour: this.props.theme.getBlockColors().gridColor
                 },
-                disableInspectBlock: this.props.disableInspectBlock
+                enableInspectBlock: this.props.enableInspectBlock
             },
             Blocks.defaultOptions
         );
         this.workspace = this.ScratchBlocks.inject(this.blocks, workspaceConfig);
-        this.workspace.options.disableInspectBlock = this.props.disableInspectBlock;
+        this.workspace.options.enableInspectBlock = this.props.enableInspectBlock;
         this.workspace.options.deselectMultiSelectionAfterAction = this.props.deselectMultiSelectionAfterAction;
         this.workspace.options.swapMultiSelectModifiers = this.props.swapMultiSelectModifiers;
         this.workspace.options.inwardSelection = this.props.inwardSelection;
@@ -298,7 +298,7 @@ class Blocks extends React.Component {
             this.props.customStageSize !== nextProps.customStageSize ||
             this.props.hiddenCategories !== nextProps.hiddenCategories ||
             this.props.nbBlocks !== nextProps.nbBlocks ||
-            this.props.disableInspectBlock !== nextProps.disableInspectBlock ||
+            this.props.enableInspectBlock !== nextProps.enableInspectBlock ||
             this.props.deselectMultiSelectionAfterAction !== nextProps.deselectMultiSelectionAfterAction ||
             this.props.swapMultiSelectModifiers !== nextProps.swapMultiSelectModifiers ||
             this.props.inwardSelection !== nextProps.inwardSelection ||
@@ -309,8 +309,8 @@ class Blocks extends React.Component {
         );
     }
     componentDidUpdate (prevProps) {
-        if (this.workspace && this.props.disableInspectBlock !== prevProps.disableInspectBlock) {
-            this.workspace.options.disableInspectBlock = this.props.disableInspectBlock;
+        if (this.workspace && this.props.enableInspectBlock !== prevProps.enableInspectBlock) {
+            this.workspace.options.enableInspectBlock = this.props.enableInspectBlock;
         }
         if (
             this.workspace &&
@@ -922,7 +922,7 @@ class Blocks extends React.Component {
             toolboxXML,
             updateMetrics: updateMetricsProp,
             useCatBlocks,
-            disableInspectBlock,
+            enableInspectBlock,
             deselectMultiSelectionAfterAction,
             swapMultiSelectModifiers,
             inwardSelection,
@@ -1017,7 +1017,7 @@ Blocks.propTypes = {
     updateMetrics: PropTypes.func,
     updateToolboxState: PropTypes.func,
     useCatBlocks: PropTypes.bool,
-    disableInspectBlock: PropTypes.bool,
+    enableInspectBlock: PropTypes.bool,
     deselectMultiSelectionAfterAction: PropTypes.bool,
     swapMultiSelectModifiers: PropTypes.bool,
     inwardSelection: PropTypes.bool,
@@ -1081,7 +1081,7 @@ const mapStateToProps = state => ({
     labelContrastThreshold: state.scratchGui.preferences['label-contrast-threshold'],
     hiddenCategories: state.scratchGui.preferences['hidden-categories'],
     nbBlocks: !(state.scratchGui.preferences['hide-nb-blocks'] === true),
-    disableInspectBlock: state.scratchGui.preferences['disable-inspect-block'] === true,
+    enableInspectBlock: state.scratchGui.preferences['enable-inspect-block'] === true,
     deselectMultiSelectionAfterAction:
         state.scratchGui.preferences['deselect-block-selection-after-action'] === true,
     swapMultiSelectModifiers: state.scratchGui.preferences['swap-multi-select-modifiers'] === true,
