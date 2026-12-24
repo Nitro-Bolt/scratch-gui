@@ -175,6 +175,7 @@ class Blocks extends React.Component {
     }
     componentDidMount () {
         this.ScratchBlocks = VMScratchBlocks(this.props.vm, this.props.useCatBlocks);
+        this.ScratchBlocks.DataCategory.vanillaPalette = !this.props.nbBlocks;
         this.ScratchBlocks.FieldExtendable.ARROWS_LEFT = this.props.extendableArrowsLeft;
         this.ScratchBlocks.FieldExtendable.HIDE_ARROW_SEPARATOR = this.props.hideExtendableArrowSeparator;
         this.ScratchBlocks.prompt = this.handlePromptStart;
@@ -351,9 +352,11 @@ class Blocks extends React.Component {
 
         if (this.props.hiddenCategories !== prevProps.hiddenCategories ||
             this.props.nbBlocks !== prevProps.nbBlocks) {
+            this.ScratchBlocks.DataCategory.vanillaPalette = !this.props.nbBlocks;
             const toolboxXML = this.getToolboxXML();
             if (toolboxXML) {
                 this.props.updateToolboxState(toolboxXML);
+                this.requestToolboxUpdate();
             }
         }
 
