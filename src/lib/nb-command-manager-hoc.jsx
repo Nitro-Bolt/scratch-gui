@@ -307,18 +307,15 @@ export const commandMessages = defineMessages({
  */
 const NBCommandManagerHOC = function (WrappedComponent) {
     /**
-     * @param {Keybind} shortcut The shortcut required to run the callback
+     * @param {Function} getShortcut Returns the keybind for the command
      * @param {string} commandId The ID of the command, used for emitting events when keybind pressed
+     * @param {Function} callback What the command does
+     * @returns {Function} removes the listeners
      */
-    const registerCommand = (shortcut, commandId, callback) => {
-        const handleKeyboardEvent = useCallback((
-            /**
-             * @type {KeyboardEvent}
-             */
-            event
-        ) => {
-            if ([null, undefined].includes(shortcut)) return;
-            if (shortcut.disabled) return;
+    const registerCommand = (getShortcut, commandId, callback) => {
+        const handleKeyboardEvent = event => {
+            const shortcut = getShortcut?.();
+            if (!shortcut || shortcut.disabled) return;
 
             const ctrl = navigator.userAgent.includes('Mac') ? event.metaKey : event.ctrlKey;
 
@@ -338,43 +335,34 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 event.preventDefault();
                 window.dispatchEvent(new Event(`command://${commandId}`));
             }
-        }, [shortcut, commandId]);
+        };
+        const handleRunCommand = () => callback();
 
-        const handleRunCommand = useCallback(() => {
-            callback?.();
-        });
+        document.addEventListener('keydown', handleKeyboardEvent);
+        window.addEventListener(`command://${commandId}`, handleRunCommand);
 
-        useEffect(() => {
-            document.addEventListener('keydown', handleKeyboardEvent);
-            window.addEventListener(`command://${commandId}`, handleRunCommand);
-
-            return (() => {
-                document.removeEventListener('keydown', handleKeyboardEvent);
-                window.removeEventListener(`command://${commandId}`, handleRunCommand);
-            });
-        }, [handleKeyboardEvent, handleRunCommand]);
+        return () => {
+            document.removeEventListener('keydown', handleKeyboardEvent);
+            window.removeEventListener(`command://${commandId}`, handleRunCommand);
+        };
     };
 
     /**
      * Commands cannot be registered inside class components, so this functional component does that.
+     * @returns {unknown} returns the provided children
      */
-    const CommandRegistrar = ({
-        children,
-        getCommands,
-        preferences,
-        ...callbacks
-    }) => {
-        const commands = getCommands();
-        for (const commandId of Object.keys(commands)) {
-            if (!commandMessages[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have message');
-            if (!callbacks[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have callback');
-            registerCommand(
-                preferences['keybind-'.concat(commandId)] ??
-                    commands[commandId].defaultKeybind,
-                commandId,
-                callbacks[commandId]
-            );
-        }
+    const CommandRegistrar = ({children, getCommands, preferences, ...callbacks}) => {
+        useEffect(() => {
+            const cleanCommands = Object.keys(commandMessages)
+                .filter(commandId => callbacks[commandId])
+                .map(commandId => registerCommand(
+                    () => preferences['keybind-'.concat(commandId)] ?? getCommands()[commandId]?.defaultKeybind,
+                    commandId,
+                    callbacks[commandId]
+                ));
+                
+            return () => cleanCommands.forEach(cleanup => cleanup());
+        });
 
         return children;
     };
