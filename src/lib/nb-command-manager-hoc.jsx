@@ -707,7 +707,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 openDocs={() => window.open("https://docs.nitrobolt.org")}
                 newWindow={() => window.open("https://nitrobolt.org")}
                 sendFeedback={() => window.open("https://scratch.mit.edu/users/CubesterYT/#comments")}
-                // TODO: make this open the privacy window on desktop
+                // @TODO: make this open the privacy window on desktop
                 openPrivacy={() => window.open("https://nitrobolt.org/privacy")}
                 openCredits={() => window.open("https://nitrobolt.org/credits")}
                 getDesktop={() => window.open("https://desktop.nitrobolt.org")}
@@ -796,6 +796,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         height: 240
                     }, true);
                 }}
+                saveProject={() => {}}
 
                 // The rest of the commands are dispatch props
                 {...this.props}

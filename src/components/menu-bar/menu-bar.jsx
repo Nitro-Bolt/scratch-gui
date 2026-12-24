@@ -238,6 +238,7 @@ class MenuBar extends React.Component {
             'handleClickNewWindow',
             'handleClickRemix',
             'handleClickSave',
+            'handleSaveCommand',
             'handleClickSaveAsCopy',
             'handleClickPackager',
             'handleClickDesktopSettings',
@@ -261,7 +262,7 @@ class MenuBar extends React.Component {
         this.refreshGitMenu();
 
         window.addEventListener('command://newProject', this.handleClickNew);
-        window.addEventListener('command://saveProject', this.handleClickSave);
+        window.addEventListener('command://saveProject', this.handleSaveCommand);
         window.addEventListener('command://openPackager', this.handleClickPackager);
     }
     componentDidUpdate (prevProps) {
@@ -272,7 +273,7 @@ class MenuBar extends React.Component {
     componentWillUnmount () {
         this.mounted = false;
         window.removeEventListener('command://newProject', this.handleClickNew);
-        window.removeEventListener('command://saveProject', this.handleClickSave);
+        window.removeEventListener('command://saveProject', this.handleSaveCommand);
         window.removeEventListener('command://openPackager', this.handleClickPackager);
     }
     async refreshGitMenu (fetchRemotes = false, clearBranches = false) {
@@ -437,6 +438,10 @@ class MenuBar extends React.Component {
     }
     handleClickSave () {
         this.props.onClickSave();
+        this.props.onRequestCloseFile();
+    }
+    handleSaveCommand () {
+        this.props.handleSaveProject();
         this.props.onRequestCloseFile();
     }
     handleClickSaveAsCopy () {
