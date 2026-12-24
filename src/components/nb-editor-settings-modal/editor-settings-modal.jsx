@@ -1083,7 +1083,7 @@ const EditorSettingsModal = props => {
                         />}
                         help={<FormattedMessage
                             id="nb.editorSettings.vanillaPaletteHelp"
-                            defaultMessage="Hides NitroBolt-exclusive blocks and hides the JSON and assets categories."
+                            defaultMessage="Hides NitroBolt-exclusive blocks and hides the JSON, assets and tables categories."
                         />}
                         // eslint-disable-next-line react/jsx-no-bind
                         onChange={e => props.onSetPreference('hide-nb-blocks', e.target.checked)}

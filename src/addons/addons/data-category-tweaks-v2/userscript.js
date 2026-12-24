@@ -123,13 +123,14 @@ export default async function ({ addon, console, safeMsg }) {
           secondaryColour="${ScratchBlocks.Colours.data_lists.tertiary}"
           custom="LIST">
         </category>
+        ${ScratchBlocks.DataCategory.vanillaPalette ? "" : `
         <category
           name="${safeMsg("table-category")}"
           id="tables"
           colour="${ScratchBlocks.Colours.data_tables.primary}"
           secondaryColour="${ScratchBlocks.Colours.data_tables.tertiary}"
           custom="TABLE">
-        </category>`,
+        </category>`}`,
       });
       result.map = (callback) => {
         // Prevent Scratch from trying to change the color of the added category in high contrast mode.
