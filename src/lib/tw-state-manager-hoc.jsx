@@ -439,8 +439,10 @@ const TWStateManager = function (WrappedComponent) {
                 const runtimeOptions = this.props.runtimeOptions;
                 const compilerOptions = this.props.compilerOptions;
 
-                // Always remove legacy parameter
+                // Always remove legacy parameters
                 searchParams.delete('60fps');
+                searchParams.delete('nocompile');
+                searchParams.delete('noerrorcatching');
 
                 const {width, height} = this.props.customStageSize;
                 if (width === defaultStageSize.width && height === defaultStageSize.height) {
