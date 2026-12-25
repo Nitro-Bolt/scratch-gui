@@ -198,6 +198,7 @@ const GUIComponent = props => {
 
     if (typeof props.preferences['modal-open-animation'] === "undefined") props.onSetPreference('modal-open-animation', true);
     if (typeof props.preferences['command-prefix'] === "undefined") props.onSetPreference('command-prefix', '>');
+    if (typeof props.preferences['runtime-settings-to-url'] === "undefined") props.onSetPreference('runtime-settings-to-url', true);
 
 
     const tabClassNames = {

@@ -555,6 +555,18 @@ const EditorSettingsModal = props => {
         {
             title: messages.general,
             content: <Box>
+                <BooleanSetting
+                    value={!!props.preferences['runtime-settings-to-url']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.runtimeSettingsToUrl"
+                        defaultMessage="Add project runtime settings to URL"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.runtimeSettingsToUrlHelp"
+                        defaultMessage="If enabled, the project's runtime settings will be added to the URL as URL parameters. If disabled, opening links with the URL parameters will still work, but they will be removed upon loading the project."
+                    />}
+                    onChange={e => props.onSetPreference('runtime-settings-to-url', e.target.checked)}
+                />
                 <Section
                     title={<FormattedMessage
                         id="nb.editorSettings.personal"

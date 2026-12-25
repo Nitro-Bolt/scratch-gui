@@ -332,13 +332,13 @@ const TWStateManager = function (WrappedComponent) {
                 });
             }
 
-            if (urlParams.has('nocompile')) {
+            if (urlParams.has('nocompile') || urlParams.has('no_compile')) {
                 this.props.vm.setCompilerOptions({
                     enabled: false
                 });
             }
 
-            if (urlParams.has('noerrorcatching')) {
+            if (urlParams.has('noerrorcatching') || urlParams.has('no_error_catching')) {
                 this.props.vm.setCompilerOptions({
                     catchErrors: false
                 });
@@ -453,12 +453,14 @@ const TWStateManager = function (WrappedComponent) {
 
                 if (compilerOptions.enabled) {
                     searchParams.delete('nocompile');
+                    searchParams.delete('no_compile');
                 }
 
                 if (compilerOptions.catchErrors) {
                     searchParams.delete('noerrorcatching');
+                    searchParams.delete('no_error_catching');
                 } else {
-                    searchParams.set('noerrorcatching', '');
+                    searchParams.set('no_error_catching', '');
                 }
 
                 if (this.props.isPlayerOnly) {
@@ -584,6 +586,7 @@ const TWStateManager = function (WrappedComponent) {
         onSetUsername: PropTypes.func,
         reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         routingStyle: PropTypes.oneOf(Object.keys(routers)),
+        preferences: PropTypes.object,
         username: PropTypes.string,
         vm: PropTypes.instanceOf(VM)
     };
@@ -603,6 +606,7 @@ const TWStateManager = function (WrappedComponent) {
         framerate: state.scratchGui.tw.framerate,
         interpolation: state.scratchGui.tw.interpolation,
         turbo: state.scratchGui.vmStatus.turbo,
+        preferences: state.scratchGui.preferences,
         username: state.scratchGui.tw.username,
         vm: state.scratchGui.vm
     });
