@@ -411,9 +411,31 @@ const TWStateManager = function (WrappedComponent) {
                 this.props.highQualityPen !== prevProps.highQualityPen ||
                 this.props.framerate !== prevProps.framerate ||
                 this.props.interpolation !== prevProps.interpolation ||
-                this.props.turbo !== prevProps.turbo
+                this.props.turbo !== prevProps.turbo ||
+                this.props.storeSettingsInURL !== prevProps.storeSettingsInURL
             ) {
                 const searchParams = new URLSearchParams(location.search);
+
+                if (!this.props.storeSettingsInURL) {
+                    searchParams.delete('60fps');
+                    searchParams.delete('size');
+                    searchParams.delete('fps');
+                    searchParams.delete('interpolate');
+                    searchParams.delete('turbo');
+                    searchParams.delete('hqpen');
+                    searchParams.delete('nocompile');
+                    searchParams.delete('no_compile');
+                    searchParams.delete('noerrorcatching');
+                    searchParams.delete('no_error_catching');
+                    searchParams.delete('stuck');
+                    searchParams.delete('clones');
+                    searchParams.delete('offscreen');
+                    searchParams.delete('limitless');
+
+                    setSearchParams(searchParams);
+                    return;
+                }
+
                 const runtimeOptions = this.props.runtimeOptions;
                 const compilerOptions = this.props.compilerOptions;
 
@@ -586,8 +608,8 @@ const TWStateManager = function (WrappedComponent) {
         onSetUsername: PropTypes.func,
         reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         routingStyle: PropTypes.oneOf(Object.keys(routers)),
-        preferences: PropTypes.object,
         username: PropTypes.string,
+        storeSettingsInURL: PropTypes.boolean,
         vm: PropTypes.instanceOf(VM)
     };
     StateManagerComponent.defaultProps = {
@@ -606,8 +628,8 @@ const TWStateManager = function (WrappedComponent) {
         framerate: state.scratchGui.tw.framerate,
         interpolation: state.scratchGui.tw.interpolation,
         turbo: state.scratchGui.vmStatus.turbo,
-        preferences: state.scratchGui.preferences,
         username: state.scratchGui.tw.username,
+        storeSettingsInURL: state.scratchGui.preferences['runtime-settings-to-url'],
         vm: state.scratchGui.vm
     });
     const mapDispatchToProps = dispatch => ({
