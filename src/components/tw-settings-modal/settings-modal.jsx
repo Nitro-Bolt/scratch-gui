@@ -298,45 +298,33 @@ const HighQualityPen = props => (
 );
 
 const CustomFPS = props => (
-    <BooleanSetting
-        value={props.framerate !== 30}
-        onChange={props.onChange}
-        label={
-            <FormattedMessage
-                defaultMessage="60 FPS (Custom FPS)"
-                description="FPS setting"
-                id="tw.settingsModal.fps"
-            />
-        }
-        help={
-            <FormattedMessage
-                // eslint-disable-next-line max-len
-                defaultMessage="Runs scripts 60 times per second instead of 30. Most projects will not work properly with this enabled. You should try Interpolation with 60 FPS mode disabled if that is the case. {customFramerate}."
-                description="FPS setting help"
-                id="tw.settingsModal.fpsHelp"
-                values={{
-                    customFramerate: (
-                        <a
-                            onClick={props.onCustomizeFramerate}
-                            tabIndex="0"
-                        >
-                            <FormattedMessage
-                                defaultMessage="Click to use a framerate other than 30 or 60"
-                                description="FPS settings help"
-                                id="tw.settingsModal.fpsHelp.customFramerate"
-                            />
-                        </a>
-                    )
-                }}
-            />
-        }
+    <Setting
+        primary={(
+            <div className={classNames(styles.label, styles.customStageSize)}>
+                <FormattedMessage
+                    defaultMessage="FPS:"
+                    id="nb.projectSettings.fps"
+                />
+                <BufferedInput
+                    value={props.framerate}
+                    onSubmit={props.onChange}
+                    type="number"
+                    min={0}
+                    max={250}
+                    spellCheck="false"
+                />
+            </div>
+        )}
+        help={<FormattedMessage
+            id="nb.projectSettings.fpsHelp"
+            defaultMessage="Runs scripts at a certain number of frames per second."
+        />}
         slug="custom-fps"
     />
 );
 CustomFPS.propTypes = {
     framerate: PropTypes.number,
-    onChange: PropTypes.func,
-    onCustomizeFramerate: PropTypes.func
+    onChange: PropTypes.func
 };
 
 const Interpolation = props => (
@@ -635,7 +623,6 @@ const SettingsModalComponent = props => {
                 <CustomFPS
                     framerate={props.framerate}
                     onChange={props.onFramerateChange}
-                    onCustomizeFramerate={props.onCustomizeFramerate}
                 />
                 <Interpolation
                     value={props.interpolation}
@@ -1764,7 +1751,6 @@ SettingsModalComponent.propTypes = {
     isEmbedded: PropTypes.bool,
     framerate: PropTypes.number,
     onFramerateChange: PropTypes.func,
-    onCustomizeFramerate: PropTypes.func,
     highQualityPen: PropTypes.bool,
     onHighQualityPenChange: PropTypes.func,
     interpolation: PropTypes.bool,
