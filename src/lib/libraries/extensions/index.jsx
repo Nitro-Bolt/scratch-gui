@@ -404,7 +404,6 @@ export default [
                 id="tw.twExtension.description"
             />
         ),
-        incompatibleWithScratch: true,
         tags: ['nb'],
         featured: true
     },
@@ -427,7 +426,6 @@ export default [
         ),
         tags: ['nb', 'tw'],
         featured: true
-        // Not marked as incompatible with Scratch so that clicking on it doesn't show a prompt
     }
 ];
 
