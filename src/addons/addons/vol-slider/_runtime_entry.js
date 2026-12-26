@@ -2,9 +2,9 @@
 import _js from "./userscript.js";
 import _css from "!!css-loader?{\"sourceMap\":false}!./userstyle.css";
 import _css2 from "!!css-loader?{\"sourceMap\":false}!./hover.css";
-import _asset from "!!url-loader!./loud.svg";
-import _asset2 from "!!url-loader!./mute.svg";
-import _asset3 from "!!url-loader!./quiet.svg";
+import _asset from "./loud.svg";
+import _asset2 from "./mute.svg";
+import _asset3 from "./quiet.svg";
 export const resources = {
   "userscript.js": _js,
   "userstyle.css": _css,

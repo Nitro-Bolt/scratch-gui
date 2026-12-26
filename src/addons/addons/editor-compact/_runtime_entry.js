@@ -2,7 +2,7 @@
 import _js from "./userscript.js";
 import _css from "!!css-loader?{\"sourceMap\":false}!./userstyle.css";
 import _css2 from "!!css-loader?{\"sourceMap\":false}!./hide-labels.css";
-import _asset from "!!url-loader!./close.svg";
+import _asset from "./close.svg";
 export const resources = {
   "userscript.js": _js,
   "userstyle.css": _css,

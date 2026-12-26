@@ -6,7 +6,6 @@ const webpack = require('webpack');
 // Plugins
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MonacoWebpackPlugin = require('monaco-editor-webpack-plugin');
 
 // PostCss
 const autoprefixer = require('autoprefixer');
@@ -14,6 +13,37 @@ const postcssVars = require('postcss-simple-vars');
 const postcssImport = require('postcss-import');
 
 const {APP_NAME} = require('./src/lib/brand');
+
+const guiSource = path.resolve(__dirname, 'src');
+const paintSource = path.dirname(require.resolve('scratch-paint'));
+
+const babel = {
+    loader: 'babel-loader',
+    options: {
+        babelrc: false,
+        overrides: [{
+            test: [guiSource, paintSource],
+            plugins: [
+                ['formatjs', {
+                    onMsgExtracted: (filename, messages) => {
+                        if (messages.length === 0) return;
+                        const relativePath = filename.startsWith(paintSource + path.sep) ?
+                            path.join('node_modules', 'scratch-paint', 'src', path.relative(paintSource, filename)) :
+                            path.relative(__dirname, filename);
+                        const outputPath = path.join(__dirname, 'translations/messages', relativePath)
+                            .replace(/\.jsx?$/, '.json');
+                        fs.mkdirSync(path.dirname(outputPath), {recursive: true});
+                        fs.writeFileSync(outputPath, JSON.stringify(messages, null, 2));
+                    }
+                }]
+            ]
+        }],
+        presets: [
+            '@babel/preset-env',
+            ['@babel/preset-react', {runtime: 'classic'}]
+        ]
+    }
+};
 
 const root = process.env.ROOT || '';
 if (root.length > 0 && !root.endsWith('/')) {
@@ -63,7 +93,7 @@ const base = {
         chunkFilename: (
             process.env.NODE_ENV === 'production' ? `js/${CACHE_EPOCH}/[name].[contenthash].js` : 'js/[name].js'
         ),
-        publicPath: root
+        publicPath: root || 'auto'
     },
     performance: {
         hints: false
@@ -99,41 +129,17 @@ const base = {
             }]
         }, {
             test: /\.jsx?$/,
-            loader: 'babel-loader',
-            include: [
-                path.resolve(__dirname, 'src'),
-                /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
-                /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
-                /node_modules[\\/]pify/,
-                /node_modules[\\/]@vernier[\\/]godirect/
-            ],
-            options: {
-                // Explicitly disable babelrc so we don't catch various config
-                // in much lower dependencies.
-                babelrc: false,
-                overrides: [{
-                    test: [
-                        path.resolve(__dirname, 'src'),
-                        /node_modules[\\/]scratch-paint[\\/]src/
-                    ],
-                    plugins: [
-                        ['formatjs', {
-                            onMsgExtracted: (filename, messages) => {
-                                if (messages.length === 0) return;
-                                const outputPath = path.join(
-                                    __dirname, 'translations/messages', path.relative(__dirname, filename)
-                                ).replace(/\.jsx?$/, '.json');
-                                fs.mkdirSync(path.dirname(outputPath), {recursive: true});
-                                fs.writeFileSync(outputPath, JSON.stringify(messages, null, 2));
-                            }
-                        }]
-                    ]
-                }],
-                presets: [
-                    '@babel/preset-env',
-                    ['@babel/preset-react', {runtime: 'classic'}]
-                ]
-            }
+            oneOf: [{
+                include: guiSource,
+                use: babel
+            }, {
+                descriptionData: {name: /^scratch-/},
+                include: /[\\/]src[\\/]/,
+                use: babel
+            }, {
+                include: /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities|pify|@vernier[\\/]godirect)[\\/]/,
+                use: babel
+            }]
         },
         {
             test: /\.css$/,
@@ -183,8 +189,7 @@ const base = {
                     force: true
                 }
             ]
-        }),
-        new MonacoWebpackPlugin()
+        })
     ]
 };
 
@@ -214,7 +219,7 @@ module.exports = [
                     type: 'asset/source'
                 },
                 {
-                    test: /\.(svg|png|wav|mp3|gif|jpg|woff2|hex)$/,
+                    test: /\.(svg|png|wav|mp3|gif|jpg|woff2|ttf|hex)$/,
                     type: 'asset',
                     parser: {
                         dataUrlCondition: {

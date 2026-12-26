@@ -1,19 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
-import Editor from 'react-monaco-editor';
+import Editor, {loader} from '@monaco-editor/react';
+import monaco from '../../lib/monaco';
 
 import BufferedInputHOC from '../forms/buffered-input-hoc.jsx';
 import Label from '../forms/label.jsx';
 import Input from '../forms/input.jsx';
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
 
-import redoIcon from '!../../lib/tw-recolor/build!../sound-editor/icon--redo.svg';
-import undoIcon from '!../../lib/tw-recolor/build!../sound-editor/icon--undo.svg';
+import redoIcon from '!!../../lib/tw-recolor/build!../sound-editor/icon--redo.svg';
+import undoIcon from '!!../../lib/tw-recolor/build!../sound-editor/icon--undo.svg';
 
 import styles from './asset-viewer.css';
 
 const BufferedInput = BufferedInputHOC(Input);
+
+loader.config({monaco});
 
 const messages = defineMessages({
     asset: {
@@ -102,11 +105,11 @@ const AssetViewerComponent = props => (
                             fontSize: 13,
                             tabSize: 4,
                             selectionHighlight: false,
-                            occurrencesHighlight: false,
+                            occurrencesHighlight: 'off',
                             renderWhitespace: 'none'
                         }}
                         onChange={props.onChangeText}
-                        editorDidMount={props.onEditorDidMount}
+                        onMount={props.onEditorDidMount}
                     />
                 </div>
                 <div className={styles.infoRow}>

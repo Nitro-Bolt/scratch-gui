@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, {useEffect, useMemo, useState} from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import {connect} from 'react-redux';
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import monaco from '../../lib/monaco';
 import Modal from '../../containers/modal.jsx';
 import Box from '../box/box.jsx';
 import dropdownCaret from '../menu-bar/dropdown-caret.svg';

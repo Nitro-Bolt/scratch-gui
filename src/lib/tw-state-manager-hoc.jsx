@@ -608,7 +608,7 @@ const TWStateManager = function (WrappedComponent) {
         reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         routingStyle: PropTypes.oneOf(Object.keys(routers)),
         username: PropTypes.string,
-        storeSettingsInURL: PropTypes.boolean,
+        storeSettingsInURL: PropTypes.bool,
         vm: PropTypes.instanceOf(VM)
     };
     StateManagerComponent.defaultProps = {

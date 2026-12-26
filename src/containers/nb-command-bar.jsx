@@ -446,7 +446,7 @@ CommandBar.propTypes = {
     }).isRequired,
     preferences: PropTypes.object.isRequired,
     getCommands: PropTypes.func.isRequired,
-    sprites: PropTypes.array.isRequired,
+    sprites: PropTypes.object.isRequired,
     vm: PropTypes.shape({
         setEditingTarget: PropTypes.func.isRequired,
         postSpriteInfo: PropTypes.func.isRequired,

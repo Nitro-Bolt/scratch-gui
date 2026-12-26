@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, {useEffect, useMemo, useRef} from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import {SequenceMatcher} from 'difflib';
-import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import monaco from '../../lib/monaco';
 
 import styles from './text-diff.css';
 
