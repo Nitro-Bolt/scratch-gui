@@ -5,7 +5,6 @@ import {FormattedMessage} from 'react-intl';
 import deleteIcon from './delete.svg';
 import resetIcon from './reset.svg';
 import styles from './key-input.css';
-import { getPressedKey } from '../../lib/nb-keybinds';
 
 export class KeybindClass {
     constructor (object) {
@@ -58,7 +57,7 @@ class KeyInput extends React.Component {
 
     handleListen (e) {
         e.preventDefault();
-        if (['Control', 'Shift', 'Alt', 'Meta', 'AltGraph'].includes(e.key)) return;
+        if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;
         document.removeEventListener('keydown', this.handleListen);
         this.handleChange(e);
     }
@@ -68,17 +67,15 @@ class KeyInput extends React.Component {
         if (e.key === 'Backspace') {
             shortcut = {disabled: true};
         } else if (e.key !== 'Escape') {
-            const altGr = e.getModifierState('AltGraph');
-            const ctrl = navigator.userAgent.includes('Mac') ? e.metaKey : e.ctrlKey;
             shortcut = new KeybindClass({
-                ctrl: ctrl || altGr,
+                ctrl: e.ctrlKey,
                 shift: e.shiftKey,
-                alt: e.altKey || altGr,
-                key: getPressedKey(e)
+                alt: e.altKey,
+                key: e.key
             });
         }
         if (!['Backspace', 'Escape'].includes(e.key)) this.props.onChange(shortcut);
-        this.setState(shortcut ? {listening: false, shortcut} : {listening: false});
+        this.setState({listening: false, shortcut});
     }
 
     handleClick () {

@@ -67,13 +67,6 @@ export const defaultKeybinds = {
     'undo': {ctrl: true, key: 'z'}
 };
 
-// Some keyboard layouts treat Ctrl + Alt as AltGr
-export const getPressedKey = (event) => {
-    const usesAlt = event.altKey || event.getModifierState('AltGraph');
-    const match = usesAlt && /^(?:Key|Digit)(.)$/.exec(event.code);
-    return match ? match[1].toLowerCase() : event.key;
-};
-
 /**
  * @param {Keybind} shortcut The shortcut required to run the callback
  * @param {((event: KeyboardEvent) => {})} callback What happens when key is pressed
@@ -98,11 +91,10 @@ export const registerKeybind = (shortcut, callback) => {
             ['INPUT', 'TEXTAREA'].includes(event.target.tagName)
         ) return;
 
-        const altGr = event.getModifierState('AltGraph');
         if (
-            (shortcut.key.toString().toLowerCase() === getPressedKey(event).toLowerCase()) &&
-            (!!shortcut.ctrl === (ctrl || altGr)) &&
-            (!!shortcut.alt === (event.altKey || altGr)) &&
+            (shortcut.key.toString().toLowerCase() === event.key.toString().toLowerCase()) &&
+            (!!shortcut.ctrl === ctrl) &&
+            (!!shortcut.alt === event.altKey) &&
             (!!shortcut.shift === event.shiftKey)) {
 
             event.preventDefault();
