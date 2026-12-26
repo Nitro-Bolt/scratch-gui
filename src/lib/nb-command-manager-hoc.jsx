@@ -22,6 +22,7 @@ import { activateTab } from '../reducers/editor-tab.js';
 import isScratchDesktop from './isScratchDesktop.js';
 import { openGitBranchMenu } from '../reducers/menus.js';
 import { setFullScreen } from '../reducers/mode.js';
+import {getPressedKey} from './nb-keybinds.js';
 
 /**
  * @typedef {Object} Keybind
@@ -329,10 +330,11 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 ['INPUT', 'TEXTAREA'].includes(event.target.tagName)
             ) return;
 
+            const altGr = event.getModifierState('AltGraph');
             if (
-                (shortcut.key.toString().toLowerCase() === event.key.toString().toLowerCase()) &&
-                (!!shortcut.ctrl === ctrl) &&
-                (!!shortcut.alt === event.altKey) &&
+                (shortcut.key.toString().toLowerCase() === getPressedKey(event).toLowerCase()) &&
+                (!!shortcut.ctrl === (ctrl || altGr)) &&
+                (!!shortcut.alt === (event.altKey || altGr)) &&
                 (!!shortcut.shift === event.shiftKey)) {
 
                 event.preventDefault();
