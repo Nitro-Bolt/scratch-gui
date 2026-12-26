@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { defineMessages } from 'react-intl';
 import {connect} from 'react-redux';
 import bindAll from 'lodash.bindall';
@@ -311,7 +311,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
      * @param {string} commandId The ID of the command, used for emitting events when keybind pressed
      */
     const registerCommand = (shortcut, commandId, callback) => {
-        const handleKeyboardEvent = useCallback((
+        const handleKeyboardEvent = (
             /**
              * @type {KeyboardEvent}
              */
@@ -338,21 +338,19 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 event.preventDefault();
                 window.dispatchEvent(new Event(`command://${commandId}`));
             }
-        }, [shortcut, commandId]);
+        };
 
-        const handleRunCommand = useCallback(() => {
+        const handleRunCommand = () => {
             callback?.();
+        };
+
+        document.addEventListener('keydown', handleKeyboardEvent);
+        window.addEventListener(`command://${commandId}`, handleRunCommand);
+
+        return (() => {
+            document.removeEventListener('keydown', handleKeyboardEvent);
+            window.removeEventListener(`command://${commandId}`, handleRunCommand);
         });
-
-        useEffect(() => {
-            document.addEventListener('keydown', handleKeyboardEvent);
-            window.addEventListener(`command://${commandId}`, handleRunCommand);
-
-            return (() => {
-                document.removeEventListener('keydown', handleKeyboardEvent);
-                window.removeEventListener(`command://${commandId}`, handleRunCommand);
-            });
-        }, [handleKeyboardEvent, handleRunCommand]);
     };
 
     /**
@@ -364,17 +362,21 @@ const NBCommandManagerHOC = function (WrappedComponent) {
         preferences,
         ...callbacks
     }) => {
-        const commands = getCommands();
-        for (const commandId of Object.keys(commands)) {
-            if (!commandMessages[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have message');
-            if (!callbacks[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have callback');
-            registerCommand(
-                preferences['keybind-'.concat(commandId)] ??
-                    commands[commandId].defaultKeybind,
-                commandId,
-                callbacks[commandId]
-            );
-        }
+        useEffect(() => {
+            const remove = [];
+            const commands = getCommands();
+            for (const commandId of Object.keys(commands)) {
+                if (!commandMessages[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have message');
+                if (!callbacks[commandId]) console.warn('KeybindRegistrar:', commandId, 'does not have callback');
+                remove.push(registerCommand(
+                    preferences['keybind-'.concat(commandId)] ??
+                        commands[commandId].defaultKeybind,
+                    commandId,
+                    callbacks[commandId]
+                ));
+            }
+            return () => remove.map(v => v());
+        }, [preferences]);
 
         return children;
     };
