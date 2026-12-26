@@ -202,13 +202,13 @@ importers:
         version: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2464497a4510214f563198b95842051f981db888(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)
       scratch-render:
         specifier: github:Nitro-Bolt/scratch-render#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/d09c562b843b03b8534b86632ac78287dca0a4c2(@turbowarp/scratch-render-fonts@1.0.0)
+        version: https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/c3bb0d503ae7a06ec1d0f5f4c3a4d76e81c2a03f(@turbowarp/scratch-render-fonts@1.0.0)
       scratch-storage:
         specifier: github:Nitro-Bolt/scratch-storage#develop
         version: https://codeload.github.com/Nitro-Bolt/scratch-storage/tar.gz/c106abef0e53ade34c31145202d82843b63a5ac8(webpack@5.113.0)
       scratch-vm:
         specifier: github:Nitro-Bolt/scratch-vm#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b39b8ce0510d950de263e9227ba0ce189ebf4c6c(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0))
+        version: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b6fd6be157f32fe2de5968c7a413c42f363c47e0(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0))
       style-loader:
         specifier: ^4.0.0
         version: 4.0.0(webpack@5.113.0)
@@ -3341,8 +3341,8 @@ packages:
     resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-parser/tar.gz/f860d1f2f21c261a68a8f3d3193c18f2052f654c}
     version: 0.0.0-development
 
-  scratch-render@https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/d09c562b843b03b8534b86632ac78287dca0a4c2:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/d09c562b843b03b8534b86632ac78287dca0a4c2}
+  scratch-render@https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/c3bb0d503ae7a06ec1d0f5f4c3a4d76e81c2a03f:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/c3bb0d503ae7a06ec1d0f5f4c3a4d76e81c2a03f}
     version: 0.1.0
 
   scratch-sb1-converter@0.2.7:
@@ -3356,8 +3356,8 @@ packages:
   scratch-translate-extension-languages@1.0.7:
     resolution: {integrity: sha512-6+bQU9iVYv23T8J0SjpV6MTugm0y8myh/4DPgu1BGfccysdkaWzu3MkNGQyQRUlbqAiW9wM7ctfv3USPEkzTgg==}
 
-  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b39b8ce0510d950de263e9227ba0ce189ebf4c6c:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b39b8ce0510d950de263e9227ba0ce189ebf4c6c}
+  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b6fd6be157f32fe2de5968c7a413c42f363c47e0:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b6fd6be157f32fe2de5968c7a413c42f363c47e0}
     version: 2.1.46
     peerDependencies:
       '@turbowarp/scratch-svg-renderer': ^2.0.0
@@ -7116,7 +7116,7 @@ snapshots:
       ajv: 8.20.0
       pify: 4.0.1
 
-  scratch-render@https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/d09c562b843b03b8534b86632ac78287dca0a4c2(@turbowarp/scratch-render-fonts@1.0.0):
+  scratch-render@https://codeload.github.com/Nitro-Bolt/scratch-render/tar.gz/c3bb0d503ae7a06ec1d0f5f4c3a4d76e81c2a03f(@turbowarp/scratch-render-fonts@1.0.0):
     dependencies:
       '@turbowarp/ancient-hull.js': 0.2.13
       '@turbowarp/nanolog': 1.0.1
@@ -7143,7 +7143,7 @@ snapshots:
 
   scratch-translate-extension-languages@1.0.7: {}
 
-  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b39b8ce0510d950de263e9227ba0ce189ebf4c6c(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0)):
+  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b6fd6be157f32fe2de5968c7a413c42f363c47e0(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0)):
     dependencies:
       '@turbowarp/json': 0.1.2
       '@turbowarp/jszip': 4.0.0
