@@ -19,7 +19,7 @@ import { openBackdropLibrary,
 } from '../reducers/modals.js';
 import { openDebugger } from '../reducers/debugger.js';
 import { activateTab } from '../reducers/editor-tab.js';
-import isScratchDesktop from './isScratchDesktop.js';
+import isScratchDesktop, { notScratchDesktop } from './isScratchDesktop.js';
 import { openGitBranchMenu } from '../reducers/menus.js';
 import { setFullScreen } from '../reducers/mode.js';
 import {getPressedKey} from './nb-keybinds.js';
@@ -573,7 +573,7 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     category: null,
                     defaultKeybind: {
                         ctrl: true,
-                        shift: true,
+                        shift: notScratchDesktop(),
                         key: 'n'
                     }
                 },
