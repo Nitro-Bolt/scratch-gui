@@ -22,7 +22,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    outline: 1px solid $ui-black-transparent;
+    border: 1px solid $ui-black-transparent;
     border-top-right-radius: $space;
     border-bottom-right-radius: $space;
 }
