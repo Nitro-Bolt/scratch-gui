@@ -191,6 +191,7 @@ class TableMonitorScroller extends React.Component {
         return (
             <div style={{position: 'relative', width: '100%', height: bodyHeight}}>
                 <MultiGrid
+                    activeValue={this.props.activeValue}
                     categoryColor={this.props.categoryColor}
                     cellRenderer={this.cellRenderer}
                     columnCount={columnCount + 2}
@@ -202,6 +203,7 @@ class TableMonitorScroller extends React.Component {
                     rowHeight={({index}) => (index === 0 ? 20 : 24)}
                     scrollToColumn={scrollToColumn}
                     scrollToRow={scrollToRow}
+                    values={values}
                     width={width}
                 />
                 {isEmpty && (

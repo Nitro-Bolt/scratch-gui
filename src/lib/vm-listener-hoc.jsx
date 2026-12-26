@@ -231,7 +231,6 @@ const vmListenerHOC = function (WrappedComponent) {
         }
         render () {
             const {
-                /* eslint-disable no-unused-vars */
                 attachKeyboardEvents,
                 isEditorObscured,
                 isEditorUsable,

@@ -14,10 +14,10 @@ import {STAGE_SIZE_MODES} from '../../lib/layout-constants';
 
 import fullScreenIcon from './icon--fullscreen.svg';
 import unFullScreenIcon from './icon--unfullscreen.svg';
-import largeStageIcon from '!../../lib/tw-recolor/build!./icon--large-stage.svg';
-import smallStageIcon from '!../../lib/tw-recolor/build!./icon--small-stage.svg';
-import hiddenStageIcon from '!../../lib/tw-recolor/build!./icon--hidden-stage.svg';
-import fullStageIcon from '!../../lib/tw-recolor/build!./icon--full-stage.svg';
+import largeStageIcon from '!!../../lib/tw-recolor/build!./icon--large-stage.svg';
+import smallStageIcon from '!!../../lib/tw-recolor/build!./icon--small-stage.svg';
+import hiddenStageIcon from '!!../../lib/tw-recolor/build!./icon--hidden-stage.svg';
+import fullStageIcon from '!!../../lib/tw-recolor/build!./icon--full-stage.svg';
 import settingsIcon from './icon--settings.svg';
 import debuggerIcon from './icon--debugger.svg';
 
@@ -94,7 +94,7 @@ const StageHeaderComponent = function (props) {
         vm
     } = props;
 
-    let header = null;
+    let header;
 
     const stageDimensions = getStageDimensions(stageSize, customStageSize, isFullScreen || isEmbedded, isPlayerOnly);
 

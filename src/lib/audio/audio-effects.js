@@ -1,4 +1,3 @@
-/* eslint-disable valid-jsdoc */
 import EchoEffect from './effects/echo-effect.js';
 import RobotEffect from './effects/robot-effect.js';
 import VolumeEffect from './effects/volume-effect.js';

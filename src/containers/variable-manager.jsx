@@ -57,7 +57,7 @@ class VariableManager extends React.Component {
     onSubmitEdit (event, optTargetId) {
         event.preventDefault();
         const vm = this.props.vm;
-        const workspace = Blockly.getMainWorkspace();
+        const workspace = window.ScratchBlocks.getMainWorkspace();
 
         const editingVariable = this.state.editingVariable;
         if (Object.keys(editingVariable).length === 0) return;
@@ -86,7 +86,7 @@ class VariableManager extends React.Component {
                 }
             }
 
-            let nameAlreadyUsed = false;
+            let nameAlreadyUsed;
             if (target.isStage) {
             // Global variables must not conflict with any global variables or local variables in any sprite.
                 const existingNames = vm.runtime.getAllVarNamesOfType(variable.varType);

@@ -17,7 +17,7 @@ const MonitorList = props => (
             ...stageSizeToTransform(props.stageSize)
         }}
     >
-        {props.monitors && props.monitors.valueSeq().filter(m => m.visible)
+        {props.monitors && props.monitors.values().filter(m => m.visible)
             .map(monitorData => (
                 <Monitor
                     draggable={props.draggable}
@@ -28,12 +28,10 @@ const MonitorList = props => (
                     max={monitorData.sliderMax}
                     min={monitorData.sliderMin}
                     mode={monitorData.mode}
-                    monitorContent={monitorData.monitorContent}
                     opcode={monitorData.opcode}
                     params={monitorData.params}
                     spriteName={monitorData.spriteName}
                     targetId={monitorData.targetId}
-                    value={monitorData.value}
                     width={monitorData.width}
                     x={monitorData.x}
                     y={monitorData.y}
@@ -47,7 +45,7 @@ const MonitorList = props => (
 MonitorList.propTypes = {
     draggable: PropTypes.bool.isRequired,
     monitors: PropTypes.shape({
-        valueSeq: PropTypes.func
+        values: PropTypes.func
     }),
     onMonitorChange: PropTypes.func.isRequired,
     stageSize: PropTypes.shape({

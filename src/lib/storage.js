@@ -1,4 +1,4 @@
-import ScratchStorage from '@nitro-bolt/scratch-storage';
+import ScratchStorage from 'scratch-storage';
 
 import defaultProject from './default-project';
 
@@ -80,7 +80,7 @@ class Storage extends ScratchStorage {
     }
     cacheDefaultProject () {
         const defaultProjectAssets = defaultProject(this.translator);
-        defaultProjectAssets.forEach(asset => this.builtinHelper._store(
+        defaultProjectAssets.forEach(asset => this.cache(
             this.AssetType[asset.assetType],
             this.DataFormat[asset.dataFormat],
             asset.data,

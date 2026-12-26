@@ -1,21 +1,12 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {closeSettingsModal} from '../reducers/modals';
 import SettingsModalComponent from '../components/tw-settings-modal/settings-modal.jsx';
 import {defaultStageSize} from '../reducers/custom-stage-size';
 
-const messages = defineMessages({
-    newFramerate: {
-        defaultMessage: 'New framerate:',
-        description: 'Prompt shown to choose a new framerate',
-        id: 'tw.menuBar.newFramerate'
-    }
-});
-
-class UsernameModal extends React.Component {
+class SettingsModal extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
@@ -90,7 +81,6 @@ class UsernameModal extends React.Component {
     }
     render () {
         const {
-            /* eslint-disable no-unused-vars */
             onClose,
             /* eslint-enable no-unused-vars */
             ...props
@@ -123,8 +113,7 @@ class UsernameModal extends React.Component {
     }
 }
 
-UsernameModal.propTypes = {
-    intl: intlShape,
+SettingsModal.propTypes = {
     onClose: PropTypes.func,
     onSetPackagerOptions: PropTypes.func,
     vm: PropTypes.shape({
@@ -178,7 +167,7 @@ const mapDispatchToProps = dispatch => ({
     onClose: () => dispatch(closeSettingsModal())
 });
 
-export default injectIntl(connect(
+export default connect(
     mapStateToProps,
     mapDispatchToProps
-)(UsernameModal));
+)(SettingsModal);

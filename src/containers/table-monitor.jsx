@@ -6,7 +6,10 @@ import {connect} from 'react-redux';
 import {getEventXY} from '../lib/touch-utils';
 import {getVariableValue, setVariableValue} from '../lib/variable-utils';
 import TableMonitorComponent from '../components/monitor/table-monitor.jsx';
+import {getMonitorValue} from '../lib/monitor-adapter.js';
 import {safeStringify} from '../lib/tw-safe-stringify.js';
+
+const EMPTY_TABLE = [];
 
 class TableMonitor extends React.Component {
     constructor (props) {
@@ -20,21 +23,44 @@ class TableMonitor extends React.Component {
             'handleFocus',
             'handleResizeMouseDown',
             'handleAddRow',
-            'handleAddColumn'
+            'handleAddColumn',
+            'handleAfterExecute'
         ]);
 
         this.state = {
             activeRowIndex: null,
             activeColIndex: null,
             activeValue: null,
+            value: this.cloneTableValue(getMonitorValue(props.vm, props.id)),
             inputDidChange: false,
             width: props.width || 200,
             height: props.height || 200
         };
     }
 
+    componentDidMount () {
+        this.props.vm.runtime.on('AFTER_EXECUTE', this.handleAfterExecute);
+    }
+
+    componentWillUnmount () {
+        this.props.vm.runtime.off('AFTER_EXECUTE', this.handleAfterExecute);
+    }
+
+    handleAfterExecute () {
+        const monitor = this.props.vm.runtime.getMonitorState().get(this.props.id);
+        if (!monitor?.visible) return;
+        const table = Array.isArray(monitor.value) ? monitor.value : EMPTY_TABLE;
+        const previous = this.state.value;
+        const changed = table.length !== previous.length || table.some((row, index) => {
+            const cells = Array.isArray(row) ? row : EMPTY_TABLE;
+            return cells.length !== previous[index].length ||
+                cells.some((cell, column) => !Object.is(cell, previous[index][column]));
+        });
+        if (changed) this.setState({value: this.cloneTableValue(table)});
+    }
+
     getTableValue (rowIndex, colIndex) {
-        const {value} = this.props;
+        const {value} = this.state;
         if (!Array.isArray(value) || !Array.isArray(value[rowIndex])) {
             return '';
         }
@@ -269,6 +295,7 @@ class TableMonitor extends React.Component {
         return (
             <TableMonitorComponent
                 {...props}
+                value={this.state.value}
                 activeRowIndex={this.state.activeRowIndex}
                 activeColIndex={this.state.activeColIndex}
                 activeValue={this.state.activeValue}
@@ -296,12 +323,6 @@ TableMonitor.propTypes = {
         height: PropTypes.number
     }),
     targetId: PropTypes.string,
-    value: PropTypes.arrayOf(
-        PropTypes.arrayOf(
-            PropTypes.oneOfType([
-                PropTypes.number,
-                PropTypes.string
-            ]))),
     vm: PropTypes.instanceOf(VM),
     width: PropTypes.number,
     x: PropTypes.number,

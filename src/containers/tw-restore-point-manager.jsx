@@ -12,10 +12,10 @@ import RestorePointAPI from '../lib/tw-restore-point-api';
 import log from '../lib/log';
 import downloadBlob from '../lib/download-blob.js';
 
-/* eslint-disable no-alert */
 
 const SAVE_DELAY = 250;
 const MINIMUM_SAVE_TIME = 1000;
+const MAX_RUNNING_DELAY = 1000 * 60 * 10;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -69,6 +69,8 @@ class TWRestorePointManager extends React.Component {
             exportingRestorePoints: []
         };
         this.timeout = null;
+        this.restorePointDue = false;
+        this.runningDelayExpired = false;
     }
 
     componentDidMount () {
@@ -91,6 +93,10 @@ class TWRestorePointManager extends React.Component {
                 restorePoints: []
             });
         }
+    }
+
+    componentDidUpdate () {
+        this.createRestorePointIfDue();
     }
 
     componentWillUnmount () {
@@ -232,16 +238,42 @@ class TWRestorePointManager extends React.Component {
             return;
         }
         this.timeout = setTimeout(() => {
-            this.createRestorePoint(RestorePointAPI.TYPE_AUTOMATIC).then(() => {
-                this.timeout = null;
-            });
+            this.restorePointDue = true;
+            this.timeout = setTimeout(() => {
+                this.runningDelayExpired = true;
+                this.createRestorePointIfDue();
+            }, MAX_RUNNING_DELAY);
+            this.createRestorePointIfDue();
         }, this.state.interval);
+    }
+
+    createRestorePointIfDue () {
+        if (
+            !this.restorePointDue ||
+            !this.props.isShowingProject ||
+            (this.props.isRunning && !this.runningDelayExpired)
+        ) {
+            return;
+        }
+
+        // cancel any secondary timeout that may be running
+        // but leave timeout set so we don't queue up another one yet
+        clearTimeout(this.timeout);
+
+        this.restorePointDue = false;
+        this.runningDelayExpired = false;
+
+        this.createRestorePoint(RestorePointAPI.TYPE_AUTOMATIC).then(() => {
+            this.timeout = null;
+        });
     }
 
     cancelQueuedRestorePoint () {
         if (this.timeout) {
             clearTimeout(this.timeout);
             this.timeout = null;
+            this.restorePointDue = false;
+            this.runningDelayExpired = false;
         }
     }
 
@@ -341,6 +373,7 @@ TWRestorePointManager.propTypes = {
     onCloseModal: PropTypes.func.isRequired,
     loadingState: PropTypes.oneOf(LoadingStates).isRequired,
     isShowingProject: PropTypes.bool.isRequired,
+    isRunning: PropTypes.bool.isRequired,
     isModalVisible: PropTypes.bool.isRequired,
     hasEverEnteredEditor: PropTypes.bool.isRequired,
     vm: PropTypes.shape({
@@ -359,6 +392,7 @@ const mapStateToProps = state => ({
     projectTitle: state.scratchGui.projectTitle,
     loadingState: state.scratchGui.projectState.loadingState,
     isShowingProject: getIsShowingProject(state.scratchGui.projectState.loadingState),
+    isRunning: state.scratchGui.vmStatus.running,
     isModalVisible: state.scratchGui.modals.restorePointModal,
     hasEverEnteredEditor: state.scratchGui.mode.hasEverEnteredEditor,
     vm: state.scratchGui.vm

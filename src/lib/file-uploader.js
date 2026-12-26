@@ -301,9 +301,9 @@ const assetUpload = function (fileData, fileType, fileExtension, storage, handle
 
 const spriteUpload = function (fileData, fileType, spriteName, vm, handleSprite, handleError = () => {}) {
     switch (fileType) {
-    case '':
     // scratch-vm specifies application/x.scratch.sprite3 for sprite3 files. Real packages in the
     // wild use hyphens instead of periods. We'll just support all of the reasonable variations.
+    case '':
     case 'application/x-scratch2-sprite':
     case 'application/x-scratch3-sprite':
     case 'application/x.scratch2.sprite':

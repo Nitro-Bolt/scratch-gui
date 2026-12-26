@@ -1,20 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import VM from 'scratch-vm';
+import ScalarMonitorValue from '../../containers/scalar-monitor-value.jsx';
 import styles from './monitor.css';
 
-const LargeMonitor = ({categoryColor, monitorContent, value}) => (
+const LargeMonitor = ({categoryColor, id, vm}) => (
     <div className={styles.largeMonitor}>
-        <div
+        <ScalarMonitorValue
             className={styles.largeValue}
+            id={id}
             style={{
                 background: categoryColor.background,
                 color: categoryColor.text
             }}
-        >
-            {monitorContent ? (
-                <div dangerouslySetInnerHTML={{__html: monitorContent}} />
-            ) : value}
-        </div>
+            vm={vm}
+        />
     </div>
 );
 
@@ -23,11 +23,8 @@ LargeMonitor.propTypes = {
         background: PropTypes.string.isRequired,
         text: PropTypes.string.isRequired
     }).isRequired,
-    monitorContent: PropTypes.string,
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ])
+    id: PropTypes.string.isRequired,
+    vm: PropTypes.instanceOf(VM).isRequired
 };
 
 export default LargeMonitor;

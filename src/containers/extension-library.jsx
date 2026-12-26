@@ -403,7 +403,6 @@ class ExtensionLibrary extends React.PureComponent {
                     })
                     .catch(err => {
                         log.error(err);
-                        // eslint-disable-next-line no-alert
                         alert(err);
                     });
             }
@@ -413,7 +412,6 @@ class ExtensionLibrary extends React.PureComponent {
         let library = null;
         let tags = extensionTags;
         if (this.state.galleryBySource || this.state.galleryTimedOut) {
-            library = extensionLibraryContent.map(toLibraryItem);
             const locale = this.props.intl.locale;
 
             tags = [
@@ -539,7 +537,7 @@ ExtensionLibrary.propTypes = {
     onOpenCustomExtensionModal: PropTypes.func,
     onRequestClose: PropTypes.func,
     visible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired // eslint-disable-line react/no-unused-prop-types
+    vm: PropTypes.instanceOf(VM).isRequired
 };
 
 export default injectIntl(ExtensionLibrary);

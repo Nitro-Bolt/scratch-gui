@@ -23,7 +23,7 @@ jobs:
           node-version: 26
 
       - name: Update dependencies
-        run: pnpm update scratch-vm scratch-blocks scratch-render scratch-paint scratch-l10n
+        run: pnpm update scratch-vm scratch-blocks scratch-render scratch-paint scratch-l10n scratch-storage
 
       - name: Check for changes
         id: changes

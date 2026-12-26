@@ -14,7 +14,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {getCustomAddons, storeAddon, removeAddon} from '../lib/nb-custom-addons.js';
+import {getCustomAddons} from '../lib/nb-custom-addons.js';
 import {TextDecoder} from '../lib/tw-text-encoder.js';
 import IntlMessageFormat from 'intl-messageformat';
 import SettingsStore from './settings-store-singleton';
@@ -32,9 +32,8 @@ import * as conditionalStyles from './conditional-style';
 import getPrecedence from './addon-precedence';
 import reduxInstance from './redux';
 
-/* eslint-disable no-console */
 
-const noop = () => {};
+
 
 const escapeHTML = str => str.replace(/([<>'"&])/g, (_, l) => `&#${l.charCodeAt(0)};`);
 const kebabCaseToCamelCase = str => str.replace(/-([a-z])/g, g => g[1].toUpperCase());
@@ -121,7 +120,6 @@ const removeMutationObserverCallback = callback => {
 };
 
 const getEditorMode = () => {
-    // eslint-disable-next-line no-use-before-define
     const mode = reduxInstance.state.scratchGui.mode;
     if (mode.isEmbedded) return 'embed';
     if (mode.isFullScreen) return 'fullscreen';
@@ -575,7 +573,6 @@ class Tab extends EventTargetShim {
                 const block = gesture && gesture.targetBlock_;
                 const group = ScratchBlocks.ContextMenu.currentGroup;
 
-                // eslint-disable-next-line no-shadow
                 for (const {callback, workspace, blocks, flyout, comments} of contextMenuCallbacks) {
                     const injectMenu =
                         // Workspace
@@ -609,7 +606,6 @@ class Tab extends EventTargetShim {
             return Promise.reject(new Error('Clipboard API not supported'));
         }
         const items = [
-            // eslint-disable-next-line no-undef
             new ClipboardItem({
                 'image/png': dataURLToBlob(dataURL)
             })
@@ -747,7 +743,7 @@ class AddonRunner {
         this.resources = null;
 
         this.publicAPI = {
-            global,
+            global: globalThis,
             console,
             addon: {
                 tab: new Tab(id),

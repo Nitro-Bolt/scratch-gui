@@ -4,7 +4,6 @@ import {compose} from 'redux';
 import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
 import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
-import bowser from 'bowser';
 import React from 'react';
 
 import VM from 'scratch-vm';
@@ -15,7 +14,6 @@ import CommunityButton from './community-button.jsx';
 import ShareButton from './share-button.jsx';
 import {ComingSoonTooltip} from '../coming-soon/coming-soon.jsx';
 import Divider from '../divider/divider.jsx';
-import SaveStatus from './save-status.jsx';
 import ProjectWatcher from '../../containers/project-watcher.jsx';
 import MenuBarMenu from './menu-bar-menu.jsx';
 import MenuLabel from './tw-menu-label.jsx';
@@ -29,7 +27,6 @@ import MenuBarHOC from '../../containers/menu-bar-hoc.jsx';
 import SettingsMenu from './settings-menu.jsx';
 import settingsMenuStyles from './settings-menu.css';
 
-import FramerateChanger from '../../containers/tw-framerate-changer.jsx';
 import CloudVariablesToggler from '../../containers/tw-cloud-toggler.jsx';
 import TWSaveStatus from './tw-save-status.jsx';
 import TWNews from './tw-news.jsx';
@@ -99,15 +96,11 @@ import log from '../../lib/log';
 
 import styles from './menu-bar.css';
 
-import helpIcon from '../../lib/assets/icon--tutorials.svg';
-import mystuffIcon from './icon--mystuff.png';
-import profileIcon from './icon--profile.png';
 import remixIcon from './icon--remix.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import aboutIcon from './icon--about.svg';
 import fileIcon from './icon--file.svg';
 import editIcon from './icon--edit.svg';
-import addonsIcon from './addons.svg';
 import errorIcon from './tw-error.svg';
 import gitIcon from './nb-git.svg';
 import checkIcon from './check.svg';
@@ -122,14 +115,6 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import {isScratchDesktop, notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
-
-const ariaMessages = defineMessages({
-    tutorials: {
-        id: 'gui.menuBar.tutorialsLibrary',
-        defaultMessage: 'Tutorials',
-        description: 'accessibility text for the tutorials button'
-    }
-});
 
 const twMessages = defineMessages({
     compileError: {
@@ -382,13 +367,13 @@ class MenuBar extends React.Component {
                         );
                         if (!rollbackResult || !rollbackResult.success) {
                             throw new Error(rollbackResult && rollbackResult.error ? rollbackResult.error :
-                                'Could not restore the previous Git branch');
+                                'Could not restore the previous Git branch', {cause: error});
                         }
                         if (projectLoadStarted) {
                             const previousProject = await window.Git.readProject(this.props.gitProjectPath);
                             if (!previousProject || !previousProject.success) {
                                 throw new Error(previousProject && previousProject.error ? previousProject.error :
-                                    'Could not restore the previous Git project');
+                                    'Could not restore the previous Git project', {cause: error});
                             }
                             this.props.vm.quit();
                             await this.props.vm.loadProject(previousProject.data);
@@ -550,7 +535,7 @@ class MenuBar extends React.Component {
         default: {
             return (<FormattedMessage
                 defaultMessage="Restore"
-                description="Menu bar item for restoring the last deleted item in its disabled state." /* eslint-disable-line max-len */
+                description="Menu bar item for restoring the last deleted item in its disabled state."
                 id="gui.menuBar.restore"
             />);
         }
@@ -830,7 +815,6 @@ class MenuBar extends React.Component {
                                                                 >
                                                                     <FormattedMessage
                                                                         defaultMessage="Save to {file}"
-                                                                        // eslint-disable-next-line max-len
                                                                         description="Menu bar item to save project to an existing file on the user's computer"
                                                                         id="tw.saveTo"
                                                                         values={{
@@ -839,11 +823,9 @@ class MenuBar extends React.Component {
                                                                     />
                                                                 </MenuItem>
                                                             )}
-                                                            {/* eslint-disable-next-line max-len */}
                                                             <MenuItem onClick={this.getSaveToComputerHandler(extended.saveAsNew)}>
                                                                 <FormattedMessage
                                                                     defaultMessage="Save as..."
-                                                                    // eslint-disable-next-line max-len
                                                                     description="Menu bar item to select a new file to save the project as"
                                                                     id="tw.saveAs"
                                                                 />
@@ -858,7 +840,6 @@ class MenuBar extends React.Component {
                                                             {extended.available ? (
                                                                 <FormattedMessage
                                                                     defaultMessage="Save to separate file..."
-                                                                    // eslint-disable-next-line max-len
                                                                     description="Download the project once, without being able to easily save to the same spot"
                                                                     id="tw.oldDownload"
                                                                 />
@@ -883,7 +864,6 @@ class MenuBar extends React.Component {
                                             >
                                                 <FormattedMessage
                                                     defaultMessage="Package project"
-                                                    // eslint-disable-next-line max-len
                                                     description="Menu bar item to open the current project in the packager"
                                                     id="tw.menuBar.package"
                                                 />
@@ -1117,7 +1097,6 @@ class MenuBar extends React.Component {
                                             ) : (
                                                 <FormattedMessage
                                                     defaultMessage="Cloud Variables are not Available"
-                                                    // eslint-disable-next-line max-len
                                                     description="Menu bar item for when cloud variables are not available"
                                                     id="tw.menuBar.cloudUnavailable"
                                                 />
@@ -1193,25 +1172,6 @@ class MenuBar extends React.Component {
                             </MenuLabel>
                         )}
 
-                        {false && (
-                            <div
-                                className={classNames(styles.menuBarItem, styles.hoverable)}
-                            >
-                                <img
-                                    src={addonsIcon}
-                                    draggable={false}
-                                    width={20}
-                                    height={20}
-                                />
-                                <span className={styles.collapsibleLabel}>
-                                    <FormattedMessage
-                                        defaultMessage="Addons"
-                                        description="Button to open addon settings"
-                                        id="tw.menuBar.addons"
-                                    />
-                                </span>
-                            </div>
-                        )}
                     </div>
 
                     <Divider className={styles.divider} />
@@ -1246,11 +1206,9 @@ class MenuBar extends React.Component {
                                             <ShareButton
                                                 className={styles.menuBarButton}
                                                 isShared={this.props.isShared}
-                                                /* eslint-disable react/jsx-no-bind */
                                                 onClick={() => {
                                                     this.handleClickShare(waitForUpdate);
                                                 }}
-                                                /* eslint-enable react/jsx-no-bind */
                                             />
                                         )
                                     }
@@ -1277,11 +1235,9 @@ class MenuBar extends React.Component {
                                         waitForUpdate => (
                                             <CommunityButton
                                                 className={styles.menuBarButton}
-                                                /* eslint-disable react/jsx-no-bind */
                                                 onClick={() => {
                                                     this.handleClickSeeCommunity(waitForUpdate);
                                                 }}
-                                                /* eslint-enable react/jsx-no-bind */
                                             />
                                         )
                                     }

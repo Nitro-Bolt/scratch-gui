@@ -22,5 +22,6 @@ jobs:
         node-version: 26
         cache: pnpm
     - run: pnpm install --frozen-lockfile
-    - run: pnpm run build
+    - run: pnpm run test:lint
+    - run: pnpm run webpack
     - run: pnpm run test:unit

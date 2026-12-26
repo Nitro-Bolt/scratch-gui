@@ -85,8 +85,10 @@ const BLOCKS_MAP = {
 };
 
 let customBlockColors = {};
+let customBlockColorsVersion = 0;
 const setCustomBlockColors = colors => {
     customBlockColors = colors || {};
+    customBlockColorsVersion++;
 };
 
 let themeObjectsCreated = 0;
@@ -98,11 +100,15 @@ class Theme {
         this.id = ++themeObjectsCreated;
         /** @readonly */
         this.accent = Object.prototype.hasOwnProperty.call(ACCENT_MAP, accent) ||
-            Object.prototype.hasOwnProperty.call(accent, 'primaryColor') ? accent : ACCENT_DEFAULT;
+            (accent && Object.hasOwn(accent, 'primaryColor')) ? accent : ACCENT_DEFAULT;
         /** @readonly */
         this.gui = Object.prototype.hasOwnProperty.call(GUI_MAP, gui) ? gui : GUI_DEFAULT;
         /** @readonly */
         this.blocks = Object.prototype.hasOwnProperty.call(BLOCKS_MAP, blocks) ? blocks : BLOCKS_DEFAULT;
+
+        this._guiColors = null;
+        this._blockColors = null;
+        this._blockColorsVersion = -1;
     }
 
     static light = new Theme(ACCENT_DEFAULT, GUI_LIGHT, BLOCKS_DEFAULT);
@@ -129,7 +135,7 @@ class Theme {
     }
 
     getGuiColors () {
-        return defaultsDeep(
+        if (!this._guiColors) this._guiColors = defaultsDeep(
             {},
             Object.hasOwn(this.accent, 'primaryColor') ?
                 ACCENT_MAP[ACCENT_CUSTOM].getGuiColors(
@@ -142,10 +148,12 @@ class Theme {
             GUI_MAP[this.gui].guiColors,
             guiLight.guiColors
         );
+        return this._guiColors;
     }
 
     getBlockColors () {
-        return defaultsDeep(
+        if (this._blockColorsVersion === customBlockColorsVersion) return this._blockColors;
+        this._blockColors = defaultsDeep(
             {},
             customBlockColors,
             Object.hasOwn(this.accent, 'primaryColor') ?
@@ -157,6 +165,8 @@ class Theme {
             GUI_MAP[this.gui].blockColors,
             BLOCKS_MAP[this.blocks].colors
         );
+        this._blockColorsVersion = customBlockColorsVersion;
+        return this._blockColors;
     }
 
     getExtensions () {

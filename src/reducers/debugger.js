@@ -60,7 +60,7 @@ const reducer = function (state, action) {
         return Object.assign({}, state, {
             performanceChart: action.chartIndex
         });
-    case PUSH_LOG:
+    case PUSH_LOG: {
         const newLogs = [...state.logs, {
             type: action.logType,
             message: action.message,
@@ -75,6 +75,7 @@ const reducer = function (state, action) {
             logs: newLogs,
             unreadLogs: state.tab === 0 && state.visible ? 0 : state.unreadLogs + 1
         });
+    }
     case CLEAR_LOGS:
         return Object.assign({}, state, {
             logs: [],

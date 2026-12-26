@@ -1,13 +1,12 @@
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import Modal from '../../containers/modal.jsx';
 import Box from '../box/box.jsx';
 import dropdownCaret from '../dropdown-caret.svg';
 
 import styles from './inspect-thread-modal.css';
 
-const round = value => Math.round(value * 100) / 100;
 
 const DetailRow = ({label, children}) => (
     <div className={styles.row}>
@@ -89,7 +88,7 @@ const InspectThreadModal = props => {
                 <Section title="Details">
                     <div className={styles.detailsGrid}>
                         <DetailRow label="Target">
-                            <span>{thread.target.sprite.name} ({thread.target.id})</span>
+                            <span>{`${thread.target.sprite.name} (${thread.target.id})`}</span>
                         </DetailRow>
                         <DetailRow label="Top Block">
                             <span>{thread.topBlock}</span>

@@ -7,7 +7,6 @@ import SecurityManagerModal from '../components/tw-security-manager-modal/securi
 import SecurityModals from '../lib/tw-security-manager-constants';
 import {getPersistedUnsandboxed, setPersistedUnsandboxed} from '../lib/tw-persisted-unsandboxed.js';
 
-/* eslint-disable require-atomic-updates */
 
 /**
  * Set of extension URLs that the user has manually trusted to load unsandboxed.
@@ -74,10 +73,6 @@ const isAlwaysTrustedForFetching = parsed => (
     parsed.origin === 'https://raw.githubusercontent.com' ||
     parsed.origin === 'https://gist.githubusercontent.com' ||
     parsed.origin === 'https://api.github.com' ||
-
-    // GitLab API
-    // GitLab Pages allows redirects, so not included here.
-    parsed.origin === 'https://gitlab.com' ||
 
     // Sourcehut Pages
     parsed.origin.endsWith('.srht.site') ||
@@ -199,7 +194,6 @@ class TWSecurityManagerComponent extends React.Component {
         }
     }
 
-    // eslint-disable-next-line valid-jsdoc
     /**
      * @returns {Promise<() => Promise<boolean>>} Resolves with a function that you can call to show the modal.
      * The resolved function returns a promise that resolves with true if the request was approved.

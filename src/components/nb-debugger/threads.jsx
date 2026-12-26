@@ -48,7 +48,7 @@ const ThreadsTab = React.memo(props => {
                     onDelete={() => props.vm.runtime._stopThread(thread)}
                 />
             )) : (
-                <span className={styles.noThreads}>No threads running</span>
+                <span className={styles.noThreads}>{'No threads running'}</span>
             )}
         </div>
     );

@@ -6,7 +6,7 @@ import styles from './icon-button.css';
 import dropdownCaretWhite from '../menu-bar/dropdown-caret.svg';
 import dropdownCaretBlack from './dropdown-caret.svg';
 import {connect} from 'react-redux';
-import {GUI_DARK, Theme} from '../../lib/themes/index.js';
+import {GUI_DARK} from '../../lib/themes/index.js';
 
 const IconButton = ({
     img,

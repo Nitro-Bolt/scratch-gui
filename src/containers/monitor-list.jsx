@@ -33,7 +33,7 @@ class MonitorList extends React.Component {
             });
         }
     }
-    handleMonitorChange (id, x, y) { // eslint-disable-line no-unused-vars
+    handleMonitorChange (id, x, y) {
         this.props.moveMonitorRect(id, x, y);
     }
     render () {
@@ -53,17 +53,12 @@ MonitorList.propTypes = {
         width: PropTypes.number,
         height: PropTypes.number
     }),
-    monitorLayout: PropTypes.shape({
-        monitors: PropTypes.object, // eslint-disable-line react/forbid-prop-types
-        savedMonitorPositions: PropTypes.object // eslint-disable-line react/forbid-prop-types
-    }).isRequired,
     moveMonitorRect: PropTypes.func.isRequired,
     resetMonitorLayout: PropTypes.func
 };
 const mapStateToProps = state => ({
     customStageSize: state.scratchGui.customStageSize,
-    monitors: state.scratchGui.monitors,
-    monitorLayout: state.scratchGui.monitorLayout
+    monitors: state.scratchGui.monitors
 });
 const mapDispatchToProps = dispatch => ({
     moveMonitorRect: (id, x, y) => dispatch(moveMonitorRect(id, x, y)),

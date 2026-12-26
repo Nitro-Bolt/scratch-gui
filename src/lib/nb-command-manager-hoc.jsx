@@ -731,12 +731,11 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                 pauseProject={() => this.props.vm.runtime.pause()}
                 resumeProject={() => this.props.vm.runtime.resume()}
                 stopProject={() => this.props.vm.runtime.stopAll()}
-                blocklyZoomIn={() => Blockly.getMainWorkspace().zoomCenter(1)}
-                blocklyZoomOut={() => Blockly.getMainWorkspace().zoomCenter(-1)}
+                blocklyZoomIn={() => window.ScratchBlocks.getMainWorkspace().zoomCenter(1)}
+                blocklyZoomOut={() => window.ScratchBlocks.getMainWorkspace().zoomCenter(-1)}
                 blocklyCreateComment={() => {
-                    const ws = window.Blockly.getMainWorkspace();
-                    const goog = window.Blockly.goog;
                     const Blockly = window.ScratchBlocks;
+                    const ws = Blockly.getMainWorkspace();
                     // Helper function to create and position a comment correctly based on the
                     // location of the mouse event.
                     var addWsComment = function() {
@@ -760,8 +759,8 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                         var boundingRect = injectionDiv.getBoundingClientRect();
 
                         // The client coordinates offset by the injection div's upper left corner.
-                        var clientOffsetPixels = new goog.math.Coordinate(
-                            window.mouseCoords.x - boundingRect.left - (135 / 2), window.mouseCoords.y - boundingRect.top - (21 / 2));
+                        const clientX = window.mouseCoords.x - boundingRect.left - (135 / 2);
+                        const clientY = window.mouseCoords.y - boundingRect.top - (21 / 2);
 
                         // The offset in pixels between the main workspace's origin and the upper
                         // left corner of the injection div.
@@ -769,14 +768,8 @@ const NBCommandManagerHOC = function (WrappedComponent) {
 
                         // The position of the new comment in pixels relative to the origin of the
                         // main workspace.
-                        var finalOffsetPixels = goog.math.Coordinate.difference(clientOffsetPixels,
-                            mainOffsetPixels);
-
-                        // The position of the new comment in main workspace coordinates.
-                        var finalOffsetMainWs = finalOffsetPixels.scale(1 / ws.scale);
-
-                        var commentX = finalOffsetMainWs.x;
-                        var commentY = finalOffsetMainWs.y;
+                        const commentX = (clientX - mainOffsetPixels.x) / ws.scale;
+                        const commentY = (clientY - mainOffsetPixels.y) / ws.scale;
                         comment.moveBy(commentX, commentY);
                         if (ws.rendered) {
                         comment.initSvg();
@@ -791,21 +784,15 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     addWsComment();
                 }}
                 blocklyCreateGroup={() => {
-                    const ws = window.Blockly.getMainWorkspace();
-                    const goog = window.Blockly.goog;
                     const Blockly = window.ScratchBlocks;
+                    const ws = Blockly.getMainWorkspace();
 
-                    let rect = ws.getInjectionDiv().getBoundingClientRect();
-                    let point = new goog.math.Coordinate(
-                        window.mouseCoords.x - rect.left - (240 / 2),
-                        window.mouseCoords.y - rect.top - (21 / 2)
-                    );
-                    let position = goog.math.Coordinate.difference(
-                        point, ws.getOriginOffsetInPixels()).scale(1 / ws.scale);
+                    const rect = ws.getInjectionDiv().getBoundingClientRect();
+                    const origin = ws.getOriginOffsetInPixels();
                     Blockly.Group.fromJSON(ws, {
                         title: 'Group',
-                        x: position.x,
-                        y: position.y,
+                        x: (window.mouseCoords.x - rect.left - (240 / 2) - origin.x) / ws.scale,
+                        y: (window.mouseCoords.y - rect.top - (21 / 2) - origin.y) / ws.scale,
                         width: 360,
                         height: 240
                     }, true);

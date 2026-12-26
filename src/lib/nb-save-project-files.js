@@ -1,11 +1,9 @@
-import ProjectFileWorker from 'worker-loader!./nb-save-project-files-worker.js';
-
 /**
  * @param {string} projectJSON serialized project
  * @returns {Promise<Uint8Array>} UTF-8 encoded project
  */
 const encodeProjectJSON = projectJSON => new Promise((resolve, reject) => {
-    const worker = new ProjectFileWorker();
+    const worker = new Worker(new URL('./nb-save-project-files-worker.js', import.meta.url));
     worker.onmessage = event => {
         worker.terminate();
         resolve(event.data);

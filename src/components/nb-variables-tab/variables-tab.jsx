@@ -233,7 +233,7 @@ const VariableTab = props => {
 
     window.addEventListener('nb-select-variable', ({ detail }) => {
         // Ugly solution to focus the variable selected from the search bar
-        document.querySelector(`[id="${detail.replace('\\', '\\\\').replace('\"', '\\\"')}"] > :is(input:last-child, textarea)`)?.focus();
+        document.querySelector(`[id="${CSS.escape(detail)}"] > :is(input:last-child, textarea)`)?.focus();
     })
 
     return (

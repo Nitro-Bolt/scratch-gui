@@ -3,7 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
-import monitorAdapter from '../lib/monitor-adapter.js';
+import {getMonitorMetadata} from '../lib/monitor-adapter.js';
 import MonitorComponent from '../components/monitor/monitor.jsx';
 import {addMonitorRect, getInitialPosition, resizeMonitorRect, removeMonitorRect} from '../reducers/monitor-layout';
 import {getVariable, setVariableValue} from '../lib/variable-utils';
@@ -33,6 +33,37 @@ const messages = defineMessages({
     }
 });
 
+const getFreshMonitorLayout = (monitorLayout, monitorId, element) => {
+    if (Object.prototype.hasOwnProperty.call(monitorLayout.savedMonitorPositions, monitorId)) {
+        return monitorLayout;
+    }
+    const overlay = element.closest('.monitor-overlay');
+    if (!overlay) {
+        return monitorLayout;
+    }
+    const monitors = Object.assign({}, monitorLayout.monitors);
+    for (const el of overlay.querySelectorAll('[data-id]')) {
+        const id = el.getAttribute('data-id');
+        if (!Object.prototype.hasOwnProperty.call(monitors, id)) continue;
+        const existing = monitors[id];
+        const width = el.offsetWidth;
+        const height = el.offsetHeight;
+        if (width > 0 && height > 0) {
+            monitors[id] = {
+                upperStart: existing.upperStart,
+                lowerEnd: {
+                    x: existing.upperStart.x + width,
+                    y: existing.upperStart.y + height
+                }
+            };
+        }
+    }
+    return {
+        monitors,
+        savedMonitorPositions: monitorLayout.savedMonitorPositions
+    };
+};
+
 class Monitor extends React.Component {
     constructor (props) {
         super(props);
@@ -54,11 +85,15 @@ class Monitor extends React.Component {
         this.state = {
             sliderPrompt: false
         };
+        this.lastWidth = 0;
+        this.lastHeight = 0;
     }
     componentDidMount () {
         let rect;
 
         const isNum = num => typeof num === 'number' && !isNaN(num);
+        this.lastWidth = this.element.offsetWidth;
+        this.lastHeight = this.element.offsetHeight;
 
         // Load the VM provided position if not loaded already
         // If a monitor has numbers for the x and y positions, load the saved position.
@@ -67,12 +102,12 @@ class Monitor extends React.Component {
             !this.props.monitorLayout.savedMonitorPositions[this.props.id]) {
             rect = {
                 upperStart: {x: this.props.x, y: this.props.y},
-                lowerEnd: {x: this.props.x + this.element.offsetWidth, y: this.props.y + this.element.offsetHeight}
+                lowerEnd: {x: this.props.x + this.lastWidth, y: this.props.y + this.lastHeight}
             };
             this.props.addMonitorRect(this.props.id, rect, true /* savePosition */);
         } else { // Newly created user monitor
-            rect = getInitialPosition(
-                this.props.monitorLayout, this.props.id, this.element.offsetWidth, this.element.offsetHeight);
+            const layout = getFreshMonitorLayout(this.props.monitorLayout, this.props.id, this.element);
+            rect = getInitialPosition(layout, this.props.id, this.lastWidth, this.lastHeight);
             this.props.addMonitorRect(this.props.id, rect);
             this.props.vm.runtime.requestUpdateMonitor({
                 id: this.props.id,
@@ -102,7 +137,13 @@ class Monitor extends React.Component {
         if (!this.props.draggable) {
             return;
         }
-        this.props.resizeMonitorRect(this.props.id, this.element.offsetWidth, this.element.offsetHeight);
+        const width = this.element.offsetWidth;
+        const height = this.element.offsetHeight;
+        if (width !== this.lastWidth || height !== this.lastHeight) {
+            this.lastWidth = width;
+            this.lastHeight = height;
+            this.props.resizeMonitorRect(this.props.id, width, height);
+        }
     }
     componentWillUnmount () {
         this.props.removeMonitorRect(this.props.id);
@@ -235,7 +276,7 @@ class Monitor extends React.Component {
         }
     }
     render () {
-        const monitorProps = monitorAdapter(this.props);
+        const monitorProps = getMonitorMetadata(this.props);
         const modes = availableModes(this.props.opcode, this.getVariableValueType());
         const hasModeSwitch = modes.length > 1;
         const isList = this.props.mode === 'list';
@@ -262,6 +303,7 @@ class Monitor extends React.Component {
                     mode={this.props.mode}
                     targetId={this.props.targetId}
                     theme={this.props.theme}
+                    vm={this.props.vm}
                     width={this.props.width}
                     stageSize={this.props.stageSize}
                     onDragEnd={this.handleDragEnd}
@@ -295,35 +337,19 @@ Monitor.propTypes = {
     max: PropTypes.number,
     min: PropTypes.number,
     mode: PropTypes.oneOf(['default', 'slider', 'checkbox', 'large', 'list', 'table']),
-    monitorContent: PropTypes.string,
     monitorLayout: PropTypes.shape({
-        monitors: PropTypes.object, // eslint-disable-line react/forbid-prop-types
-        savedMonitorPositions: PropTypes.object // eslint-disable-line react/forbid-prop-types
+        monitors: PropTypes.object,
+        savedMonitorPositions: PropTypes.object
     }).isRequired,
     onDragEnd: PropTypes.func.isRequired,
-    opcode: PropTypes.string.isRequired, // eslint-disable-line react/no-unused-prop-types
-    params: PropTypes.object, // eslint-disable-line react/no-unused-prop-types, react/forbid-prop-types
+    opcode: PropTypes.string.isRequired,
+    params: PropTypes.object,
     removeMonitorRect: PropTypes.func.isRequired,
     resizeMonitorRect: PropTypes.func.isRequired,
-    spriteName: PropTypes.string, // eslint-disable-line react/no-unused-prop-types
+    spriteName: PropTypes.string,
     targetId: PropTypes.string,
     theme: PropTypes.instanceOf(Theme),
     toolboxXML: PropTypes.string, // eslint-disable-line react/no-unused-prop-types
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number,
-        PropTypes.bool,
-        PropTypes.arrayOf(PropTypes.oneOfType([
-            PropTypes.string,
-            PropTypes.number
-        ])),
-        PropTypes.arrayOf(
-            PropTypes.arrayOf(
-                PropTypes.oneOfType([
-                    PropTypes.number,
-                    PropTypes.string
-                ])))
-    ]), // eslint-disable-line react/no-unused-prop-types
     vm: PropTypes.instanceOf(VM),
     width: PropTypes.number,
     x: PropTypes.number,

@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import Draggable from 'react-draggable';
 import {FormattedMessage} from 'react-intl';
 import {ContextMenuTrigger} from 'react-contextmenu';
+import VM from 'scratch-vm';
 import {BorderedMenuItem, ContextMenu, MenuItem} from '../context-menu/context-menu.jsx';
 import Box from '../box/box.jsx';
 import DefaultMonitor from './default-monitor.jsx';
@@ -180,6 +181,7 @@ MonitorComponent.propTypes = {
     onSetModeToCheckbox: PropTypes.func,
     onSliderPromptOpen: PropTypes.func,
     theme: PropTypes.instanceOf(Theme).isRequired,
+    vm: PropTypes.instanceOf(VM).isRequired,
     stageSize: PropTypes.shape({
         width: PropTypes.number,
         height: PropTypes.number,

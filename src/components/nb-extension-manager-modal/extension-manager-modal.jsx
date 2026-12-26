@@ -70,7 +70,7 @@ const ExtensionManagerModal = props => {
                             className={styles.multiSelectNormal}
                             onClick={props.changeMultiSelectState}
                         >
-                            Select Multiple
+                            {'Select Multiple'}
                         </button>
                     </Box>
                 )}
@@ -80,13 +80,13 @@ const ExtensionManagerModal = props => {
                             className={styles.multiSelectNormal}
                             onClick={props.changeMultiSelectState}
                         >
-                            Cancel
+                            {'Cancel'}
                         </button>
                         <button
                             className={styles.multiSelectDelete}
                             onClick={() => props.removeExtensions(props.extensions)}
                         >
-                            Delete
+                            {'Delete'}
                         </button>
                     </Box>
                 )}

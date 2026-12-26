@@ -1,41 +1,23 @@
-// eslint-disable-next-line import/no-unresolved
-import soundThumbnail from '!base64-loader!./sound-thumbnail.png';
+import soundThumbnail from '!!base64-loader!./sound-thumbnail.png';
+import {arrayBufferToBase64} from '../tw-base64-utils';
 
-const soundPayload = sound => {
-    const assetDataUrl = sound.asset.encodeDataURI();
-    const assetDataFormat = sound.dataFormat;
-    const assetContentType = sound.asset.assetType.contentType;
-    const payload = {
+const soundMimeTypes = {
+    ogg: 'audio/ogg',
+    wav: 'audio/x-wav',
+    mp3: 'audio/mp3'
+};
+
+const soundPayload = async sound => {
+    if (!Object.hasOwn(soundMimeTypes, sound.dataFormat)) {
+        throw new Error(`Cannot serialize for format: ${sound.dataFormat}`);
+    }
+    return {
         type: 'sound',
         name: sound.name,
         thumbnail: soundThumbnail,
-        // Params to be filled in below
-        mime: '',
-        body: ''
+        mime: soundMimeTypes[sound.dataFormat],
+        body: arrayBufferToBase64(sound.asset.data)
     };
-
-    switch (assetDataFormat) {
-    case 'ogg':
-        payload.mime = 'audio/ogg';
-        payload.body = assetDataUrl.replace(`data:${assetContentType};base64,`, '');
-        break;
-    case 'wav':
-        payload.mime = 'audio/x-wav';
-        payload.body = assetDataUrl.replace(`data:${assetContentType};base64,`, '');
-        break;
-    case 'mp3':
-        payload.mime = 'audio/mp3';
-        // TODO scratch-storage should be fixed so that encodeDataURI does not
-        // always prepend the wave format header; Once that is fixed, the following
-        // line will have to change.
-        payload.body = assetDataUrl.replace(`data:${assetContentType};base64,`, '');
-        break;
-    default:
-        alert(`Cannot serialize for format: ${assetDataFormat}`); // eslint-disable-line
-    }
-
-    // Return a promise to make it consistent with other payload constructors like costume-payload
-    return new Promise(resolve => resolve(payload));
 };
 
 export {

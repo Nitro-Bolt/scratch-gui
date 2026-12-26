@@ -7,7 +7,7 @@ import React from 'react';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
 import VMScratchBlocks from '../lib/blocks';
 import VM from 'scratch-vm';
-import blockMessages from 'scratch-l10n/locales/blocks-msgs';
+import blockMessages from 'scratch-l10n/locales/blocks-msgs.js';
 
 import log from '../lib/log.js';
 import Prompt from './prompt.jsx';
@@ -53,25 +53,21 @@ import {gentlyRequestPersistentStorage} from '../lib/tw-persistent-storage.js';
 const messages = defineMessages({
     PROCEDURES_RETURN: {
         defaultMessage: 'return {v}',
-        // eslint-disable-next-line max-len
         description: 'The name of the "return" block from the Custom Reporters extension. {v} is replaced with a slot to insert a value.',
         id: 'tw.blocks.PROCEDURES_RETURN'
     },
     PROCEDURES_TO_REPORTER: {
         defaultMessage: 'Change To Reporter',
-        // eslint-disable-next-line max-len
         description: 'Context menu item to change a command-shaped custom block into a reporter. Part of the Custom Reporters extension.',
         id: 'tw.blocks.PROCEDURES_TO_REPORTER'
     },
     PROCEDURES_TO_STATEMENT: {
         defaultMessage: 'Change To Statement',
-        // eslint-disable-next-line max-len
         description: 'Context menu item to change a reporter-shaped custom block into a statement/command. Part of the Custom Reporters extension.',
         id: 'tw.blocks.PROCEDURES_TO_STATEMENT'
     },
     PROCEDURES_DOCS: {
         defaultMessage: 'How to use return',
-        // eslint-disable-next-line max-len
         description: 'Button in extension list to learn how to use the "return" block from the Custom Reporters extension.',
         id: 'tw.blocks.PROCEDURES_DOCS'
     },
@@ -675,8 +671,8 @@ class Blocks extends React.Component {
         // https://github.com/LLK/scratch-vm/blob/2373f9483edaf705f11d62662f7bb2a57fbb5e28/src/engine/blocks.js#L569-L576
         const flyout = this.workspace.getFlyout();
         for (const monitor of monitors.values()) {
-            const blockId = monitor.get('id');
-            const isVisible = monitor.get('visible');
+            const blockId = monitor.id;
+            const isVisible = monitor.visible;
             flyout.setCheckboxState(blockId, isVisible);
             // We also need to update the isMonitored flag for this block on the VM, since it's used to determine
             // whether the checkbox is activated or not when the checkbox is re-displayed (e.g. local variables/blocks
@@ -895,7 +891,6 @@ class Blocks extends React.Component {
             });
     }
     render () {
-        /* eslint-disable no-unused-vars */
         const {
             anyModalVisible,
             canUseCloud,
@@ -931,7 +926,6 @@ class Blocks extends React.Component {
             workspaceMetrics,
             ...props
         } = this.props;
-        /* eslint-enable no-unused-vars */
         return (
             <React.Fragment>
                 <DroppableBlocks

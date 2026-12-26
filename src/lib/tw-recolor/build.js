@@ -1,5 +1,3 @@
-/* eslint-disable import/no-commonjs */
-
 const OLD_PRIMARY_COLOR = '#855cd6';
 const SECONDARY_COLOR = '#714eb6';
 const TERTIARY_COLOR = '#0fbd8c';

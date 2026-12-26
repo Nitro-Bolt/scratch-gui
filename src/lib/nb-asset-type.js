@@ -1,6 +1,3 @@
-import {Buffer} from 'buffer';
-import {isText} from 'istextorbinary/edition-es5';
-
 import assetIcon from '../components/asset-panel/icon--asset.svg';
 import soundIcon from '../components/asset-panel/icon--sound.svg';
 import codeIcon from '../components/asset-panel/icon--code.svg';
@@ -56,11 +53,24 @@ const previewContentTypes = {
 
 const getPreviewContentType = dataFormat => previewContentTypes[(dataFormat || '').toLowerCase()] || null;
 
+const isTextAsset = bytes => {
+    if (!bytes) return false;
+    const data = ArrayBuffer.isView(bytes) ?
+        new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength) : new Uint8Array(bytes);
+    const sample = data.subarray(0, 4096);
+    if (sample.some(byte => byte < 9)) return false;
+    try {
+        // A sample can end partway through a UTF-8 character.
+        new TextDecoder('utf-8', {fatal: true}).decode(sample, {stream: sample.length < data.length});
+        return true;
+    } catch {
+        return false;
+    }
+};
+
 export default (asset, pngIcon = false) => {
     const format = (asset.dataFormat || '').toLowerCase();
     const language = languageAliases[format] || format || 'plaintext';
-    const extension = format || 'file';
-    const assetName = `${asset.name || 'asset'}.${extension}`;
     const assetData = asset.asset && asset.asset.data;
 
     switch (format) {
@@ -116,17 +126,7 @@ export default (asset, pngIcon = false) => {
         break;
     }
 
-    let detectedTextAsset = false;
-    if (assetData) {
-        try {
-            const bufferAssetData = Buffer.isBuffer(assetData) ? assetData : Buffer.from(assetData);
-            detectedTextAsset = isText(assetName, bufferAssetData) === true;
-        } catch (e) {
-            detectedTextAsset = false;
-        }
-    }
-
-    if (detectedTextAsset) {
+    if (isTextAsset(assetData)) {
         return {
             type: 'text',
             displayable: true,

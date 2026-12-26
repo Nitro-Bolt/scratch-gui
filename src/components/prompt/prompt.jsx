@@ -38,7 +38,7 @@ const messages = defineMessages({
     },
     cloudVarOptionMessage: {
         defaultMessage: 'Cloud variable (stored on server)',
-        description: 'Option message when creating a variable for making it a cloud variable, a variable that is stored on the server', /* eslint-disable-line max-len */
+        description: 'Option message when creating a variable for making it a cloud variable, a variable that is stored on the server',
         id: 'gui.gui.cloudVariableOption'
     },
     availableToAllSpritesMessage: {
@@ -176,9 +176,7 @@ const PromptComponent = props => (
             {props.cloudSelected && !props.isAddingCloudVariableScratchSafe && (
                 <Box className={styles.infoMessage}>
                     <FormattedMessage
-                        // eslint-disable-next-line max-len
                         defaultMessage="If you make this cloud variable, the project will exceed Scratch's limit of {number} variables, and some variables will not function if you upload the project to Scratch."
-                        // eslint-disable-next-line max-len
                         description="Warning that appears when adding a new cloud variable will make it exceeded Scratch's cloud variable limit. number will be 10."
                         id="tw.scratchUnsafeCloud"
                         values={{

@@ -8,12 +8,13 @@ const initialState = JSON.parse(localStorage.getItem(NB_PREFERENCES_KEY) || '{}'
 const reducer = function (state, action) {
     if (typeof state === 'undefined') state = initialState;
     switch (action.type) {
-    case SET_PREFERENCE:
+    case SET_PREFERENCE: {
         const newState = Object.assign({}, state, {
             [action.key]: action.value
         });
         localStorage.setItem(NB_PREFERENCES_KEY, JSON.stringify(newState));
         return newState;
+    }
     case SET_PREFERENCES:
         localStorage.setItem(NB_PREFERENCES_KEY, JSON.stringify(action.value));
         return action.value;

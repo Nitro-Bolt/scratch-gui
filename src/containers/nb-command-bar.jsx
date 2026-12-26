@@ -110,7 +110,7 @@ class CommandBar extends React.Component {
     }
 
     getBlocks () {
-        let blocks = [];
+        let blocks;
         if (this.props.preferences['find-all-blocks']) {
             const allBlocks = window.ScratchBlocks.getMainWorkspace().getAllBlocks();
             blocks = [...allBlocks.filter(b => !b.isShadow())];

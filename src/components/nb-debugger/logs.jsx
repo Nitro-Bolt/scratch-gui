@@ -46,7 +46,9 @@ const Log = React.memo(props => {
     if ((message.startsWith("[") && message.endsWith("]")) || (message.startsWith("{") && message.endsWith("}"))) {
         try {
             message = <pre>{JSON.stringify(JSON.parse(props.message), null, 2)}</pre>;
-        } catch {}
+        } catch {
+            // Leave invalid JSON messages as plain text.
+        }
     }
     return (
         <div

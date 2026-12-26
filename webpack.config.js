@@ -1,4 +1,5 @@
 const defaultsDeep = require('lodash.defaultsdeep');
+const fs = require('fs');
 const path = require('path');
 const webpack = require('webpack');
 
@@ -12,7 +13,6 @@ const autoprefixer = require('autoprefixer');
 const postcssVars = require('postcss-simple-vars');
 const postcssImport = require('postcss-import');
 
-const STATIC_PATH = process.env.STATIC_PATH || '/static';
 const {APP_NAME} = require('./src/lib/brand');
 
 const root = process.env.ROOT || '';
@@ -33,9 +33,12 @@ const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
     devtool: process.env.SOURCEMAP || (process.env.NODE_ENV === 'production' ? false : 'cheap-module-source-map'),
     devServer: {
-        contentBase: path.resolve(__dirname, 'build'),
+        static: false,
         host: '0.0.0.0',
-        disableHostCheck: true,
+        allowedHosts: 'all',
+        client: {
+            overlay: false
+        },
         compress: true,
         port: process.env.PORT || 8601,
         headers: {
@@ -54,7 +57,6 @@ const base = {
         }
     },
     output: {
-        library: 'GUI',
         filename: (
             process.env.NODE_ENV === 'production' ? `js/${CACHE_EPOCH}/[name].[contenthash].js` : 'js/[name].js'
         ),
@@ -63,12 +65,28 @@ const base = {
         ),
         publicPath: root
     },
-    resolve: {
-        symlinks: false,
-        alias: {
-            'text-encoding$': path.resolve(__dirname, 'src/lib/tw-text-encoder'),
-            'scratch-render-fonts$': path.resolve(__dirname, 'src/lib/tw-scratch-render-fonts')
+    performance: {
+        hints: false
+    },
+    ignoreWarnings: [
+        {
+            module: /react-virtualized/,
+            message: /bpfrpt_proptype_WindowScroller/
         }
+    ],
+    resolve: {
+        fallback: {
+            assert: require.resolve('assert/'),
+            util: require.resolve('util/')
+        },
+        alias: {
+            'text-encoding$': path.resolve(__dirname, 'src/lib/tw-text-encoder')
+        }
+    },
+    snapshot: {
+        unmanagedPaths: [
+            /[\\/]node_modules[\\/](@turbowarp[\\/])?scratch-/
+        ]
     },
     module: {
         rules: [{
@@ -85,6 +103,7 @@ const base = {
             include: [
                 path.resolve(__dirname, 'src'),
                 /node_modules[\\/]scratch-[^\\/]+[\\/]src/,
+                /node_modules[\\/](htmlparser2|domhandler|domutils|dom-serializer|entities)[\\/]/,
                 /node_modules[\\/]pify/,
                 /node_modules[\\/]@vernier[\\/]godirect/
             ],
@@ -92,11 +111,28 @@ const base = {
                 // Explicitly disable babelrc so we don't catch various config
                 // in much lower dependencies.
                 babelrc: false,
-                plugins: [
-                    ['react-intl', {
-                        messagesDir: './translations/messages/'
-                    }]],
-                presets: ['@babel/preset-env', '@babel/preset-react']
+                overrides: [{
+                    test: [
+                        path.resolve(__dirname, 'src'),
+                        /node_modules[\\/]scratch-paint[\\/]src/
+                    ],
+                    plugins: [
+                        ['formatjs', {
+                            onMsgExtracted: (filename, messages) => {
+                                if (messages.length === 0) return;
+                                const outputPath = path.join(
+                                    __dirname, 'translations/messages', path.relative(__dirname, filename)
+                                ).replace(/\.jsx?$/, '.json');
+                                fs.mkdirSync(path.dirname(outputPath), {recursive: true});
+                                fs.writeFileSync(outputPath, JSON.stringify(messages, null, 2));
+                            }
+                        }]
+                    ]
+                }],
+                presets: [
+                    '@babel/preset-env',
+                    ['@babel/preset-react', {runtime: 'classic'}]
+                ]
             }
         },
         {
@@ -107,27 +143,30 @@ const base = {
             }, {
                 loader: 'css-loader',
                 options: {
-                    modules: true,
+                    modules: {
+                        localIdentName: '[name]_[local]_[hash:base64:5]',
+                        namedExport: false,
+                        exportLocalsConvention: 'camelCase'
+                    },
                     importLoaders: 1,
-                    localIdentName: '[name]_[local]_[hash:base64:5]',
-                    camelCase: true
+                    sourceMap: false
                 }
             }, {
                 loader: 'postcss-loader',
                 options: {
-                    ident: 'postcss',
-                    plugins: function () {
-                        return [
+                    postcssOptions: {
+                        plugins: [
                             postcssImport,
                             postcssVars,
                             autoprefixer
-                        ];
+                        ]
                     }
                 }
             }]
         }]
     },
     plugins: [
+        new webpack.ProvidePlugin({process: require.resolve('process/browser')}),
         new CopyWebpackPlugin({
             patterns: [
                 {
@@ -165,22 +204,36 @@ module.exports = [
             'credits': './src/playground/credits/credits.jsx'
         },
         output: {
-            path: path.resolve(__dirname, 'build')
+            path: path.resolve(__dirname, 'build'),
+            clean: true
         },
         module: {
             rules: base.module.rules.concat([
                 {
-                    test: /\.(svg|png|wav|mp3|gif|jpg|woff|woff2|ttf|eot|hex)$/,
-                    loader: 'url-loader',
-                    options: {
-                        limit: 2048,
-                        outputPath: 'static/assets/',
-                        esModule: false
+                    resourceQuery: /raw/,
+                    type: 'asset/source'
+                },
+                {
+                    test: /\.(svg|png|wav|mp3|gif|jpg|woff2|hex)$/,
+                    type: 'asset',
+                    parser: {
+                        dataUrlCondition: {
+                            maxSize: 2048
+                        }
+                    },
+                    generator: {
+                        filename: 'static/assets/[contenthash][ext]'
                     }
                 }
             ])
         },
         optimization: {
+            minimizeOptions: {
+                javascript: {
+                    ecma: 2017,
+                    compress: {passes: 2}
+                }
+            },
             splitChunks: {
                 chunks: 'all',
                 minChunks: 2,
@@ -190,7 +243,6 @@ module.exports = [
         },
         plugins: base.plugins.concat([
             new webpack.DefinePlugin({
-                'process.env.NODE_ENV': `"${process.env.NODE_ENV}"`,
                 'process.env.DEBUG': Boolean(process.env.DEBUG),
                 'process.env.ENABLE_SERVICE_WORKER': JSON.stringify(process.env.ENABLE_SERVICE_WORKER || ''),
                 'process.env.ROOT': JSON.stringify(root),
@@ -259,59 +311,4 @@ module.exports = [
             })
         ])
     })
-].concat(
-    process.env.NODE_ENV === 'production' || process.env.BUILD_MODE === 'dist' ? (
-        // export as library
-        defaultsDeep({}, base, {
-            target: 'web',
-            entry: {
-                'scratch-gui': './src/index.js'
-            },
-            output: {
-                libraryTarget: 'umd',
-                filename: 'js/[name].js',
-                chunkFilename: 'js/[name].js',
-                path: path.resolve('dist'),
-                publicPath: `${STATIC_PATH}/`
-            },
-            externals: {
-                'react': 'react',
-                'react-dom': 'react-dom'
-            },
-            module: {
-                rules: base.module.rules.concat([
-                    {
-                        test: /\.(svg|png|wav|mp3|gif|jpg|woff|woff2|ttf|eot|hex)$/,
-                        loader: 'url-loader',
-                        options: {
-                            limit: 2048,
-                            outputPath: 'static/assets/',
-                            publicPath: `${STATIC_PATH}/assets/`,
-                            esModule: false
-                        }
-                    }
-                ])
-            },
-            plugins: base.plugins.concat([
-                new CopyWebpackPlugin({
-                    patterns: [
-                        {
-                            from: 'extension-worker.{js,js.map}',
-                            context: 'node_modules/scratch-vm/dist/web',
-                            noErrorOnMissing: true
-                        }
-                    ]
-                }),
-                // Include library JSON files for scratch-desktop to use for downloading
-                new CopyWebpackPlugin({
-                    patterns: [
-                        {
-                            from: 'src/lib/libraries/*.json',
-                            to: 'libraries',
-                            flatten: true
-                        }
-                    ]
-                })
-            ])
-        })) : []
-);
+];

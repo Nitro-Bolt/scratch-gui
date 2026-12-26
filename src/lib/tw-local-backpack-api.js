@@ -36,6 +36,10 @@ const mutableChangesFrom = object => MUTABLE_FIELDS.reduce((changes, field) => {
     return changes;
 }, {});
 
+// Generally, if people are storing something this big, that's a mistake.
+// Chrome also has a hard limit around 127MB.
+const MAX_SIZE_MB = 100;
+
 const idbItemToBackpackItem = item => {
     // convert id to string
     item.id = `${item.id}`;
@@ -75,7 +79,7 @@ const idbItemToBackpackItem = item => {
         const itemMD5 = item.bodyMD5;
         const md5ext = `${itemMD5}.${extension}`;
         item.body = md5ext;
-        storage.builtinHelper._store(
+        storage.cache(
             assetType,
             extension,
             new Uint8Array(item.bodyData),
@@ -110,6 +114,9 @@ const openDB = () => new Promise((resolve, reject) => {
 
     request.onsuccess = event => {
         _db = event.target.result;
+        _db.onclose = () => {
+            _db = null;
+        };
         resolve(_db);
     };
 
@@ -187,6 +194,9 @@ const saveBackpackObject = async backpackObject => {
     requestPersistentStorage();
 
     const bodyData = base64ToArrayBuffer(backpackObject.body);
+    if (bodyData.byteLength > MAX_SIZE_MB * 1024 * 1024) {
+        throw new Error(`Too big for the backpack (maximum is ${MAX_SIZE_MB}MB)`);
+    }
     const idbItem = {
         ...backpackObject,
         bodyData,

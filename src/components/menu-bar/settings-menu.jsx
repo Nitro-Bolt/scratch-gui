@@ -20,7 +20,6 @@ import settingsIcon from './icon--settings.svg';
 
 import {closeSettingsMenu} from '../../reducers/menus.js';
 import {openEditorSettingsModal} from '../../reducers/modals.js';
-import { defaultKeybinds } from '../../lib/nb-keybinds.js';
 
 const SettingsMenu = ({
     canChangeLanguage,

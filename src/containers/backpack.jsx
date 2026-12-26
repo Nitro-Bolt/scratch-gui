@@ -408,8 +408,9 @@ class Backpack extends React.Component {
                     limit: localFoldersEnabled ? null : this.state.itemsPerPage
                 })
                     .then(contents => {
+                        const newContents = contents.filter(i => !this.findItemById(i.id));
                         this.setState({
-                            contents: localFoldersEnabled ? contents : this.state.contents.concat(contents),
+                            contents: localFoldersEnabled ? contents : this.state.contents.concat(newContents),
                             moreToLoad: !localFoldersEnabled && contents.length === this.state.itemsPerPage,
                             loading: false
                         });
