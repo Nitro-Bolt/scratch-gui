@@ -408,6 +408,26 @@ const RemoveMiscLimits = props => (
     />
 );
 
+const RemovePrecisionLimits = props => (
+    <BooleanSetting
+        {...props}
+        label={
+            <FormattedMessage
+                defaultMessage="Remove Precision Limits"
+                description="Remove Precision Limits setting"
+                id="tw.settingsModal.removePrecisionLimits"
+            />
+        }
+        help={
+            <FormattedMessage
+                defaultMessage="Skip the precision limits on position and trigonometry blocks."
+                description="Remove Precision Limits setting help"
+                id="tw.settingsModal.removePrecisionLimitsHelp"
+            />
+        }
+    />
+);
+
 const WarpTimer = props => (
     <BooleanSetting
         {...props}
@@ -670,6 +690,10 @@ const SettingsModalComponent = props => {
                 <RemoveMiscLimits
                     value={props.removeLimits}
                     onChange={props.onRemoveLimitsChange}
+                />
+                <RemovePrecisionLimits
+                    value={props.removePrecisionLimits}
+                    onChange={props.onRemovePrecisionLimitsChange}
                 />
                 <Header>
                     <FormattedMessage
@@ -1753,6 +1777,8 @@ SettingsModalComponent.propTypes = {
     onRemoveFencingChange: PropTypes.func,
     removeLimits: PropTypes.bool,
     onRemoveLimitsChange: PropTypes.func,
+    removePrecisionLimits: PropTypes.bool,
+    onRemovePrecisionLimitsChange: PropTypes.func,
     warpTimer: PropTypes.bool,
     onWarpTimerChange: PropTypes.func,
     disableErrorCatching: PropTypes.bool,

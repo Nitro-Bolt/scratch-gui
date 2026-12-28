@@ -35,6 +35,7 @@ export const initialState = {
     runtimeOptions: {
         maxClones: 300,
         miscLimits: true,
+        precisionLimits: true,
         fencing: true
     },
     packagerOptions: {

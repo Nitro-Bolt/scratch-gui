@@ -16,6 +16,7 @@ class SettingsModal extends React.Component {
             'handleInfiniteClonesChange',
             'handleRemoveFencingChange',
             'handleRemoveLimitsChange',
+            'handleRemovePrecisionLimitsChange',
             'handleWarpTimerChange',
             'handleStageWidthChange',
             'handleStageHeightChange',
@@ -50,6 +51,11 @@ class SettingsModal extends React.Component {
     handleRemoveLimitsChange (e) {
         this.props.vm.setRuntimeOptions({
             miscLimits: !e.target.checked
+        });
+    }
+    handleRemovePrecisionLimitsChange (e) {
+        this.props.vm.setRuntimeOptions({
+            precisionLimits: !e.target.checked
         });
     }
     handleWarpTimerChange (e) {
@@ -94,6 +100,7 @@ class SettingsModal extends React.Component {
                 onInfiniteClonesChange={this.handleInfiniteClonesChange}
                 onRemoveFencingChange={this.handleRemoveFencingChange}
                 onRemoveLimitsChange={this.handleRemoveLimitsChange}
+                onRemovePrecisionLimitsChange={this.handleRemovePrecisionLimitsChange}
                 onWarpTimerChange={this.handleWarpTimerChange}
                 onStageWidthChange={this.handleStageWidthChange}
                 onStageHeightChange={this.handleStageHeightChange}
@@ -156,6 +163,7 @@ const mapStateToProps = state => ({
     removeFencing: !state.scratchGui.tw.runtimeOptions.fencing,
     cameraExtensionLoaded: state.scratchGui.vm.extensionManager.isExtensionLoaded('camera'),
     removeLimits: !state.scratchGui.tw.runtimeOptions.miscLimits,
+    removePrecisionLimits: !state.scratchGui.tw.runtimeOptions.precisionLimits,
     warpTimer: state.scratchGui.tw.compilerOptions.warpTimer,
     customStageSize: state.scratchGui.customStageSize,
     disableErrorCatching: !state.scratchGui.tw.compilerOptions.catchErrors,

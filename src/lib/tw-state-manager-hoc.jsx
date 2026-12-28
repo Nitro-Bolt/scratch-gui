@@ -366,6 +366,12 @@ const TWStateManager = function (WrappedComponent) {
                 });
             }
 
+            if (urlParams.has('noprecisionlimits') || urlParams.has('no_precision_limits')) {
+                this.props.vm.setRuntimeOptions({
+                    precisionLimits: false
+                });
+            }
+
             for (const extension of urlParams.getAll('extension')) {
                 this.props.vm.extensionManager.loadExtensionURL(extension);
             }
@@ -514,6 +520,13 @@ const TWStateManager = function (WrappedComponent) {
                     searchParams.set('limitless', '');
                 }
 
+                if (runtimeOptions.precisionLimits) {
+                    searchParams.delete('noprecisionlimits');
+                    searchParams.delete('no_precision_limits');
+                } else {
+                    searchParams.set('no_precision_limits', '');
+                }
+
                 setSearchParams(searchParams);
             }
         }
@@ -594,6 +607,7 @@ const TWStateManager = function (WrappedComponent) {
         }),
         runtimeOptions: PropTypes.shape({
             miscLimits: PropTypes.bool,
+            precisionLimits: PropTypes.bool,
             fencing: PropTypes.bool,
             maxClones: PropTypes.number
         }),
