@@ -196,7 +196,7 @@ importers:
         version: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/a0bbd1f757612449d09dfe5334f23f9d21031954
       scratch-l10n:
         specifier: github:Nitro-Bolt/scratch-l10n#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/f0279a04c34626ab2727cf090d3ccb5fb6946bbb
+        version: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/7fec9feab2db53bca5e44da05da2c4a086d02688
       scratch-paint:
         specifier: github:Nitro-Bolt/scratch-paint#develop
         version: https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2464497a4510214f563198b95842051f981db888(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2)
@@ -3314,8 +3314,8 @@ packages:
     resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/a0bbd1f757612449d09dfe5334f23f9d21031954}
     version: 0.1.0
 
-  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/f0279a04c34626ab2727cf090d3ccb5fb6946bbb:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/f0279a04c34626ab2727cf090d3ccb5fb6946bbb}
+  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/7fec9feab2db53bca5e44da05da2c4a086d02688:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/7fec9feab2db53bca5e44da05da2c4a086d02688}
     version: 3.1001.0
     hasBin: true
 
@@ -7077,7 +7077,7 @@ snapshots:
 
   scratch-blocks@https://codeload.github.com/Nitro-Bolt/scratch-blocks/tar.gz/a0bbd1f757612449d09dfe5334f23f9d21031954: {}
 
-  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/f0279a04c34626ab2727cf090d3ccb5fb6946bbb: {}
+  scratch-l10n@https://codeload.github.com/Nitro-Bolt/scratch-l10n/tar.gz/7fec9feab2db53bca5e44da05da2c4a086d02688: {}
 
   scratch-paint@https://codeload.github.com/Nitro-Bolt/scratch-paint/tar.gz/2464497a4510214f563198b95842051f981db888(react-dom@16.14.0(react@16.14.0))(react-intl-redux@0.7.0(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-redux@5.0.7(react@16.14.0)(redux@3.7.2)))(react-intl@2.9.0(prop-types@15.8.1)(react@16.14.0))(react-popover@0.5.10)(react-redux@5.0.7(react@16.14.0)(redux@3.7.2))(react-responsive@5.0.0(react@16.14.0))(react-style-proptype@3.2.2)(react-tooltip@3.8.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)(redux@3.7.2):
     dependencies:
