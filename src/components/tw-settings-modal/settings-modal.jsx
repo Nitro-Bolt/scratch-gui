@@ -1727,7 +1727,7 @@ const SettingsModalComponent = props => {
                         key={sections[selectedSectionIndex].title.id}
                         className={styles.content}
                     >
-                        {!props.isEmbedded && <h1><FormattedMessage {...sections[selectedSectionIndex].title} /></h1>}
+                        {!props.isEmbedded && <h3><FormattedMessage {...sections[selectedSectionIndex].title} /></h3>}
                         {sections[selectedSectionIndex].content}
                     </div>
                 }
