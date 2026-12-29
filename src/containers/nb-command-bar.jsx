@@ -92,9 +92,8 @@ class CommandBar extends React.Component {
     }
     componentDidUpdate (_, prevState) {
         const selected = this.state.results[this.state.selected];
-        if (prevState.carouselIndex !== this.state.carouselIndex && selected?.isThing) {
-            selected.onClick();
-        }
+        const moved = prevState.selected !== this.state.selected || prevState.carouselIndex !== this.state.carouselIndex;
+        if (moved && selected?.isThing) selected.onClick();
     }
     format (descriptor, values) {
         return this.props.intl.formatMessage(descriptor, values);
@@ -383,21 +382,23 @@ class CommandBar extends React.Component {
             }
         }
         if (event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const item = this.state.results[this.state.selected];
         if (event.key === 'ArrowUp') {
             event.preventDefault();
             this.handleSelectUp();
         } else if (event.key === 'ArrowDown') {
             event.preventDefault();
             this.handleSelectDown();
-        } else if (event.key === 'ArrowLeft' && this.state.results[this.state.selected].blocks?.length > 1) {
+        } else if (event.key === 'ArrowLeft' && item?.blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(true);
-        } else if (event.key === 'ArrowRight' && this.state.results[this.state.selected].blocks?.length > 1) {
+        } else if (event.key === 'ArrowRight' && item?.blocks?.length > 1) {
             event.preventDefault();
             this.handleCarousel(false);
         } else if (event.key === 'Enter') {
-            const item = this.state.results[this.state.selected];
-            item?.onClick();
+            if (!item) return;
+            item.onClick();
             if (!item.disableClose) this.handleClose();
         } else if (event.key === 'Escape') {
             this.handleClose();

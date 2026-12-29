@@ -49,7 +49,7 @@ const CommandBar = ({
         const highlightWord = (msg, que) => {
             const index = msg.toLowerCase().indexOf(que.toLowerCase());
             return (
-                <span key={Math.random()}>
+                <span key={`${msg}-${que}`}>
                     {msg.slice(0, index)}
                     <strong>{msg.slice(index, index + que.length)}</strong>
                     {`${msg.slice(index + que.length)} `}
@@ -131,7 +131,10 @@ const CommandBar = ({
                                             <img
                                                 className={styles.carouselLeftCaret}
                                                 src={caretIcon}
-                                                onClick={() => onCarousel(true)}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    onCarousel(true);
+                                                }}
                                             />
                                             <div className={styles.carousel}>
                                                 {carouselIndex + 1}
@@ -139,7 +142,10 @@ const CommandBar = ({
                                             <img
                                                 className={styles.carouselRightCaret}
                                                 src={caretIcon}
-                                                onClick={() => onCarousel(false)}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    onCarousel(false);
+                                                }}
                                             />
                                         </div>
                                     )}
