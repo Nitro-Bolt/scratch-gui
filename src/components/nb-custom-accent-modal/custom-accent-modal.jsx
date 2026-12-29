@@ -9,6 +9,7 @@ import FancyCheckbox from '../tw-fancy-checkbox/checkbox.jsx';
 import FancyColorPicker from '../nb-fancy-color-picker/color-picker.jsx';
 import FileInput from './file-input.jsx';
 import {gradientDataToCSS} from '../../lib/nb-gradient-to-css.js';
+import arrowIcon from './icon--arrow.svg';
 
 const messages = defineMessages({
     title: {
@@ -84,7 +85,7 @@ const CustomAccentModal = props => {
                                     description="Label for name input"
                                     id="nb.customAccent.editingExisting"
                                     values={{
-                                        name: props.name
+                                        name: props.name.trim()
                                     }}
                                 /> :
                                 <FormattedMessage
@@ -92,7 +93,7 @@ const CustomAccentModal = props => {
                                     description="Label for name input"
                                     id="nb.customAccent.editingNew"
                                     values={{
-                                        name: props.name
+                                        name: props.name.trim()
                                     }}
                                 />
                             }
@@ -188,14 +189,22 @@ const CustomAccentModal = props => {
                                 className={styles.cardBox}
                             >
                                 <Box
-                                    className={styles.card}
+                                    className={styles.preview}
                                     style={{
                                         height: '3.5rem',
                                         backgroundImage: gradientDataToCSS(props.gradientColors,
                                             props.gradientDirection),
                                         border: 'none'
                                     }}
-                                />
+                                >
+                                    <img
+                                        src={arrowIcon}
+                                        style={{
+                                            transform: `rotate(${props.gradientDirection - 90}deg)`,
+                                            height: '70%'
+                                        }}
+                                    />
+                                </Box>
                                 <label
                                     className={styles.setting}
                                 >
@@ -271,6 +280,7 @@ const CustomAccentModal = props => {
                             <button
                                 className={styles.okButton}
                                 onClick={props.onOk}
+                                disabled={!props.name || props.name === ""}
                             >
                                 <FormattedMessage
                                     defaultMessage="OK"

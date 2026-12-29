@@ -136,7 +136,7 @@ class NBCustomAccentModal extends React.Component {
                 direction: this.state.gradientDirection
             } : null,
             isGradient: this.state.isGradient,
-            name: this.state.name,
+            name: this.state.name.trim(),
             primaryColor: this.state.primaryColor,
             secondaryColor: this.state.secondaryColor,
             tertiaryColor: this.state.tertiaryColor
