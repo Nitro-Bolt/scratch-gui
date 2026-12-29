@@ -61,6 +61,7 @@ import costumesIcon from '!!../../lib/tw-recolor/build!./icon--costumes.svg';
 import soundsIcon from '!!../../lib/tw-recolor/build!./icon--sounds.svg';
 import assetsIcon from '!!../../lib/tw-recolor/build!./icon--assets.svg';
 import variablesIcon from '!!../../lib/tw-recolor/build!./icon--variables.svg';
+import NbProjectDataModal from '../../containers/nb-project-data-modal.jsx';
 
 const messages = defineMessages({
     addExtension: {
@@ -183,6 +184,7 @@ const GUIComponent = props => {
         invalidProjectModalVisible,
         variablesTabVisible,
         gitModalVisible,
+        projectDataModalVisible,
         vm,
         ...componentProps
     } = omit(props, 'dispatch');
@@ -248,6 +250,7 @@ const GUIComponent = props => {
                 {unknownPlatformModalVisible && <TWUnknownPlatformModal />}
                 {invalidProjectModalVisible && <TWInvalidProjectModal />}
                 {gitModalVisible && <NBGitModal />}
+                {projectDataModalVisible && <NbProjectDataModal />}
             </React.Fragment>
         );
 
@@ -722,6 +725,7 @@ GUIComponent.propTypes = {
     invalidProjectModalVisible: PropTypes.bool,
     variablesTabVisible: PropTypes.bool,
     gitModalVisible: PropTypes.bool,
+    projectDataVisible: PropTypes.bool,
     vm: PropTypes.instanceOf(VM).isRequired
 };
 GUIComponent.defaultProps = {

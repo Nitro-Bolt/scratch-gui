@@ -36,7 +36,8 @@ import {
     openExtensionManagerModal,
     openSettingsModal,
     openRestorePointModal,
-    openGitModal
+    openGitModal,
+    openProjectDataModal
 } from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
 import {
@@ -1125,6 +1126,16 @@ class MenuBar extends React.Component {
                                             id="nb.menuBar.projectSettings"
                                         />
                                     </MenuItem>
+                                    <MenuItem
+                                        onClick={this.props.onClickProjectDataModal}
+                                        keybind={commands['openProjectData'].defaultKeybind}
+                                    >
+                                        <FormattedMessage
+                                            defaultMessage="Project Data"
+                                            description="Menu bar item for project data"
+                                            id="nb.menuBar.projectData"
+                                        />
+                                    </MenuItem>
                                 </MenuSection>
                             </MenuBarMenu>
                         </MenuLabel>
@@ -1490,6 +1501,10 @@ const mapDispatchToProps = dispatch => ({
     onClickSettingsModal: () => {
         dispatch(closeEditMenu());
         dispatch(openSettingsModal());
+    },
+    onClickProjectDataModal: () => {
+        dispatch(closeEditMenu());
+        dispatch(openProjectDataModal());
     },
     onRequestCloseSettings: () => dispatch(closeSettingsMenu()),
     onClickNew: needSave => {
