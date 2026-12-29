@@ -1967,7 +1967,7 @@ const EditorSettingsModal = props => {
                             key={sections[selectedSectionIndex].title.id}
                             className={styles.content}
                         >
-                            <h1><FormattedMessage {...sections[selectedSectionIndex].title} /></h1>
+                            <h3><FormattedMessage {...sections[selectedSectionIndex].title} /></h3>
                             {sections[selectedSectionIndex].content}
                         </div>
                     }

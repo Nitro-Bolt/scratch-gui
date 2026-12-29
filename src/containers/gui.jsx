@@ -210,6 +210,7 @@ const mapStateToProps = state => {
         invalidProjectModalVisible: state.scratchGui.modals.invalidProjectModal,
         variablesTabVisible: activeTabIndex === VARIABLES_TAB_INDEX,
         gitModalVisible: state.scratchGui.modals.gitModal,
+        projectDataModalVisible: state.scratchGui.modals.projectDataModal,
         vm: state.scratchGui.vm
     };
 };

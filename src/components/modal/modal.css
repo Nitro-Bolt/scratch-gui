@@ -64,6 +64,7 @@
     position: relative;
 
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: .925rem;
     overflow-x: hidden;
     overflow-y: auto;
     transition: opacity 0.1s, filter 0.1s;

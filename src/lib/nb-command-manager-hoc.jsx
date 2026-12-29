@@ -10,6 +10,7 @@ import { openBackdropLibrary,
     openExtensionLibrary,
     openExtensionManagerModal,
     openGitModal,
+    openProjectDataModal,
     openRestorePointModal,
     openSettingsModal,
     openSoundLibrary,
@@ -299,6 +300,10 @@ export const commandMessages = defineMessages({
         defaultMessage: 'Redo',
         id: 'nb.commands.redo'
     },
+    openProjectData: {
+        defaultMessage: 'Open Project Data',
+        id: 'nb.commands.openProjectData'
+    }
 });
 
 /**
@@ -683,6 +688,10 @@ const NBCommandManagerHOC = function (WrappedComponent) {
                     category: 'sprites',
                     defaultKeybind: null
                 },
+                openProjectData: {
+                    category: 'view',
+                    defaultKeybind: null
+                }
             };
             for (const commandId of Object.keys(commands)) {
                 const keybind = this.props.preferences[`keybind-${commandId}`];
@@ -858,7 +867,8 @@ const NBCommandManagerHOC = function (WrappedComponent) {
             dispatch(activateTab(2));
             dispatch(openSoundRecorder());
         },
-        projectFullScreen: () => dispatch(setFullScreen(true))
+        projectFullScreen: () => dispatch(setFullScreen(true)),
+        openProjectData: () => dispatch(openProjectDataModal())
     });
 
     return connect(
