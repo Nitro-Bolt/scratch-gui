@@ -396,7 +396,7 @@ class CommandBar extends React.Component {
             event.preventDefault();
             this.handleCarousel(false);
         } else if (event.key === 'Enter') {
-            const item = this.getResults(this.state.query)[this.state.selected];
+            const item = this.state.results[this.state.selected];
             item?.onClick();
             if (!item.disableClose) this.handleClose();
         } else if (event.key === 'Escape') {
