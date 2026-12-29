@@ -1082,7 +1082,8 @@ const mapStateToProps = state => ({
     inwardSelection: state.scratchGui.preferences['inward-selection'] === true,
     extendableArrowsLeft: state.scratchGui.preferences['extendable-arrows-left'] === true,
     hideExtendableArrowSeparator:
-        state.scratchGui.preferences['hide-extendable-arrow-separator'] === true
+        state.scratchGui.preferences['hide-extendable-arrow-separator'] === true,
+    fastBlockRendering: state.scratchGui.preferences['fast-block-rendering']
 });
 
 const mapDispatchToProps = dispatch => ({

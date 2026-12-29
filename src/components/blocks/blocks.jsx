@@ -9,13 +9,15 @@ const BlocksComponent = props => {
         containerRef,
         dragOver,
         flyoutBlur,
+        fastBlockRendering,
         ...componentProps
     } = props;
     return (
         <Box
             className={classNames(styles.blocks, {
                 [styles.dragOver]: dragOver,
-                [styles.hasFlyourBlur]: flyoutBlur > 0
+                [styles.hasFlyourBlur]: flyoutBlur > 0,
+                [styles.fastRendering]: fastBlockRendering
             })}
             {...componentProps}
             style={{
@@ -28,6 +30,7 @@ const BlocksComponent = props => {
 BlocksComponent.propTypes = {
     containerRef: PropTypes.func,
     dragOver: PropTypes.bool,
-    flyoutBlur: PropTypes.number
+    flyoutBlur: PropTypes.number,
+    fastBlockRendering: PropTypes.bool
 };
 export default BlocksComponent;

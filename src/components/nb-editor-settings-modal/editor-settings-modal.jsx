@@ -1218,19 +1218,6 @@ const EditorSettingsModal = props => {
                         // eslint-disable-next-line react/jsx-no-bind
                         onChange={e => props.onSetPreference('hide-extendable-arrow-separator', e.target.checked)}
                     />
-                    <BooleanSetting
-                        value={!!props.preferences['enable-inspect-block']}
-                        label={<FormattedMessage
-                            id="nb.editorSettings.enableInspectBlock"
-                            defaultMessage="Enable block inspector"
-                        />}
-                        help={<FormattedMessage
-                            id="nb.editorSettings.enableInspectBlockHelp"
-                            defaultMessage="Adds an Inspect Block item to the right-click context menu on blocks."
-                        />}
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onChange={e => props.onSetPreference('enable-inspect-block', e.target.checked)}
-                    />
                     <CollapsibleSetting
                         label={<FormattedMessage
                             id="nb.editorSettings.blockColors"
@@ -1493,6 +1480,38 @@ const EditorSettingsModal = props => {
                         />}
                         // eslint-disable-next-line react/jsx-no-bind
                         onChange={e => props.onSetPreference('inward-selection', e.target.checked)}
+                    />
+                </Section>
+                <Section
+                    title={<FormattedMessage
+                        id="nb.editorSettings.dangerZone"
+                        defaultMessage="Danger Zone"
+                    />}
+                >
+                    <BooleanSetting
+                        value={!!props.preferences['enable-inspect-block']}
+                        label={<FormattedMessage
+                            id="nb.editorSettings.enableInspectBlock"
+                            defaultMessage="Enable block inspector"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.editorSettings.enableInspectBlockHelp"
+                            defaultMessage="Adds an Inspect Block item to the right-click context menu on blocks."
+                        />}
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onChange={e => props.onSetPreference('enable-inspect-block', e.target.checked)}
+                    />
+                    <BooleanSetting
+                        value={!!props.preferences['fast-block-rendering']}
+                        label={<FormattedMessage
+                            id="nb.editorSettings.fastBlockRendering"
+                            defaultMessage="Fast block rendering"
+                        />}
+                        help={<FormattedMessage
+                            id="nb.editorSettings.fastBlockRenderingHelp"
+                            defaultMessage="Uses a method that prioritizes speed when drawing blocks. Blocks might look pixelated if enabled."
+                        />}
+                        onChange={e => props.onSetPreference('fast-block-rendering', e.target.checked)}
                     />
                 </Section>
             </Box>
