@@ -338,6 +338,7 @@ class LibraryComponent extends React.Component {
                                 featured={dataItem.featured}
                                 showURL={dataItem.showURL}
                                 hidden={dataItem.hidden}
+                                showHidden={dataItem.showHidden}
                                 iconMd5={dataItem.costumes ? dataItem.costumes[0].md5ext : dataItem.md5ext}
                                 iconRawURL={dataItem.rawURL}
                                 icons={dataItem.costumes}

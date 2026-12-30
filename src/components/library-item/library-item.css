@@ -36,6 +36,17 @@
     display: none;
 }
 
+.show-hidden {
+    display: block;
+    opacity: .5;
+}
+
+.library-item-hidden-image {
+    width: 1rem;
+    height: 1rem;
+    margin-bottom: -0.2rem;
+}
+
 .disabled {
     opacity: .5;
     cursor: auto;

@@ -134,6 +134,7 @@ class LibraryItem extends React.PureComponent {
                 featured={this.props.featured}
                 showURL={this.props.showURL}
                 hidden={this.props.hidden}
+                showHidden={this.props.showHidden}
                 iconURL={iconURL}
                 icons={this.props.icons}
                 id={this.props.id}
@@ -175,6 +176,7 @@ LibraryItem.propTypes = {
     featured: PropTypes.bool,
     showURL: PropTypes.bool,
     hidden: PropTypes.bool,
+    showHidden: PropTypes.bool,
     iconMd5: PropTypes.string,
     iconRawURL: PropTypes.string,
     icons: PropTypes.arrayOf(

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import VM from 'scratch-vm';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import { connect } from 'react-redux';
 import log from '../lib/log';
 import {manuallyTrustExtension} from './tw-security-manager.jsx';
 
@@ -430,7 +431,6 @@ class ExtensionLibrary extends React.PureComponent {
                 const sourceStatusItems = galleryStatusItems[source.id];
 
                 const extensionsToExclude = [
-                    'faceSensing',
                     'fullscreen0419',
                     'images',
                     'lmsCast',
@@ -451,13 +451,19 @@ class ExtensionLibrary extends React.PureComponent {
                     'xeltallivclipblend',
                     'cst1229extendable'
                 ] : [];
+                const seriouslyExclude = [
+                    'faceSensing' // why do four of the same extension appear help
+                ];
+
+                if (this.props.showHidden) for (const extension of sourceGallery.extensions) {
+                    extension.showHidden = [...extensionsToExclude, ...sourceExtensionsToExclude].includes(extension.extensionId);
+                }
 
                 if (sourceGallery && sourceGallery.status === 'success') {
                     library.push(toLibraryItem(sourceStatusItems.more));
                     library.push(
                         ...sourceGallery.extensions
-                            .filter(i => !extensionsToExclude.includes(i.extensionId) &&
-                                !sourceExtensionsToExclude.includes(i.extensionId))
+                            .filter(i => seriouslyExclude.includes(i.extensionId) ? false : (this.props.showHidden || ![...extensionsToExclude, ...sourceExtensionsToExclude].includes(i.extensionId)))
                             .map(i => translateGalleryItem(i, locale))
                             .map(toLibraryItem)
                     );
@@ -537,8 +543,15 @@ ExtensionLibrary.propTypes = {
     onCategorySelected: PropTypes.func,
     onOpenCustomExtensionModal: PropTypes.func,
     onRequestClose: PropTypes.func,
+    showHidden: PropTypes.bool,
     visible: PropTypes.bool,
     vm: PropTypes.instanceOf(VM).isRequired
 };
 
-export default injectIntl(ExtensionLibrary);
+const mapStateToProps = state => ({
+    showHidden: state.scratchGui.preferences['show-hidden-extensions']
+});
+
+export default connect(
+    mapStateToProps
+)(injectIntl(ExtensionLibrary));

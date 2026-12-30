@@ -11,6 +11,7 @@ import bluetoothIconURL from './bluetooth.svg';
 import internetConnectionIconURL from './internet-connection.svg';
 import favoriteInactiveIcon from './favorite-inactive.svg';
 import favoriteActiveIcon from './favorite-active.svg';
+import hiddenIcon from './hidden.svg';
 
 const messages = defineMessages({
     favorite: {
@@ -68,7 +69,8 @@ class LibraryItemComponent extends React.PureComponent {
                         [styles.disabled]: this.props.disabled
                     },
                     typeof this.props.extensionId === 'string' ? styles.libraryItemExtension : null,
-                    this.props.hidden ? styles.hidden : null
+                    this.props.hidden ? styles.hidden : null,
+                    this.props.showHidden ? styles.showHidden : null
                 )}
                 onClick={this.props.onClick}
             >
@@ -103,7 +105,11 @@ class LibraryItemComponent extends React.PureComponent {
                         classNames(styles.featuredExtensionText, styles.featuredText) : styles.featuredText
                     }
                 >
-                    <span className={styles.libraryItemName}>{this.props.name}</span>
+                    <span className={styles.libraryItemName}>{this.props.showHidden && <img
+                        className={styles.libraryItemHiddenImage}
+                        src={hiddenIcon}
+                        draggable={false}
+                    />} {this.props.name}</span>
                     <br />
                     <span className={styles.featuredDescription}>{this.props.description}</span>
                     {this.props.showURL && this.props.extensionURL ? (
@@ -229,7 +235,8 @@ class LibraryItemComponent extends React.PureComponent {
             <Box
                 className={classNames(
                     styles.libraryItem, {
-                        [styles.hidden]: this.props.hidden
+                        [styles.hidden]: this.props.hidden,
+                        [styles.showHidden]: this.props.showHidden
                     }
                 )}
                 role="button"
@@ -286,6 +293,7 @@ LibraryItemComponent.propTypes = {
     featured: PropTypes.bool,
     showURL: PropTypes.bool,
     hidden: PropTypes.bool,
+    showHidden: PropTypes.bool,
     iconURL: PropTypes.string,
     insetIconURL: PropTypes.string,
     internetConnectionRequired: PropTypes.bool,

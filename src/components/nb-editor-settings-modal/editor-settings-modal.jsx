@@ -1083,6 +1083,19 @@ const EditorSettingsModal = props => {
                     // eslint-disable-next-line react/jsx-no-bind
                     onChange={e => props.onSetPreference('disable-compiler', e.target.checked)}
                 />
+                <BooleanSetting
+                    value={!!props.preferences['show-hidden-extensions']}
+                    label={<FormattedMessage
+                        id="nb.editorSettings.showHiddenExtensions"
+                        defaultMessage="Show hidden extensions in library"
+                    />}
+                    help={<FormattedMessage
+                        id="nb.editorSettings.showHiddenExtensionsHelp"
+                        defaultMessage="Allows you to view extensions that are typically hidden from view. The most common cause for an extension being hidden is that it has become obsolete."
+                    />}
+                    // eslint-disable-next-line react/jsx-no-bind
+                    onChange={e => props.onSetPreference('show-hidden-extensions', e.target.checked)}
+                />
                 <Section
                     title={<FormattedMessage
                         id="nb.editorSettings.toolbox"
