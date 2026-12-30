@@ -440,7 +440,8 @@ class ExtensionLibrary extends React.PureComponent {
                     'lmsutilsblocks',
                     'RixxyX',
                     'ShovelUtils',
-                    'skyhigh173JSON'
+                    'skyhigh173JSON',
+                    'utilities'
                 ];
                 const sourceExtensionsToExclude = source.id === 'turbowarp' ? [
                     'DTcameracontrols',
