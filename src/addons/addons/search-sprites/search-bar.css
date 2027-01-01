@@ -12,6 +12,7 @@ input.sa-search-sprites-box {
   border-bottom: 1px solid var(--ui-black-transparent);
   outline: none;
   padding: 5px 20px 5px 10px;
+  font-size: 0.875rem;
 }
 
 .sa-search-sprites-reset {
