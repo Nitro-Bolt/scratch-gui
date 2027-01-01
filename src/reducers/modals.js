@@ -27,7 +27,6 @@ const MODAL_INSPECT_THREAD = 'inspectThreadModal';
 const MODAL_PROJECT_DATA = 'projectDataModal';
 
 const initialState = {
-    modalOpen: false,
     [MODAL_BACKDROP_LIBRARY]: false,
     [MODAL_COSTUME_LIBRARY]: false,
     [MODAL_EXTENSION_LIBRARY]: false,
@@ -62,7 +61,6 @@ const reducer = function (state, action) {
     switch (action.type) {
     case OPEN_MODAL:
         return Object.assign({}, state, {
-            modalOpen: true,
             [action.modal]: true,
             ...(action.modal === MODAL_EDITOR_SETTINGS && {
                 editorSettingsModalTab: action.tab ?? 0
@@ -77,12 +75,10 @@ const reducer = function (state, action) {
         });
     case CLOSE_MODAL:
         return Object.assign({}, state, {
-            modalOpen: false,
             [action.modal]: false,
             peekingAtWorkspace: false
         });
     case PEEK_AT_WORKSPACE:
-        if (!state.modalOpen) return state;
         return Object.assign({}, state, {
             peekingAtWorkspace: !state.peekingAtWorkspace
         });
