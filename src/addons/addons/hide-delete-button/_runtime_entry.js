@@ -2,8 +2,10 @@
 import _css from "!!css-loader?{\"sourceMap\":false}!./sprites.css";
 import _css2 from "!!css-loader?{\"sourceMap\":false}!./costumes.css";
 import _css3 from "!!css-loader?{\"sourceMap\":false}!./sounds.css";
+import _css4 from "!!css-loader?{\"sourceMap\":false}!./assets.css";
 export const resources = {
   "sprites.css": _css,
   "costumes.css": _css2,
   "sounds.css": _css3,
+  "assets.css": _css4,
 };
