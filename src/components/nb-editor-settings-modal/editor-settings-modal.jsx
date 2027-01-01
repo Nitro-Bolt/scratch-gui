@@ -470,7 +470,6 @@ const EditorSettingsModal = props => {
     const [selectedSectionIndex, setSelectedSectionIndex] = useState(props.activeTab ?? 0);
     const [expandedSections, setExpandedSections] = useState({});
     const [windchimeOptOut, setWindchimeOptOut] = useState(localStorage.getItem('tw:windchime_opt_out') === 'true');
-    const [dirty, setDirty] = useState(false);
     const [blockColors, setBlockColors] = useState(loadBlockColors);
 
     const latestBlockColors = useRef(blockColors);
@@ -686,7 +685,7 @@ const EditorSettingsModal = props => {
             title: messages.addons,
             content: <AddonSettingsComponent
                 // eslint-disable-next-line react/jsx-no-bind
-                onDirty={d => setDirty(d)}
+                onDirty={d => props.onSetDirty(d)}
                 onExportSettings={onExportSettings}
             />,
             escaped: true
@@ -1948,7 +1947,7 @@ const EditorSettingsModal = props => {
                             />
                         </button>
                     </div>
-                    {dirty && (
+                    {props.dirty && (
                         <button
                             className={classNames(styles.button, styles.dirtyButton)}
                             // eslint-disable-next-line react/jsx-handler-names
@@ -1994,6 +1993,8 @@ EditorSettingsModal.propTypes = {
     intl: intlShape,
     // eslint-disable-next-line react/no-unused-prop-types
     isRtl: PropTypes.bool,
+    dirty: PropTypes.bool,
+    onSetDirty: PropTypes.func,
     onClose: PropTypes.func.isRequired,
     onChangeTheme: PropTypes.func,
     onOpenAccentManager: PropTypes.func.isRequired,
