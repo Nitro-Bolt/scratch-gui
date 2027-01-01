@@ -2,7 +2,7 @@
 
 const addons = [
     'cat-blocks',
-    'middle-click-popup',
+    // 'middle-click-popup',
     'jump-to-def',
     'editor-searchable-dropdowns',
     'data-category-tweaks-v2',
