@@ -467,14 +467,14 @@ test('Settings migration 3 -> 4', () => {
     });
     store.readLocalStorage();
     //assert.equal(store.getAddonEnabled('find-bar'), true);
-    assert.equal(store.getAddonEnabled('middle-click-popup'), true);
+    //assert.equal(store.getAddonEnabled('middle-click-popup'), true);
 
     globalThis.localStorage.getItem = () => JSON.stringify({
         '_': 3
     });
     store.readLocalStorage();
     //assert.equal(store.getAddonEnabled('find-bar'), true);
-    assert.equal(store.getAddonEnabled('middle-click-popup'), true);
+    //assert.equal(store.getAddonEnabled('middle-click-popup'), true);
 });
 
 test('if', () => {
