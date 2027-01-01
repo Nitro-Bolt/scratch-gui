@@ -6,6 +6,7 @@
 }
 
 [dir="ltr"] [class*="stage-header_stage-size-toggle-group"],
+[dir="ltr"] [class*="stage-header_debugger-button_"],
 [dir="ltr"] .sa-debugger-container,
 [dir="ltr"] .sa-gamepad-container {
   margin-right: 0;
@@ -13,6 +14,7 @@
 }
 
 [dir="rtl"] [class*="stage-header_stage-size-toggle-group"],
+[dir="rtl"] [class*="stage-header_debugger-button_"],
 [dir="rtl"] .sa-debugger-container,
 [dir="rtl"] .sa-gamepad-container {
   margin-left: 0;
@@ -23,6 +25,7 @@
   order: -1;
 }
 
+[class*="pause_pause_"],
 .pause-btn {
   order: -2;
 }
