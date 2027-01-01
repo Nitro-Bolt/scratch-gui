@@ -3,7 +3,7 @@ const manifest = {
   "editorOnly": true,
   "noTranslations": true,
   "name": "Always show number pad",
-  "description": "Show Scratch's virtual number pad when editing number fields in blocks on all devices, instead of only touchscreen devices.",
+  "description": "Shows the virtual number pad when editing number fields in blocks on all devices, instead of only touchscreen devices.",
   "credits": [
     {
       "name": "GarboMuffin"
