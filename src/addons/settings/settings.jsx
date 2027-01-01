@@ -132,7 +132,7 @@ const groupedAddons = groupAddons();
 
 const getInitialSearch = () => {
     const hash = location.hash.substring(1);
-    
+
     // If the query is an addon ID, it's a better user experience to show the name of the addon
     // in the search bar instead of a ID they won't understand.
     if (Object.prototype.hasOwnProperty.call(importedAddons, hash)) {
@@ -842,6 +842,11 @@ const addonToSearchItem = ({id, manifest}) => {
     addText(1, addonTranslations[`${id}/@name`]);
     addText(0.5, manifest.description);
     addText(0.5, addonTranslations[`${id}/@description`]);
+    if (manifest.credits) {
+        for (const user of manifest.credits) {
+            addText(0.5, '@'.concat(user.name));
+        }
+    }
     if (manifest.settings) {
         for (const setting of manifest.settings) {
             addText(0.25, setting.name);
