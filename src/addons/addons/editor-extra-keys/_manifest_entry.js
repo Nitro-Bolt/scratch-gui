@@ -22,9 +22,9 @@ const manifest = {
       "id": "shiftKeysWarn"
     },
     {
-      "type": "warning",
-      "text": "The \"TurboWarp keys\" will only work in TurboWarp, not in Scratch.",
-      "id": "twKeysWarn"
+      "type": "notice",
+      "text": "The \"Control keys\" include most other keys on a standard keyboard, like Backspace and Caps Lock.",
+      "id": "controlKeysWarn"
     }
   ],
   "settings": [
@@ -44,8 +44,8 @@ const manifest = {
     },
     {
       "dynamic": true,
-      "name": "Show TurboWarp keys",
-      "id": "twKeys",
+      "name": "Show Control keys",
+      "id": "controlKeys",
       "type": "boolean",
       "default": false
     }

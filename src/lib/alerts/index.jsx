@@ -1,6 +1,7 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import keyMirror from 'keymirror';
+import { APP_NAME } from '../brand';
 
 import successImage from '../assets/icon--success.svg';
 
@@ -283,7 +284,7 @@ const alerts = [
             <FormattedMessage
                 defaultMessage="Processing audio…"
                 description="Message indicating that sound is in process of encoding"
-                id="gui.alerts.encoding"
+                id="gui.alerts.processingAudio"
             />
         ),
         iconSpinner: true,
@@ -295,9 +296,26 @@ const alerts = [
         clearList: [],
         content: (
             <FormattedMessage
-                defaultMessage="Sound failed to be processed"
+                defaultMessage="Sound failed to be processed."
                 description="Message indicating that sound failed to process"
-                id="gui.alerts.encodingError"
+                id="gui.alerts.processingAudioError"
+            />
+        ),
+        closeButton: true,
+        level: AlertLevels.WARN
+    },
+    {
+        alertId: 'nbDirtySettings',
+        alertType: AlertTypes.STANDARD,
+        clearList: [],
+        content: (
+            <FormattedMessage
+                defaultMessage="Some settings require reloading to apply."
+                description="Message indicating that the window must be reloaded for settings to apply."
+                id="gui.alerts.dirtySettings"
+                values={{
+                    appName: APP_NAME
+                }}
             />
         ),
         closeButton: true,

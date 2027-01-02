@@ -208,7 +208,7 @@ importers:
         version: https://codeload.github.com/Nitro-Bolt/scratch-storage/tar.gz/c106abef0e53ade34c31145202d82843b63a5ac8(webpack@5.113.0)
       scratch-vm:
         specifier: github:Nitro-Bolt/scratch-vm#develop
-        version: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b1dc633c50f4ad581bfd15561ced47fbcb856536(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0))
+        version: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/f0d091767f196e5becd6efb42aab7cb7cb19130e(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0))
       style-loader:
         specifier: ^4.0.0
         version: 4.0.0(webpack@5.113.0)
@@ -3353,8 +3353,8 @@ packages:
   scratch-translate-extension-languages@1.0.7:
     resolution: {integrity: sha512-6+bQU9iVYv23T8J0SjpV6MTugm0y8myh/4DPgu1BGfccysdkaWzu3MkNGQyQRUlbqAiW9wM7ctfv3USPEkzTgg==}
 
-  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b1dc633c50f4ad581bfd15561ced47fbcb856536:
-    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b1dc633c50f4ad581bfd15561ced47fbcb856536}
+  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/f0d091767f196e5becd6efb42aab7cb7cb19130e:
+    resolution: {tarball: https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/f0d091767f196e5becd6efb42aab7cb7cb19130e}
     version: 2.1.46
     peerDependencies:
       '@turbowarp/scratch-svg-renderer': ^2.0.0
@@ -7135,7 +7135,7 @@ snapshots:
 
   scratch-translate-extension-languages@1.0.7: {}
 
-  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/b1dc633c50f4ad581bfd15561ced47fbcb856536(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0)):
+  scratch-vm@https://codeload.github.com/Nitro-Bolt/scratch-vm/tar.gz/f0d091767f196e5becd6efb42aab7cb7cb19130e(@turbowarp/scratch-svg-renderer@2.0.1(@turbowarp/scratch-render-fonts@1.0.0)):
     dependencies:
       '@turbowarp/json': 0.1.2
       '@turbowarp/jszip': 4.0.0

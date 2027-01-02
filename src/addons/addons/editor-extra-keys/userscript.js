@@ -56,7 +56,7 @@ export default async function ({ addon, msg }) {
           ]
         );
       }
-      if (addon.settings.get("twKeys")) {
+      if (addon.settings.get("controlKeys")) {
         keys.push(
           ...[
             ["backspace", "backspace"],

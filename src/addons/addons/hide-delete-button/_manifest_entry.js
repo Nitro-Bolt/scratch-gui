@@ -31,6 +31,13 @@ const manifest = {
       "id": "sounds",
       "type": "boolean",
       "default": true
+    },
+    {
+      "dynamic": true,
+      "name": "Assets",
+      "id": "assets",
+      "type": "boolean",
+      "default": true
     }
   ],
   "userstyles": [
@@ -55,6 +62,14 @@ const manifest = {
       "if": {
         "settings": {
           "sounds": true
+        }
+      }
+    },
+    {
+      "url": "assets.css",
+      "if": {
+        "settings": {
+          "assets": true
         }
       }
     }
