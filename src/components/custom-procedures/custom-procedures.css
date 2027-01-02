@@ -75,6 +75,14 @@
 
 .option-menu {
     text-align: center;
+    border: 1px solid var(--ui-black-transparent);
+    border-radius: calc(0.5rem / 2);
+    background-color: var(--input-background);
+    color: var(--text-primary);
+    outline: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: bold;
 }
 
 .option-title {
